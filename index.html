@@ -1364,11 +1364,19 @@ function mName(i){ var m = S.members[i]; return (m && m.name) || ("친구 " + (i
 function mAvatar(i){ var m = S.members[i]; return (m && m.avatar) || "emoji:🙂"; }
 function avatarHTML(i, cls){
   var a = mAvatar(i), inner, bg = AVATAR_BG[a] || "#F2F5F8";
-  if(a.indexOf("data:") === 0) inner = '<img src="' + a + '" alt="">';
+  if(a.indexOf("data:") === 0) inner = '<img src="' + a + '" data-fb="' + ((DEF.members[i] && DEF.members[i].avatar) || "kitty") + '" alt="">';
   else if(a.indexOf("emoji:") === 0) inner = '<span class="ae">' + esc(a.slice(6)) + '</span>';
   else inner = '<img src="' + (AVATAR_IMG[a] || AVATAR_IMG.kitty) + '" alt="">';
   return '<span class="ava ' + (cls || "") + '" style="background:' + bg + '">' + inner + '</span>';
 }
+/* 저장된 사진(data:)이 깨졌으면 공식 기본 프사로 대신 보여준다 */
+document.addEventListener("error", function(e){
+  var t = e.target;
+  if(t && t.tagName === "IMG" && t.getAttribute("data-fb")){
+    var k = t.getAttribute("data-fb");
+    if(AVATAR_IMG[k] && t.src !== AVATAR_IMG[k]){ t.removeAttribute("data-fb"); t.src = AVATAR_IMG[k]; }
+  }
+}, true);
 
 /* ══════════════════ D-day ══════════════════ */
 function ddayText(){
