@@ -177,8 +177,14 @@ body.invite-open{overflow:hidden}
                    radial-gradient(circle, rgba(200,235,255,.7) 0 1.1px, transparent 1.5px);
   background-size:70px 70px, 110px 110px;background-position:0 0, 30px 40px}
 .hero .kicker{position:relative;font-size:12px;letter-spacing:.34em;opacity:.92;font-weight:700}
-.hero h1{position:relative;margin:3px 0 0;font-size:32px;font-weight:700;letter-spacing:-.01em;
-  text-shadow:0 2px 0 rgba(0,0,0,.22)}
+.hero h1{position:relative;margin:0;font-size:52px;font-weight:700;letter-spacing:.01em;line-height:1.12;
+  text-shadow:0 3px 0 rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hero .yearline{position:relative;font-size:15px;font-weight:700;letter-spacing:.42em;opacity:.92;margin-left:.42em}
+.hero .jpvert{position:absolute;right:14px;top:16px;writing-mode:vertical-rl;font-size:13px;letter-spacing:.34em;opacity:.55;font-weight:700}
+.hero .hanko{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:4px;
+  background:#C73E3A;color:#fff;font-size:11px;font-weight:700;vertical-align:-3px;margin-left:2px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.hero .nextline{position:relative;margin-top:9px;font-size:13.5px;font-weight:700;opacity:.96}
+.hero .nextline:empty{display:none}
 .hero h1 .tip{display:block;font-size:15px;letter-spacing:.1em;font-weight:400;opacity:.9;margin-top:2px}
 .hero .sub{position:relative;font-size:13.5px;opacity:.95;margin-top:4px}
 .hero .ddwrap{position:relative;display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
@@ -193,6 +199,12 @@ body.invite-open{overflow:hidden}
 .wxchip:active{transform:translateY(2px);box-shadow:none}
 .wxchip .wxmain{font-size:14.5px;font-weight:700;line-height:1.35}
 .wxchip .wxsub{font-size:11.5px;line-height:1.35;opacity:.92}
+.budgetbox{margin-top:12px}
+.budgetbox label{font-size:13px;font-weight:700;color:var(--muted)}
+.budgetbox input{width:100%;margin-top:4px;padding:9px 11px;border:2.5px solid var(--ink);border-radius:12px;
+  font-family:inherit;font-size:15px;background:#fff;box-sizing:border-box}
+.gauge{height:14px;margin-top:8px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.gaugefill{height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--pink));transition:width .3s}
 .heroBtns{position:relative;display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
 .hbtn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
   background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;
@@ -477,7 +489,7 @@ table.cmp tr:last-child td{border-bottom:0}
   body{font-size:17.5px}
   .card{margin:0 10px 16px}
   .hero{padding:54px 16px 46px}
-  .hero h1{font-size:38px}
+  .hero h1{font-size:60px}
   .tl li{grid-template-columns:66px 16px 1fr}
   .tl .tc{font-size:16px}
   .ic-title{font-size:42px}
@@ -486,7 +498,7 @@ table.cmp tr:last-child td{border-bottom:0}
   body{font-size:18px}
   .wrap{max-width:980px}
   .card{padding:18px 20px 20px;margin:0 10px 18px}
-  .hero h1{font-size:42px}
+  .hero h1{font-size:66px}
   .tab{font-size:13px;padding:8px 1px}
   .tab .te{font-size:19px}
   .tl .tc{font-size:17px}
@@ -497,7 +509,7 @@ table.cmp tr:last-child td{border-bottom:0}
 }
 @media (max-width:400px){
   body{font-size:16.5px}
-  .hero h1{font-size:28px}
+  .hero h1{font-size:44px}
   .tab{font-size:10.8px}
   .tab .te{font-size:16px}
   .tl li{grid-template-columns:52px 14px 1fr}
@@ -827,11 +839,11 @@ table.cmp tr:last-child td{border-bottom:0}
 <div class="wrap">
 <header class="hero">
   <div class="flakes" aria-hidden="true"></div>
-  <h1>❄️ 2027 삿포로</h1>
-  <div class="sub">2027.03.02(화) ~ 03.05(금) · 부산 출발</div>
-  <div class="ddwrap">
-    <span class="ddchip pink" id="heroDday">D-75</span>
-  </div>
+  <div class="jpvert" aria-hidden="true">札幌・北海道</div>
+  <div class="yearline">❄️ 2027</div>
+  <h1>삿포로 <span class="ddchip pink" id="heroDday">D-75</span></h1>
+  <div class="sub">2027.03.02(화) ~ 03.05(금) · 부산 출발 <span class="hanko" aria-hidden="true">雪</span></div>
+  <div class="nextline" id="nextLine"></div>
   <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기">
     <span class="wxmain" id="heroWxMain">🌡️ 삿포로 날씨 불러오는 중…</span>
     <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
@@ -1190,6 +1202,13 @@ table.cmp tr:last-child td{border-bottom:0}
     </div>
     <ul class="balance" id="balanceList"></ul>
     <ul class="balance" id="transferList"></ul>
+    <button class="btn primary" id="copySettle" type="button" style="width:100%;margin-top:8px">📋 정산 결과 복사하기</button>
+    <div class="budgetbox">
+      <label for="budgetInput">1인당 예산 (원)</label>
+      <input id="budgetInput" type="number" inputmode="numeric" placeholder="예: 800000">
+      <div class="gauge"><div class="gaugefill" id="gaugeFill"></div></div>
+      <span class="hint" id="gaugeText"></span>
+    </div>
     <span class="hint">정산 완료로 체크한 항목은 요약에서 빠져요. 아래 송금 목록대로 보내면 정산 끝!</span>
     <div class="jsonrow">
       <button class="btn small" id="expExport" type="button">⬇️ JSON 내보내기</button>
@@ -1411,6 +1430,16 @@ function ddayText(){
 function renderDday(){
   var d = ddayText();
   $("#heroDday").textContent = d.short;
+  var nl = $("#nextLine");
+  if(nl){
+    var now2 = new Date();
+    var days = ["1일차 · 도착 · 첫 끼 · 돈키호테", "2일차 · 비에이 투어 07:40 삿포로역 출발", "3일차 · 오타루 당일치기", "4일차 · 니조시장 · 17:10 출발"];
+    if(now2 < START) nl.textContent = "✈️ 출발까지 " + d.short.replace("D-", "") + "일 · 3/2 13:50 김해 출발";
+    else if(now2 <= END){
+      var idx = Math.floor((new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()) - new Date(START.getFullYear(), START.getMonth(), START.getDate())) / 86400000);
+      nl.textContent = "📍 오늘은 " + (days[idx] || "");
+    } else nl.textContent = "❄️ 다녀온 여행, 정산만 마무리하면 끝";
+  }
   $("#coverDday").textContent = d.long;
 }
 
@@ -1876,6 +1905,48 @@ function renderSummary(){
         '<span class="bres pay">' + won(mv.amt) + ' 보내기</span></li>';
     }).join("") : '<li><span class="bn">남은 정산 없음 🎉</span><span class="bres zero">정산 끝</span></li>';
   }
+  window.__settleMoves = moves;
+  renderGauge();
+}
+var BUDGET_KEY = "sapporo2027.budget.v1";
+function renderGauge(){
+  var inp = $("#budgetInput"), fill = $("#gaugeFill"), txt = $("#gaugeText");
+  if(!inp || !fill || !txt) return;
+  var budget = parseFloat(localStorage.getItem(BUDGET_KEY) || "0");
+  if(document.activeElement !== inp) inp.value = budget > 0 ? budget : "";
+  var spentTotal = 0;
+  S.expenses.forEach(function(e){ spentTotal += toKRW(e.amt, e.cur); });
+  var per = spentTotal / S.members.length;
+  if(!(budget > 0)){ fill.style.width = "0%"; txt.textContent = "예산을 적으면 1인당 쓴 금액이 얼마나 찼는지 보여줘요. 지금까지 1인당 " + won(per) + " 썼어요."; return; }
+  var pct = Math.min(100, per / budget * 100);
+  fill.style.width = pct + "%";
+  txt.textContent = "1인당 " + won(per) + " / 예산 " + won(budget) + " (" + Math.round(per / budget * 100) + "%)" +
+    (per > budget ? " · 예산 초과!" : " · 남은 예산 " + won(budget - per));
+}
+document.addEventListener("input", function(e){
+  if(e.target && e.target.id === "budgetInput"){
+    var v = parseFloat(e.target.value);
+    try{ if(v > 0) localStorage.setItem(BUDGET_KEY, String(v)); else localStorage.removeItem(BUDGET_KEY); }catch(err){}
+    renderGauge();
+  }
+});
+document.addEventListener("click", function(e){
+  if(!(e.target && e.target.id === "copySettle")) return;
+  var moves = window.__settleMoves || [];
+  var lines = ["❄️ 삿포로 정산 결과"];
+  if(moves.length) moves.forEach(function(mv){ lines.push(mName(mv.from) + " → " + mName(mv.to) + " " + won(mv.amt)); });
+  else lines.push("남은 정산 없음 🎉");
+  var text = lines.join("\n");
+  function done(){ toast("정산 결과를 복사했어요"); }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(err){}
+  document.body.removeChild(ta);
 }
 
 /* JSON 내보내기 / 불러오기 */
@@ -2552,8 +2623,10 @@ function renderHeroWeather(){
     var w = WCODE[cur.weather_code] || "";
     var at = (cur.time || "").slice(11, 16);
     main.textContent = wxIcon(cur.weather_code, cur.is_day) + " 삿포로 " + t + "° " + w + " · 체감 " + fl + "°";
-    sub.textContent = "최고 " + hi + "° / 최저 " + lo + "° · 강수 " + pp + "%" +
-      (at ? " · " + at + " 기준" : "") + " · 눌러서 비에이·오타루까지 보기";
+    var outfit = fl <= -8 ? "롱패딩+목도리+장갑 필수" : fl <= -2 ? "두꺼운 패딩+핫팩 챙기기" :
+      fl <= 4 ? "패딩이나 두꺼운 코트" : fl <= 10 ? "가벼운 패딩·니트" : "얇은 겉옷이면 충분";
+    sub.textContent = "최고 " + hi + "° / 최저 " + lo + "° · 강수 " + pp + "% · 👕 " + outfit +
+      (at ? " · " + at + " 기준" : "");
   }).catch(function(){
     main.textContent = "🌡️ 삿포로 날씨를 못 불러왔어요";
     sub.textContent = "눌러서 날씨 링크로 확인하기";
@@ -2644,6 +2717,8 @@ if(!S.coverSeen) openCover();
 
 /* 자정 지나면 D-day 갱신 */
 setInterval(renderDday, 60 * 1000);
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
 </script>
 </body>
 </html>
