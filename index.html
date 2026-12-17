@@ -186,6 +186,13 @@ body.invite-open{overflow:hidden}
   border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
 .ddchip b{color:var(--gold)}
 .ddchip.pink{background:var(--pink);border-color:var(--ink);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wxchip{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;
+  margin:9px auto 0;max-width:94%;background:rgba(255,255,255,.16);color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:16px;padding:6px 14px;font-family:inherit;
+  box-shadow:0 2px 0 rgba(0,0,0,.16);transition:transform .08s}
+.wxchip:active{transform:translateY(2px);box-shadow:none}
+.wxchip .wxmain{font-size:14.5px;font-weight:700;line-height:1.35}
+.wxchip .wxsub{font-size:11.5px;line-height:1.35;opacity:.92}
 .heroBtns{position:relative;display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
 .hbtn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
   background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;
@@ -825,6 +832,10 @@ table.cmp tr:last-child td{border-bottom:0}
   <div class="ddwrap">
     <span class="ddchip pink" id="heroDday">D-75</span>
   </div>
+  <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기">
+    <span class="wxmain" id="heroWxMain">🌡️ 삿포로 날씨 불러오는 중…</span>
+    <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
+  </button>
   <div class="crew" id="crewRow"></div>
   <div class="heroBtns">
     <button class="hbtn" id="shareBtn" type="button">🔗 링크 복사</button>
@@ -1102,7 +1113,7 @@ table.cmp tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="wxCard">
     <h2><span class="u">실시간 날씨</span> <span class="badge ice" id="wxBadge">삿포로 · 비에이 · 오타루</span></h2>
     <div id="wxBox"></div>
   </div>
@@ -2516,6 +2527,38 @@ var CITIES = [
 var WCODE = { 0:"맑음", 1:"대체로 맑음", 2:"구름 조금", 3:"흐림", 45:"안개", 48:"안개", 51:"이슬비", 53:"이슬비", 55:"이슬비",
   56:"어는 이슬비", 57:"어는 이슬비", 61:"비", 63:"비", 65:"강한 비", 66:"어는 비", 67:"어는 비", 71:"눈", 73:"눈", 75:"많은 눈",
   77:"싸락눈", 80:"소나기", 81:"소나기", 82:"강한 소나기", 85:"소나기눈", 86:"많은 소나기눈", 95:"천둥번개", 96:"천둥번개", 99:"천둥번개" };
+function wxIcon(code, isDay){
+  if(code === 0 || code === 1) return isDay ? "☀️" : "🌙";
+  if(code === 2) return isDay ? "🌤️" : "☁️";
+  if(code === 3 || code === 45 || code === 48) return "☁️";
+  if(code >= 71 && code <= 77 || code === 85 || code === 86) return "❄️";
+  if(code >= 95) return "⛈️";
+  return "🌧️";
+}
+/* 상단(히어로) 삿포로 날씨 */
+function renderHeroWeather(){
+  var main = $("#heroWxMain"), sub = $("#heroWxSub");
+  if(!main || !sub) return;
+  var c = CITIES[0];
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.lat + "&longitude=" + c.lon +
+    "&current=temperature_2m,apparent_temperature,weather_code,is_day" +
+    "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+    "&timezone=Asia%2FTokyo&forecast_days=1";
+  fetchWithTimeout(url, 8000).then(function(r){ return r.json(); }).then(function(d){
+    var cur = d.current || {}, day = d.daily || {};
+    var t = Math.round(cur.temperature_2m), fl = Math.round(cur.apparent_temperature);
+    var hi = Math.round((day.temperature_2m_max || [0])[0]), lo = Math.round((day.temperature_2m_min || [0])[0]);
+    var pp = (day.precipitation_probability_max || [0])[0];
+    var w = WCODE[cur.weather_code] || "";
+    var at = (cur.time || "").slice(11, 16);
+    main.textContent = wxIcon(cur.weather_code, cur.is_day) + " 삿포로 " + t + "° " + w + " · 체감 " + fl + "°";
+    sub.textContent = "최고 " + hi + "° / 최저 " + lo + "° · 강수 " + pp + "%" +
+      (at ? " · " + at + " 기준" : "") + " · 눌러서 비에이·오타루까지 보기";
+  }).catch(function(){
+    main.textContent = "🌡️ 삿포로 날씨를 못 불러왔어요";
+    sub.textContent = "눌러서 날씨 링크로 확인하기";
+  });
+}
 var wxRendered = false;
 function renderWeather(){
   var box = $("#wxBox");
@@ -2585,6 +2628,16 @@ bindGates();
 bindTaxi();
 bindTools();
 bindSubnav();
+(function(){
+  var wx = $("#heroWx");
+  if(wx) wx.addEventListener("click", function(){
+    showTab("map", false);
+    var card = $("#wxCard");
+    if(card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+})();
+renderHeroWeather();
+setInterval(renderHeroWeather, 30 * 60 * 1000);
 renderAll();
 renderCoverCrew();
 if(!S.coverSeen) openCover();
