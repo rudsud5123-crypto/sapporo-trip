@@ -1170,11 +1170,12 @@ table.cmp tr:last-child td{border-bottom:0}
   <div class="card">
     <h2><span class="u">정산 요약</span></h2>
     <div class="sumGrid">
-      <div class="sumBox"><div class="lab">총 지출</div><div class="val" id="sumTotal">0원</div></div>
-      <div class="sumBox key"><div class="lab">1인당</div><div class="val" id="sumPer">0원</div></div>
+      <div class="sumBox"><div class="lab">남은 총 지출</div><div class="val" id="sumTotal">0원</div></div>
+      <div class="sumBox key"><div class="lab">1인당 남은 금액</div><div class="val" id="sumPer">0원</div></div>
     </div>
     <ul class="balance" id="balanceList"></ul>
-    <span class="hint">받을 돈은 먼저 낸 사람에게 돌려받을 금액</span>
+    <ul class="balance" id="transferList"></ul>
+    <span class="hint">정산 완료로 체크한 항목은 요약에서 빠져요. 아래 송금 목록대로 보내면 정산 끝!</span>
     <div class="jsonrow">
       <button class="btn small" id="expExport" type="button">⬇️ JSON 내보내기</button>
       <button class="btn small" id="expImportBtn" type="button">⬆️ 불러오기</button>
@@ -1821,12 +1822,12 @@ var SETTLED_KEY = "sapporo2027.settled.v1"; function loadSettled(){ try{ var o =
       save(); renderExpenses(); toast("지웠어요");
     });
   });
-  $all("[data-settled]").forEach(function(cb){ cb.addEventListener("change", function(){ setSettled(cb.getAttribute("data-settled"), cb.checked); var li = cb.closest("li"); if(li) li.classList.toggle("done", cb.checked); }); }); renderSummary();
+  $all("[data-settled]").forEach(function(cb){ cb.addEventListener("change", function(){ setSettled(cb.getAttribute("data-settled"), cb.checked); var li = cb.closest("li"); if(li) li.classList.toggle("done", cb.checked); renderSummary(); }); }); renderSummary();
 }
 
 function renderSummary(){
   var total = 0, paid = [0,0,0], share = [0,0,0];
-  S.expenses.forEach(function(e){
+  S.expenses.filter(function(e){ return !isSettled(e.id); }).forEach(function(e){
     var krw = toKRW(e.amt, e.cur);
     total += krw;
     paid[e.payer] = (paid[e.payer] || 0) + krw;
@@ -1843,6 +1844,23 @@ function renderSummary(){
       '<span class="bcalc">냈음 ' + won(paid[i] || 0) + ' · 부담 ' + won(share[i] || 0) + '</span>' +
       '<span class="bres ' + cls + '">' + txt + '</span></li>';
   }).join("");
+  var bal = S.members.map(function(m, i){ return (paid[i] || 0) - (share[i] || 0); });
+  var moves = [];
+  for(var guard = 0; guard < 10; guard++){
+    var from = -1, to = -1;
+    bal.forEach(function(b, i){ if(b < -0.5 && (from < 0 || b < bal[from])) from = i; if(b > 0.5 && (to < 0 || b > bal[to])) to = i; });
+    if(from < 0 || to < 0) break;
+    var amt = Math.min(-bal[from], bal[to]);
+    moves.push({ from: from, to: to, amt: amt });
+    bal[from] += amt; bal[to] -= amt;
+  }
+  var tl = $("#transferList");
+  if(tl){
+    tl.innerHTML = moves.length ? moves.map(function(mv){
+      return '<li><span class="bn">' + avatarHTML(mv.from, "xs") + esc(mName(mv.from)) + ' → ' + avatarHTML(mv.to, "xs") + esc(mName(mv.to)) + '</span>' +
+        '<span class="bres pay">' + won(mv.amt) + ' 보내기</span></li>';
+    }).join("") : '<li><span class="bn">남은 정산 없음 🎉</span><span class="bres zero">정산 끝</span></li>';
+  }
 }
 
 /* JSON 내보내기 / 불러오기 */
