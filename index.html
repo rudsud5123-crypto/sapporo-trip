@@ -1434,7 +1434,7 @@ function renderDday(){
   if(nl){
     var now2 = new Date();
     var days = ["1일차 · 도착 · 첫 끼 · 돈키호테", "2일차 · 비에이 투어 07:40 삿포로역 출발", "3일차 · 오타루 당일치기", "4일차 · 니조시장 · 17:10 출발"];
-    if(now2 < START) nl.textContent = "✈️ 출발까지 " + d.short.replace("D-", "") + "일 · 3/2 13:50 김해 출발";
+    if(now2 < START) nl.textContent = "✈️ 3/2 13:50 김해 출발 · 진에어 LJ527";
     else if(now2 <= END){
       var idx = Math.floor((new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()) - new Date(START.getFullYear(), START.getMonth(), START.getDate())) / 86400000);
       nl.textContent = "📍 오늘은 " + (days[idx] || "");
