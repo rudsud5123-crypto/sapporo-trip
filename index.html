@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A47">
+<meta name="apple-mobile-web-app-title" content="삿포로 2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>❄️ 2027 삿포로 · 여자 셋 3박 4일</title>
+<meta name="description" content="2027.03.02(화)~03.05(금) 삿포로 3박 4일 · 일정·투어·준비물·정산·정할 것">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rudsud5123-crypto.github.io/sapporo-trip/">
+<meta property="og:title" content="❄️ 2027 SAPPORO · 여자 셋 3박 4일">
+<meta property="og:description" content="2027.03.02(화)~03.05(금) · 부산 출발 · 일정·투어·준비물·정산을 한 페이지에">
+<meta property="og:image" content="https://rudsud5123-crypto.github.io/sapporo-trip/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 삿포로 여행 커버">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="❄️ 2027 SAPPORO · 여자 셋 3박 4일">
+<meta name="twitter:description" content="2027.03.02(화)~03.05(금) · 부산 출발">
+<meta name="twitter:image" content="https://rudsud5123-crypto.github.io/sapporo-trip/og-card.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 웹폰트는 있어도 없어도 되게(비차단) 불러온다: 앱 화면에서는 Gaegu가 기본 제공되고, 네트워크가 막혀도 바로 그려진다 -->
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --navy:#0E2A47; --navy-2:#173D63; --navy-3:#0A1F36;
+  --ice:#8FD3F4; --ice-soft:#E6F4FC; --ice-deep:#2E7FB0;
+  --pink:#EE6E9F; --pink-soft:#FDEAF1;
+  --ink:#12202E; --paper:#FFFDF8; --cream:#FBF3E4;
+  --gold:#F0C05A; --gold-soft:#FDF3DC;
+  --muted:#6E7A86; --line:#E3DED4;
+  --shadow:0 4px 0 rgba(18,32,46,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Gaegu','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:17px; line-height:1.5; color:var(--ink);
+  background-color:var(--navy);
+  background-image:radial-gradient(circle at 14% 8%, rgba(255,255,255,.10) 0 2.5px, transparent 2.5px),
+                   radial-gradient(circle at 80% 26%, rgba(143,211,244,.16) 0 2px, transparent 2px),
+                   linear-gradient(180deg,#0A1F36 0%,#0E2A47 46%,#123A5E 100%);
+  background-size:38px 38px, 52px 52px, 100% 100%;
+  background-attachment:fixed;
+  min-height:100vh; padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+button{font-family:inherit;color:inherit}
+select,input,textarea{font-family:inherit}
+a{color:inherit}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;opacity:.9}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ---------- 커버(초대장) ---------- */
+.inviteOverlay{
+  position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;
+  padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  background-color:var(--navy-3);
+  background-image:radial-gradient(circle at 50% 50%, rgba(255,255,255,.14) 0 2px, transparent 2px),
+                   radial-gradient(circle at 50% 50%, rgba(143,211,244,.18) 0 1.6px, transparent 1.6px),
+                   linear-gradient(165deg,#123A5E 0%,#0E2A47 44%,#061627 100%);
+  background-size:34px 34px, 52px 52px, 100% 100%;
+}
+.inviteOverlay.on{display:flex;animation:fade .32s ease-out}
+.inviteOverlay.hide{opacity:0;transition:opacity .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+body.invite-open{overflow:hidden}
+.inviteCard{
+  position:relative;display:flex;width:calc(100vw - 16px);max-width:430px;
+  height:calc(100vh - 20px);max-height:940px;padding:9px;
+  border:2.5px solid var(--ink);border-radius:34px;
+  background:linear-gradient(160deg,#1B4B76 0%,#123A5E 46%,#0A2137 100%);
+  box-shadow:0 10px 0 rgba(0,0,0,.26), 0 22px 50px rgba(0,0,0,.42);
+  animation:invitePop .46s cubic-bezier(.2,1.5,.4,1);
+}
+@keyframes invitePop{0%{transform:scale(.94) rotate(-1deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.ic-in{
+  position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;
+  border:2px solid var(--ink);border-radius:26px;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(255,255,255,.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 72% 30%, rgba(255,255,255,.7) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 44% 62%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+    linear-gradient(180deg,#1E5A8A 0%,#2E7FB0 34%,#7FBEDD 66%,#D9EEF8 88%,#F6FBFE 100%);
+  background-size:120px 120px, 90px 90px, 70px 70px, 100% 100%;
+}
+.ic-sky{position:absolute;inset:0;z-index:0;overflow:hidden}
+.ic-sky .moon{position:absolute;right:26px;top:52px;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#FFFDF2 0 46%,#F4EBD0 100%);
+  box-shadow:0 0 26px rgba(255,250,225,.65)}
+.ic-sky .mtn{position:absolute;left:-10%;bottom:24%;width:120%;height:46%;
+  background:linear-gradient(180deg,#F3FAFE 0%,#DCEEF8 60%,#BBDCEB 100%);
+  clip-path:polygon(0% 100%, 12% 62%, 24% 78%, 38% 34%, 52% 70%, 66% 44%, 82% 76%, 94% 58%, 100% 100%);
+  opacity:.95}
+.ic-sky .mtn.two{bottom:17%;height:38%;background:linear-gradient(180deg,#FFFFFF 0%,#EAF6FC 70%,#CDE7F3 100%);
+  clip-path:polygon(0% 100%, 16% 52%, 30% 72%, 46% 40%, 62% 76%, 78% 50%, 92% 74%, 100% 62%, 100% 100%);opacity:.9}
+.ic-in::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,255,255,.42);
+  border-radius:19px;pointer-events:none;z-index:4}
+.ic-ribbon{
+  position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:9;
+  background:var(--pink);color:#fff;border:2.5px solid var(--ink);border-radius:999px;
+  padding:1px 15px 2px;font-size:10.5px;font-weight:700;letter-spacing:.2em;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+.ic-top{position:relative;z-index:3;width:100%;text-align:center;padding:30px 16px 26px;color:#fff}
+.ic-kicker{font-size:12px;font-weight:700;letter-spacing:.30em;opacity:.95}
+.ic-title{font-size:40px;font-weight:700;line-height:1.1;margin:6px 0 0;word-break:keep-all;
+  text-shadow:0 3px 0 rgba(6,22,39,.28)}
+.ic-title small{display:block;font-size:15px;letter-spacing:.24em;font-weight:700;opacity:.92;margin-bottom:2px}
+.ic-mid{flex:1;min-height:10px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:0 22px 14vh}
+.route{width:100%;max-width:300px;color:#fff;text-align:center}
+.route svg{display:block;width:100%;height:auto;overflow:visible}
+.route .rl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.04em;margin-top:-2px;opacity:.95}
+.route .rc{display:inline-block;margin-top:8px;font-size:11.5px;color:#fff;letter-spacing:.02em;background:rgba(7,29,48,.34);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:1px 10px}
+.ic-bottom{position:relative;z-index:3;width:100%;text-align:center;padding:40px 14px 14px;
+  background:linear-gradient(0deg,rgba(255,253,248,.98) 0%,rgba(255,253,248,.92) 52%,rgba(255,253,248,.45) 82%,rgba(255,253,248,0) 100%)}
+.ic-meta{font-size:21px;font-weight:700;color:var(--ink);line-height:1.34}
+.ic-meta .ic-sub{display:block;margin-top:3px;font-size:16px;font-weight:700;color:#4A5C6B}
+.ic-dday{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:var(--pink);color:#fff;
+  border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700}
+.ic-go{width:100%;margin-top:14px;border:2.5px solid var(--ink);border-radius:17px;
+  background:var(--navy);color:#fff;font-size:21px;font-weight:700;line-height:1.2;padding:12px 8px 13px;
+  cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.26);transition:transform .08s, box-shadow .08s}
+.ic-go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.26)}
+.ic-foot{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.3}
+.ic-share{display:inline-flex;align-items:center;gap:4px;margin-top:9px;cursor:pointer;
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;
+  padding:2px 11px;font-size:12.5px;font-weight:700;box-shadow:0 2px 0 rgba(18,32,46,.18)}
+.ic-share:active{transform:translateY(2px);box-shadow:none}
+@media (max-width:400px){
+  .ic-title{font-size:34px}
+  .ic-meta{font-size:19px}
+  .ic-meta .ic-sub{font-size:15px}
+  .ic-go{font-size:19px}
+}
+@media (max-height:720px){
+  .ic-title{font-size:31px}
+  .ic-top{padding:20px 14px 16px}
+  .ic-bottom{padding:26px 12px 10px}
+  .ic-meta{font-size:18px}
+  .ic-go{font-size:18px;margin-top:11px;padding:10px 8px 11px}
+}
+
+/* ---------- 헤더 ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:44px 16px 38px}
+.hero .flakes{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle, rgba(255,255,255,.85) 0 1.4px, transparent 1.8px),
+                   radial-gradient(circle, rgba(200,235,255,.7) 0 1.1px, transparent 1.5px);
+  background-size:70px 70px, 110px 110px;background-position:0 0, 30px 40px}
+.hero .kicker{position:relative;font-size:12px;letter-spacing:.34em;opacity:.92;font-weight:700}
+.hero h1{position:relative;margin:3px 0 0;font-size:32px;font-weight:700;letter-spacing:-.01em;
+  text-shadow:0 2px 0 rgba(0,0,0,.22)}
+.hero h1 .tip{display:block;font-size:15px;letter-spacing:.1em;font-weight:400;opacity:.9;margin-top:2px}
+.hero .sub{position:relative;font-size:13.5px;opacity:.95;margin-top:4px}
+.hero .ddwrap{position:relative;display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+.ddchip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);
+  border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.ddchip b{color:var(--gold)}
+.ddchip.pink{background:var(--pink);border-color:var(--ink);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.heroBtns{position:relative;display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;
+  padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .08s}
+.hbtn:active{transform:translateY(2px);box-shadow:none}
+.hbtn.ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.65);box-shadow:none}
+
+/* ---------- 탭 ---------- */
+.tabs{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:40;
+  display:flex;gap:3px;margin:-26px 10px 12px;padding:5px;
+  background:var(--paper);border:3px solid var(--ink);border-radius:18px;
+  box-shadow:0 5px 0 rgba(0,0,0,.24)}
+.tab{flex:1;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:0;padding:6px 1px;border-radius:12px;font-size:11.8px;font-weight:700;
+  color:#6b737b;line-height:1.15;transition:background .15s,color .15s;white-space:nowrap}
+.tab .te{font-size:17px;line-height:1.15}
+.tab.on{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.14)}
+
+/* ---------- 카드 ---------- */
+.card{position:relative;z-index:1;background:var(--paper);border:3px solid var(--ink);border-radius:20px;
+  margin:0 10px 14px;padding:14px 14px 16px;box-shadow:var(--shadow)}
+.card.tight{padding:12px 12px 14px}
+h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+h2 .u{text-decoration:underline wavy var(--ice-deep);text-decoration-thickness:2.5px;text-underline-offset:6px}
+h3{font-size:17px;margin:0;line-height:1.25}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:6px}
+.muted{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--ink);border-radius:999px;
+  padding:0 8px;font-size:11.5px;font-weight:700;line-height:1.7;white-space:nowrap}
+.badge.ice{background:var(--ice-soft);color:var(--ice-deep)}
+.badge.pink{background:var(--pink-soft);color:#B93C6B}
+.badge.gold{background:var(--gold-soft);color:#8A6415}
+.badge.dark{background:var(--navy);color:#fff}
+.badge.ghost{background:#fff;color:var(--muted);border-color:#CDC7BD}
+
+/* ---------- 일정 메모 ---------- */
+.memoGrid{display:grid;grid-template-columns:1fr;gap:8px}
+.memofield label{display:block;font-size:12.5px;font-weight:700;color:var(--ice-deep);margin-bottom:2px}
+.memofield input{width:100%;border:2px solid #D8D2C8;border-radius:11px;background:#fff;
+  padding:7px 9px;font-size:15px;color:var(--ink)}
+.memofield input:focus{outline:none;border-color:var(--ice-deep);box-shadow:0 0 0 3px rgba(46,127,176,.15)}
+.memofield input::placeholder{color:#A9A29A}
+.memonote{display:flex;gap:6px;align-items:center;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.memonote .dot{width:8px;height:8px;border-radius:50%;background:#5FC08A;flex:0 0 auto}
+.memonote.warn .dot{background:var(--gold)}
+
+/* ---------- 타임라인 ---------- */
+.dayhead{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.dayhead .dnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;background:var(--navy);color:#fff;border:2px solid var(--ink);font-size:15px;font-weight:700;flex:0 0 auto}
+.dayhead .dtitle{font-size:19px;font-weight:700}
+.dayhead .dsub{font-size:12.5px;color:var(--muted);display:block}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:58px 16px 1fr;gap:7px;align-items:start;padding:7px 0}
+.tl .tt{font-weight:700;color:var(--ice-deep);font-size:13px;padding-top:2px;white-space:nowrap;letter-spacing:-.01em}
+.tl .dot{width:11px;height:11px;border-radius:50%;background:var(--ice-deep);border:2px solid var(--ink);margin-top:6px;position:relative}
+.tl li:not(:last-child) .dot::after{content:"";position:absolute;left:50%;top:11px;transform:translateX(-50%);
+  width:2px;height:calc(100% + 18px);background:#E1DACE}
+.tl .tc{font-size:15.5px;line-height:1.45}
+.tl .tc b{font-weight:700}
+.tl .td{display:block;font-size:13px;color:#6C7682;font-weight:400;margin-top:1px;line-height:1.42}
+.tl .tipbox{display:inline-block;margin-top:4px;background:var(--gold-soft);border:1.5px dashed #E0C88E;
+  border-radius:9px;padding:1px 7px;font-size:12px;color:#7C5B12;line-height:1.5}
+.tl .maprow{margin-top:3px}
+.maplink{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--ice-deep);
+  background:var(--ice-soft);border:1.5px solid #BFDCEC;border-radius:999px;padding:0 7px;text-decoration:none;line-height:1.7}
+.maplink:active{transform:translateY(1px)}
+
+/* ---------- 투어 ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 4px}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:620px;font-size:13.5px}
+table.cmp th,table.cmp td{padding:7px 7px;border-bottom:1.5px dashed #E1DACE;text-align:left;vertical-align:top}
+table.cmp th{background:var(--ice-soft);color:var(--ice-deep);font-size:12.5px;font-weight:700;
+  border-bottom:2px solid #BFDCEC;position:sticky;top:0}
+table.cmp th:first-child{border-top-left-radius:10px}
+table.cmp th:last-child{border-top-right-radius:10px}
+table.cmp td.name{font-weight:700;white-space:nowrap}
+@media (max-width:600px){
+  table.cmp{min-width:0;font-size:13px}
+  table.cmp th:nth-child(4), table.cmp td:nth-child(4){display:none}
+  table.cmp th, table.cmp td{padding:7px 5px}
+}
+table.cmp tr:last-child td{border-bottom:0}
+.price{font-weight:700;color:#B3453C;white-space:nowrap}
+.tourcard{border:2px solid var(--ink);border-radius:16px;padding:11px 12px;margin-top:10px;background:#fff;box-shadow:0 3px 0 rgba(18,32,46,.1)}
+.tourcard .top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.tourcard .rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  border-radius:8px;background:var(--navy);color:#fff;border:2px solid var(--ink);font-size:12px;font-weight:700;padding:0 5px}
+.tourcard .tname{font-size:16.5px;font-weight:700;line-height:1.3}
+.tourcard .tprice{margin-left:auto;font-weight:700;color:#B3453C;white-space:nowrap}
+.tourcard ul{margin:6px 0 8px;padding-left:17px;font-size:13.5px;line-height:1.55}
+.tourcard ul li{margin:1px 0}
+.tourcard .cta{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  border:2.5px solid var(--ink);border-radius:12px;padding:7px 11px;font-size:13.5px;font-weight:700;
+  background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 3px 0 rgba(18,32,46,.18);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.small{padding:4px 9px;font-size:12.5px;border-width:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* 필터 칩 */
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 10px}
+.chip{cursor:pointer;border:2px solid #D8D2C8;background:#fff;border-radius:999px;padding:2px 10px;
+  font-size:12.8px;font-weight:700;color:#6C7682;line-height:1.7}
+.chip.on{background:var(--navy);border-color:var(--ink);color:#fff}
+.foodlist{list-style:none;margin:0;padding:0}
+.food{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1.5px dashed #E7E1D6}
+.food:last-child{border-bottom:0}
+.food .ficon{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--ice-soft)}
+.food .fbody{flex:1;min-width:0}
+.food .fname{font-size:15.5px;font-weight:700;line-height:1.3}
+.food .fwhere{font-size:12.5px;color:var(--muted);line-height:1.4}
+.food .fwhy{font-size:13px;color:#4C5865;line-height:1.45;margin-top:1px}
+.food .fmap{flex:0 0 auto;margin-top:3px}
+
+/* ---------- 체크리스트 ---------- */
+.progress{height:13px;background:#EDE7DC;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:2px 0 8px}
+.progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ice-deep),var(--ice));
+  border-radius:999px;transition:width .3s ease}
+.progline{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700}
+.checkgroup{margin-top:12px}
+.checkgroup h3{display:flex;align-items:center;gap:5px;font-size:15.5px;color:var(--navy);margin-bottom:3px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1.5px dashed #EAE4DA}
+.clist li:last-child{border-bottom:0}
+.ck{display:flex;gap:8px;align-items:flex-start;cursor:pointer;flex:1;font-size:15px;line-height:1.4}
+.ck input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:21px;height:21px;margin:1px 0 0;
+  border:2px solid var(--ink);border-radius:7px;background:#fff;position:relative;cursor:pointer}
+.ck input:checked{background:var(--ice-deep);border-color:var(--ink)}
+.ck input:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;font-weight:700;line-height:1}
+.ck .ctxt{flex:1}
+.ck .cnote{display:block;font-size:12.3px;color:var(--muted);line-height:1.4}
+.clist li.done .ctxt{color:#9AA3AC;text-decoration:line-through}
+.delx{cursor:pointer;border:0;background:transparent;color:#B3ABA1;font-size:15px;padding:2px 4px;line-height:1}
+.delx:active{color:#B3453C}
+.addrow{display:flex;gap:6px;margin-top:9px}
+.addrow input{flex:1;border:2px solid #D8D2C8;border-radius:11px;padding:7px 9px;font-size:14.5px;background:#fff;min-width:0}
+.addrow input:focus{outline:none;border-color:var(--ice-deep)}
+
+/* ---------- 정산 ---------- */
+.rateRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--ice-soft);
+  border:2px dashed #BFDCEC;border-radius:13px;padding:8px 10px;font-size:14px}
+.rateRow input{width:74px;border:2px solid var(--ink);border-radius:9px;padding:3px 7px;font-size:14.5px;
+  text-align:right;background:#fff;font-weight:700}
+.rateRow .arrow{font-weight:700;color:var(--ice-deep)}
+.memberRow{display:flex;gap:6px;flex-wrap:wrap}
+.memberRow .mfield{flex:1;min-width:92px;position:relative}
+.memberRow label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:1px}
+.memberRow input{width:100%;border:2px solid #D8D2C8;border-radius:10px;padding:5px 8px;font-size:14.5px;background:#fff;font-weight:700}
+.sumGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.sumBox{border:2px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff;box-shadow:0 3px 0 rgba(18,32,46,.1)}
+.sumBox .lab{font-size:12px;color:var(--muted);font-weight:700}
+.sumBox .val{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sumBox.key{background:var(--navy);color:#fff;border-color:var(--ink)}
+.sumBox.key .lab{color:rgba(255,255,255,.8)}
+.sumBox.key .val{color:var(--gold)}
+.expform{border:2px dashed #D6D0C6;border-radius:14px;padding:10px;margin-top:10px;background:#fff}
+.expform .row{display:flex;gap:6px;flex-wrap:wrap}
+.expform .f{flex:1;min-width:0}
+.expform .f.full{flex-basis:100%}
+.expform .f.cur{flex:0 0 92px}
+.expform .f.amt{flex:1 1 90px}
+.expform .f.who{flex:1 1 110px}
+.expform label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:1px}
+.expform input,.expform select{width:100%;border:2px solid #D8D2C8;border-radius:10px;padding:6px 8px;
+  font-size:14.5px;background:#fff}
+.expform input:focus,.expform select:focus{outline:none;border-color:var(--ice-deep)}
+.splitrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.splitrow .sl{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+.splitck{display:inline-flex;align-items:center;gap:4px;border:2px solid #D8D2C8;border-radius:999px;
+  padding:1px 9px;font-size:12.5px;font-weight:700;cursor:pointer;background:#fff;line-height:1.8}
+.splitck input{appearance:none;-webkit-appearance:none;width:13px;height:13px;border:2px solid #9AA3AC;border-radius:4px;margin:0;position:relative;cursor:pointer}
+.splitck input:checked{background:var(--ice-deep);border-color:var(--ice-deep)}
+.splitck input:checked::after{content:"✓";position:absolute;inset:-3px 0 0 0;color:#fff;font-size:10px;text-align:center;line-height:1.2}
+.splitck:has(input:checked){background:var(--ice-soft);border-color:var(--ice-deep);color:var(--ice-deep)}
+.explist{list-style:none;margin:10px 0 0;padding:0}
+.exp{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1.5px dashed #E7E1D6}
+.exp:last-child{border-bottom:0}
+.exp .eb{flex:1;min-width:0}
+.exp .etitle{display:block;font-size:15px;font-weight:700;line-height:1.3}
+.exp .emeta{display:block;font-size:12.3px;color:var(--muted);line-height:1.45}
+.exp .eamt{text-align:right;white-space:nowrap;font-weight:700;font-size:14.5px;line-height:1.3}
+.exp .eamt .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.balance{list-style:none;margin:8px 0 0;padding:0}
+.balance li{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1.5px dashed #E7E1D6;font-size:14px}
+.balance li:last-child{border-bottom:0}
+.balance .bn{font-weight:700;min-width:64px}
+.balance .bcalc{color:var(--muted);font-size:12.3px;flex:1}
+.balance .bres{font-weight:700;white-space:nowrap}
+.balance .bres.get{color:var(--ice-deep)}
+.balance .bres.pay{color:#B3453C}
+.balance .bres.zero{color:#7C8A96}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:14px 6px;line-height:1.5}
+.jsonrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1.5px dashed #E1DACE}
+.jsonrow .btn{flex:1;min-width:100px}
+
+/* ---------- 정할 것 ---------- */
+.decision{border:2px solid var(--ink);border-radius:16px;padding:10px 11px;margin-bottom:9px;background:#fff;box-shadow:0 3px 0 rgba(18,32,46,.1)}
+.decision .dhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.decision .dq{font-size:15.5px;font-weight:700;line-height:1.3}
+.decision .dicon{font-size:16px}
+.optrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.opt{cursor:pointer;border:2px solid #D8D2C8;background:#fff;border-radius:11px;padding:3px 9px;
+  font-size:13px;font-weight:700;color:#5C6874;line-height:1.55;text-align:left}
+.opt.on{background:var(--navy);border-color:var(--ink);color:#fff;box-shadow:0 2px 0 rgba(18,32,46,.18)}
+.opt:active{transform:translateY(1px)}
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.wx .wxbox{border:2px solid var(--ink);border-radius:13px;padding:6px 4px;text-align:center;background:#fff}
+.wx .wxbox .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.wx .wxbox .v{font-size:16px;font-weight:700;line-height:1.25}
+.wx .wxbox .s{font-size:11px;color:var(--muted)}
+.wishlist{list-style:none;margin:8px 0 0;padding:0}
+.wishlist li{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-bottom:1.5px dashed #E7E1D6;font-size:14.5px}
+.wishlist li:last-child{border-bottom:0}
+.wishlist .wn{flex:1;line-height:1.4}
+.tipcard{background:linear-gradient(160deg,var(--ice-soft),#F7FCFF);border:2px solid var(--ink);border-radius:16px;padding:10px 12px}
+.tipcard ul{margin:4px 0 0;padding-left:17px;font-size:13.5px;line-height:1.6}
+
+.foot{text-align:center;color:rgba(255,255,255,.72);font-size:11.5px;margin:6px 14px 0;line-height:1.6}
+.foot b{color:#fff}
+
+/* 토스트 */
+#urlBox{position:fixed;inset:0;z-index:620;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,22,39,.62)}
+#urlBox.on{display:flex}
+.urlcard{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:14px;width:100%;max-width:380px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.urlcard b{display:block;font-size:15px;margin-bottom:6px}
+.urlcard input{width:100%;border:2px solid #D8D2C8;border-radius:10px;padding:8px;font-size:13.5px;background:#fff}
+.urlcard .btn{margin-top:9px;width:100%}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  z-index:600;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:999px;
+  padding:7px 15px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:760px){
+  body{font-size:17.5px}
+  .card{margin:0 10px 16px}
+  .hero{padding:54px 16px 46px}
+  .hero h1{font-size:38px}
+  .tl li{grid-template-columns:66px 16px 1fr}
+  .tl .tc{font-size:16px}
+  .ic-title{font-size:42px}
+}
+@media (min-width:1000px){
+  body{font-size:18px}
+  .wrap{max-width:980px}
+  .card{padding:18px 20px 20px;margin:0 10px 18px}
+  .hero h1{font-size:42px}
+  .tab{font-size:13px;padding:8px 1px}
+  .tab .te{font-size:19px}
+  .tl .tc{font-size:17px}
+  .tl li{grid-template-columns:74px 16px 1fr;padding:9px 0}
+  .food .fname{font-size:16.5px}
+  .food .fwhy{font-size:14px}
+  .hint{font-size:13.5px}
+}
+@media (max-width:400px){
+  body{font-size:16.5px}
+  .hero h1{font-size:28px}
+  .tab{font-size:10.8px}
+  .tab .te{font-size:16px}
+  .tl li{grid-template-columns:52px 14px 1fr}
+  .tl .tt{font-size:12px}
+  .tl .tc{font-size:15px}
+  .sumBox .val{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<!-- ══════════ ❄️ 커버 ══════════ -->
+<div class="inviteOverlay" id="inviteOverlay" role="dialog" aria-modal="true" aria-labelledby="inviteTitle" aria-hidden="true">
+  <div class="inviteCard" id="inviteCard">
+    <div class="ic-ribbon">YOU'RE INVITED</div>
+    <div class="ic-in">
+      <div class="ic-sky" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="mtn"></div>
+        <div class="mtn two"></div>
+      </div>
+      <div class="ic-top">
+        <div class="ic-kicker">WINTER IN HOKKAIDO</div>
+        <h2 class="ic-title" id="inviteTitle"><small>2027</small>SAPPORO ❄️</h2>
+      </div>
+      <div class="ic-mid" aria-hidden="true">
+        <div class="route">
+          <svg viewBox="0 0 300 70" fill="none" aria-hidden="true">
+            <path d="M8 54 C 70 6, 230 6, 292 54" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+            <circle cx="8" cy="54" r="5" fill="#FFFFFF"/>
+            <circle cx="8" cy="54" r="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+            <circle cx="292" cy="54" r="5" fill="#EE6E9F" stroke="#fff" stroke-width="2"/>
+            <text x="150" y="26" text-anchor="middle" font-size="26" fill="#fff" transform="rotate(-6 150 26)" style="text-shadow:0 1px 4px rgba(10,40,66,.5)">✈</text>
+          </svg>
+          <div class="rl"><span>부산 PUS</span><span>신치토세 CTS</span></div>
+          <div class="rc">직항 약 2시간 30분 · 시차 없음</div>
+        </div>
+      </div>
+      <div class="ic-bottom">
+        <div class="ic-meta">
+          2027. 03. 02 (화) – 03. 05 (금)
+          <span class="ic-sub">여자 셋 · 3박 4일 · 부산 출발</span>
+        </div>
+        <div class="ic-dday" id="coverDday">D-75 · 눈을 만나러 가요</div>
+        <button class="ic-go" id="inviteEnter" type="button">❄️ 여행 시작하기</button>
+        <button class="ic-share" id="coverShare" type="button">🔗 링크 복사</button>
+        <div class="ic-foot">일정 · 투어 · 준비물 · 정산 · 정할 것</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="flakes" aria-hidden="true"></div>
+  <div class="kicker">WINTER IN HOKKAIDO</div>
+  <h1>❄️ 2027 삿포로 <span class="tip">여자 셋의 3박 4일</span></h1>
+  <div class="sub">2027.03.02(화) ~ 03.05(금) · 부산 출발</div>
+  <div class="ddwrap">
+    <span class="ddchip pink" id="heroDday">D-75</span>
+    <span class="ddchip" id="heroSeason">3월 초 삿포로 · 눈이 남아 있는 시기</span>
+  </div>
+  <div class="heroBtns">
+    <button class="hbtn" id="shareBtn" type="button">🔗 링크 복사</button>
+    <button class="hbtn ghost" id="coverOpen" type="button">❄️ 커버 보기</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="여행 탭">
+  <button class="tab on" data-tab="schedule" role="tab" aria-selected="true"><span class="te">📅</span><span>일정표</span></button>
+  <button class="tab" data-tab="tours" role="tab" aria-selected="false"><span class="te">🚌</span><span>투어·맛집</span></button>
+  <button class="tab" data-tab="packing" role="tab" aria-selected="false"><span class="te">🧳</span><span>준비물</span></button>
+  <button class="tab" data-tab="money" role="tab" aria-selected="false"><span class="te">💴</span><span>정산</span></button>
+  <button class="tab" data-tab="decide" role="tab" aria-selected="false"><span class="te">💬</span><span>정할 것</span></button>
+</nav>
+
+<main>
+<!-- ══════════════ 1. 일정표 ══════════════ -->
+<section id="tab-schedule">
+
+  <div class="card">
+    <h2><span class="u">여행 정보</span> <span class="badge pink" style="margin-left:auto">미정은 채워둬요</span></h2>
+    <div class="memoGrid">
+      <div class="memofield">
+        <label for="mFlight">✈️ 항공 (부산 ↔ 신치토세)</label>
+        <input id="mFlight" data-memo="flight" type="text" placeholder="예: 03/02 김해 09:20 → 신치토세 11:55 / 03/05 18:40 → 21:20">
+      </div>
+      <div class="memofield">
+        <label for="mHotel">🏨 숙소</label>
+        <input id="mHotel" data-memo="hotel" type="text" placeholder="예: 호텔 이름 · 오도리역 도보 5분">
+      </div>
+      <div class="memofield">
+        <label for="mAddr">📍 숙소 주소 (지도 검색용)</label>
+        <input id="mAddr" data-memo="addr" type="text" placeholder="정해지면 여기에 붙여넣기">
+      </div>
+    </div>
+    <div class="navrow" style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+      <a class="btn small" id="hotelMap" href="#" target="_blank" rel="noopener">🗺️ 숙소 지도</a>
+      <a class="btn small" href="https://map.naver.com/p/search/%EC%82%BF%ED%8F%AC%EB%A1%9C%20%EC%97%AC%ED%96%89" target="_blank" rel="noopener">🟢 네이버지도</a>
+      <span class="badge ghost" style="align-self:center">입력은 이 폰에만 저장</span>
+    </div>
+    <div class="memonote" id="memoNote"><span class="dot"></span><span>항공·숙소가 정해지면 이 칸에 적어두세요. 자동 저장돼요.</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">큰 그림</span> <span class="badge ice">3박 4일</span></h2>
+    <div class="info" style="display:grid;grid-template-columns:56px 1fr;font-size:14.5px">
+      <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">1일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)">도착 · 삿포로 시내 · 첫 끼(스시 or 징기스칸) · 돈키호테</div>
+      <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">2일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)"><b>비에이 투어</b> (하루 종일) · 준페이 · 스스키노 밤</div>
+      <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">3일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)"><b>오타루</b> 당일치기 · 운하 · 삼각시장 · 시내 쇼핑 · 대욕장</div>
+      <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">4일차</div><div style="padding:6px 0">니조시장 아침 · 공항 쇼핑 · 부산 도착</div>
+    </div>
+    <span class="hint">비에이 투어는 <b>2일차(3/3 수)</b>로 잡았어요. 투어를 3일차로 바꾸면 오타루를 2일차로 옮기면 됩니다.</span>
+  </div>
+
+  <div class="card">
+    <div class="dayhead">
+      <span class="dnum">1</span>
+      <span><span class="dtitle">3월 2일 (화) · 도착</span><span class="dsub">부산 → 신치토세 → 삿포로 시내</span></span>
+    </div>
+    <ul class="tl" data-day="1"></ul>
+    <span class="hint">💡 첫날은 <b>비행기 시간에 다 맞춰요.</b> 도착이 늦으면 저녁만 가볍게, 이른 도착이면 오도리 눈축제 자리 산책까지.</span>
+  </div>
+
+  <div class="card">
+    <div class="dayhead">
+      <span class="dnum">2</span>
+      <span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">투어로 하루 종일 (07:00~18:30 예상)</span></span>
+    </div>
+    <ul class="tl" data-day="2"></ul>
+    <span class="hint">💡 투어는 <b>전날 밤에 준비</b> — 핫팩·보조배터리·장갑·현금(준페이). 아침은 편의점 도시락으로!</span>
+  </div>
+
+  <div class="card">
+    <div class="dayhead">
+      <span class="dnum">3</span>
+      <span><span class="dtitle">3월 4일 (목) · 오타루</span><span class="dsub">미나미오타루 → 운하 → 삼각시장 → 삿포로</span></span>
+    </div>
+    <ul class="tl" data-day="3"></ul>
+    <span class="hint">💡 오타루는 <b>걷는 도시</b>라 방수 부츠가 필수. JR 쾌속으로 삿포로역→미나미오타루 약 45분.</span>
+  </div>
+
+  <div class="card">
+    <div class="dayhead">
+      <span class="dnum">4</span>
+      <span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 공항 → 부산</span></span>
+    </div>
+    <ul class="tl" data-day="4"></ul>
+    <span class="hint">💡 공항은 <b>출발 2시간 30분 전</b> 도착 권장. 신치토세 공항 쇼핑(르타오·시키사이·료카)이 마지막 코스!</span>
+  </div>
+</section>
+
+<!-- ══════════════ 2. 투어·맛집 ══════════════ -->
+<section id="tab-tours" hidden>
+  <div class="card">
+    <h2><span class="u">비에이 투어 4선</span> <span class="badge gold">3월 초</span></h2>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>투어</th><th>가격(1인)</th><th>출발 → 복귀</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td class="name">인디고트래블</td><td class="price">79,000원</td><td>07:40 삿포로역<br>→ 18:30</td><td>DSLR 사진 촬영 포함 · 아침 일찍 출발</td></tr>
+          <tr><td class="name">삿포로베이스캠프</td><td class="price">72,000원</td><td>07:00<br>→ 17:30</td><td>49인승 대형버스 · 준페이 매장 확정 · <b>3/1~10 한정</b></td></tr>
+          <tr><td class="name">라쿠투어</td><td class="price">59,900원~</td><td>07:40 오도리<br>→ 18:00</td><td>가장 저렴 · 눈썰매/알파카 체험</td></tr>
+          <tr><td class="name">투어스토리</td><td class="price">69,662원</td><td>10:30 오도리<br>→ 21:05</td><td>늦게 출발 · <b>청의호수 라이트업</b> 야경</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <span class="hint">가격·시간은 <b>2026-12-17 조회 기준</b>이에요. 3월 초 실제 운영 여부와 잔여석은 예약 페이지에서 꼭 다시 확인!</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">투어 자세히</span> <span class="badge ice">예약은 원하는 것만</span></h2>
+
+    <div class="tourcard">
+      <div class="top"><span class="rank">1</span><span class="tname">인디고트래블</span><span class="tprice">79,000원</span></div>
+      <ul>
+        <li><b>07:40 삿포로역</b> 출발 → 18:30 복귀</li>
+        <li>DSLR로 찍어주는 사진 포함 — 셋이서 사진 남기기 좋음</li>
+        <li>아침이 빠른 대신 저녁에 삿포로 도착해 스스키노 갈 시간이 넉넉</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="https://experiences.myrealtrip.com/products/3417852" target="_blank" rel="noopener">예약 페이지 열기</a>
+      </div>
+    </div>
+
+    <div class="tourcard">
+      <div class="top"><span class="rank">2</span><span class="tname">삿포로베이스캠프 (49인승)</span><span class="tprice">72,000원</span></div>
+      <ul>
+        <li><b>07:00 출발</b> → 17:30 복귀 · 가장 빡빡한 일정</li>
+        <li><b>준페이 매장이 확정</b> — 비에이 오므라이스 먹으러 가는 거면 이게 제일 확실</li>
+        <li>3/1~10 한정 상품이라 우리 날짜(3/3)에 딱 맞음</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="https://experiences.myrealtrip.com/products/3418721" target="_blank" rel="noopener">예약 페이지 열기</a>
+      </div>
+    </div>
+
+    <div class="tourcard">
+      <div class="top"><span class="rank">3</span><span class="tname">라쿠투어</span><span class="tprice">59,900원~</span></div>
+      <ul>
+        <li><b>07:40 오도리</b> 출발 → 18:00 복귀</li>
+        <li>가장 저렴 · 눈썰매·알파카 체험 포함</li>
+        <li>체험 위주라 사진·풍경보다 액티비티를 원하면 추천</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="https://experiences.myrealtrip.com/products/3153598" target="_blank" rel="noopener">예약 페이지 열기</a>
+      </div>
+    </div>
+
+    <div class="tourcard">
+      <div class="top"><span class="rank">4</span><span class="tname">투어스토리</span><span class="tprice">69,662원</span></div>
+      <ul>
+        <li><b>10:30 오도리</b> 출발 → 21:05 복귀 · 유일하게 늦게 출발</li>
+        <li>아침을 여유 있게, 대신 삿포로 복귀가 밤 9시</li>
+        <li><b>청의호수 라이트업</b> 야경이 목적이면 이걸로</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="https://experiences.myrealtrip.com/products/5624093" target="_blank" rel="noopener">예약 페이지 열기</a>
+      </div>
+    </div>
+
+    <div class="jsonrow">
+      <a class="btn" href="https://japantourpick.com/guide/season" target="_blank" rel="noopener">📊 전체 비교표 (재팬투어픽)</a>
+    </div>
+    <span class="hint">셋이 고르는 기준 추천: <b>사진</b>이면 인디고트래블 · <b>준페이</b>면 베이스캠프 · <b>가격</b>이면 라쿠투어 · <b>야경</b>이면 투어스토리.</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">맛집 리스트</span> <span class="badge ghost">눌러서 필터</span></h2>
+    <div class="chips" id="foodChips"></div>
+    <ul class="foodlist" id="foodList"></ul>
+    <span class="hint">이름을 누르면 구글 지도 검색으로 열려요. 영업시간·휴무는 그날 다시 확인하는 게 안전해요.</span>
+  </div>
+</section>
+
+<!-- ══════════════ 3. 준비물 ══════════════ -->
+<section id="tab-packing" hidden>
+  <div class="card">
+    <h2><span class="u">3월 삿포로 준비물</span> <span class="badge ice" id="packPct">0%</span></h2>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="progline"><span id="progTxt">0 / 0</span><span>체크는 이 폰에 저장돼요</span></div>
+    <div id="packGroups"></div>
+    <div class="addrow">
+      <input id="packInput" type="text" placeholder="내 물건 추가 (예: 렌즈, 여분 양말)" maxlength="40">
+      <button class="btn small primary" id="packAdd" type="button">추가</button>
+    </div>
+    <span class="hint">추가한 항목은 아래 <b>내가 추가한 것</b>에 모여요. 다 챙기면 하나씩 지워도 됩니다.</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">알아두면 좋은 것</span></h2>
+    <div class="tipcard">
+      <ul>
+        <li><b>신발이 제일 중요.</b> 3월 삿포로 길은 눈·얼음이 섞여 미끄러워요. 방수 부츠 + 미끄럼 방지(아이젠) 필수.</li>
+        <li><b>전압은 100V, 콘센트는 A타입(돼지코).</b> 한국 플러그 그대로 꽂히지만 110V 변환 돼지코 하나 있으면 편해요.</li>
+        <li><b>현금 조금은 꼭.</b> 시장·작은 가게는 카드가 안 되는 곳이 있어요.</li>
+        <li><b>핫팩은 한국에서 사 가기.</b> 일본도 팔지만 가격이 세요.</li>
+        <li><b>보조배터리</b>는 추운 곳에서 배터리가 빨리 닳아요. 가방 안쪽(몸 가까이)에 넣어두면 덜 닳아요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 4. 정산 ══════════════ -->
+<section id="tab-money" hidden>
+  <div class="card">
+    <h2><span class="u">환율</span> <span class="badge gold">직접 입력</span></h2>
+    <div class="rateRow">
+      <span>100엔 =</span>
+      <input id="rateInput" type="number" inputmode="decimal" min="1" step="1" value="930">
+      <span>원</span>
+      <span class="arrow" style="margin-left:auto;font-size:12px">예시값이에요 · 실제 환율로 바꿔줘</span>
+    </div>
+    <span class="hint">엔화로 적은 금액은 이 환율로 원화 환산돼요. 여행 중에 바꾸면 전체가 다시 계산됩니다.</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">함께 쓰는 사람</span> <span class="badge ice">3명</span></h2>
+    <div class="memberRow" id="memberRow"></div>
+    <span class="hint">이름은 원하는 닉네임으로 바꿔도 돼요. 이 폰에만 저장되고 공개 페이지엔 안 올라가요.</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">경비 추가</span></h2>
+    <div class="expform">
+      <div class="row">
+        <div class="f full">
+          <label for="expTitle">내용</label>
+          <input id="expTitle" type="text" placeholder="예: 스시 저녁" maxlength="30">
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div class="f cur">
+          <label for="expCur">통화</label>
+          <select id="expCur"><option value="JPY">엔화</option><option value="KRW">원화</option></select>
+        </div>
+        <div class="f amt">
+          <label for="expAmt">금액</label>
+          <input id="expAmt" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        </div>
+        <div class="f who">
+          <label for="expPayer">낸 사람</label>
+          <select id="expPayer"></select>
+        </div>
+      </div>
+      <div class="splitrow" id="splitRow"><span class="sl">나눌 사람</span></div>
+      <button class="btn primary" id="expAdd" type="button" style="width:100%;margin-top:8px">＋ 추가하기</button>
+    </div>
+    <ul class="explist" id="expList"></ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">정산 요약</span></h2>
+    <div class="sumGrid">
+      <div class="sumBox"><div class="lab">총 지출</div><div class="val" id="sumTotal">0원</div></div>
+      <div class="sumBox key"><div class="lab">1인당</div><div class="val" id="sumPer">0원</div></div>
+    </div>
+    <ul class="balance" id="balanceList"></ul>
+    <span class="hint">“받을 돈”은 먼저 낸 사람에게 돌려받을 금액이에요. 계산이 애매하면 여행 끝날 때 이 화면 그대로 보여주면 끝!</span>
+    <div class="jsonrow">
+      <button class="btn small" id="expExport" type="button">⬇️ JSON 내보내기</button>
+      <button class="btn small" id="expImportBtn" type="button">⬆️ 불러오기</button>
+      <button class="btn small" id="expClear" type="button">🗑️ 전체 지우기</button>
+      <input type="file" id="expImport" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 5. 정할 것 ══════════════ -->
+<section id="tab-decide" hidden>
+  <div class="card">
+    <h2><span class="u">셋이서 정할 것</span> <span class="badge pink">눌러서 고르기</span></h2>
+    <div id="decisionBox"></div>
+    <span class="hint">고른 건 이 폰에만 저장돼요. 셋이 같이 쓰려면 각자 고르고 화면 보여주기!</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">3월 초 삿포로 날씨</span> <span class="badge ice">평년 기준</span></h2>
+    <div class="wx">
+      <div class="wxbox"><div class="k">낮 최고</div><div class="v">약 3°C</div><div class="s">맑으면 따뜻</div></div>
+      <div class="wxbox"><div class="k">밤 최저</div><div class="v">약 -4°C</div><div class="s">체감 더 추움</div></div>
+      <div class="wxbox"><div class="k">눈</div><div class="v">많음</div><div class="s">길이 얼음</div></div>
+    </div>
+    <div class="tipcard" style="margin-top:9px">
+      <ul>
+        <li><b>옷:</b> 히트텍 상하 + 니트 + 숏패딩. 실내는 뜨거워서 <b>벗기 쉬운</b> 레이어드가 답.</li>
+        <li><b>비에이</b>는 삿포로보다 5~10°C 더 추워요. 그날은 핫팩 두 개, 목도리까지.</li>
+        <li><b>오타루</b>는 바닷바람 때문에 운하에서 특히 추워요. 귀도리나 비니 필수.</li>
+        <li><b>해는 18시 전후</b>에 져요. 오타루 운하 노을·야경은 17~18시가 황금 시간.</li>
+        <li>3월 초는 <b>눈이 녹기 시작</b>하는 때라 낮에는 질퍽해요. 방수 신발이 진짜 중요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="u">위시리스트</span> <span class="badge ghost" id="wishCount">0개</span></h2>
+    <ul class="wishlist" id="wishList"></ul>
+    <div class="addrow">
+      <input id="wishInput" type="text" placeholder="먹고 싶은 것 · 사고 싶은 것 · 가보고 싶은 곳" maxlength="60">
+      <button class="btn small primary" id="wishAdd" type="button">추가</button>
+    </div>
+    <span class="hint">예: “르타오 치즈케이크”, “돈키호테에서 향수”, “오타루 오르골 사기”</span>
+  </div>
+</section>
+</main>
+
+<div class="foot">
+  <b>2027 삿포로 · 여자 셋</b><br>
+  체크·정산·메모는 이 기기에만 저장돼요 · 개인정보는 넣지 않았어요
+</div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="urlBox" role="dialog" aria-label="링크 주소">
+  <div class="urlcard">
+    <b>이 주소를 복사해서 보내주세요</b>
+    <input id="urlInput" readonly>
+    <button class="btn primary" id="urlClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════ 상태 ══════════════════ */
+var LS = "sapporo2027.v1";
+var START = new Date(2027, 2, 2, 0, 0, 0);
+var END = new Date(2027, 2, 5, 23, 59, 59);
+var DEF = {
+  tab: "schedule",
+  members: ["나", "친구 1", "친구 2"],
+  rate: 930,
+  expenses: [],
+  checks: {},
+  custom: [],
+  memo: { flight: "", hotel: "", addr: "" },
+  decisions: {},
+  wish: [],
+  coverSeen: false
+};
+var S = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(LS);
+    if(!raw) return JSON.parse(JSON.stringify(DEF));
+    var o = JSON.parse(raw);
+    var s = JSON.parse(JSON.stringify(DEF));
+    for(var k in o){ if(o[k] !== undefined && o[k] !== null) s[k] = o[k]; }
+    if(!Array.isArray(s.members) || s.members.length !== 3) s.members = DEF.members.slice();
+    if(!Array.isArray(s.expenses)) s.expenses = [];
+    if(!Array.isArray(s.custom)) s.custom = [];
+    if(!Array.isArray(s.wish)) s.wish = [];
+    if(typeof s.checks !== "object" || !s.checks) s.checks = {};
+    if(typeof s.decisions !== "object" || !s.decisions) s.decisions = {};
+    if(!s.memo || typeof s.memo !== "object") s.memo = {flight:"",hotel:"",addr:""};
+    if(typeof s.rate !== "number" || !(s.rate > 0)) s.rate = DEF.rate;
+    return s;
+  }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
+}
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify(S)); }
+  catch(e){ toast("저장 공간이 부족해요"); }
+}
+function $(sel){ return document.querySelector(sel); }
+function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+function yen(n){ return Math.round(n).toLocaleString("ko-KR") + "엔"; }
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2100);
+}
+function mapUrl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+var MAP_LABEL = {
+  "回転寿司 トリトン 札幌":"토리톤 스시",
+  "ジンギスカン だるま すすきの":"다루마",
+  "ドン・キホーテ 札幌 狸小路":"돈키호테",
+  "札幌駅":"삿포로역",
+  "大通公園":"오도리공원",
+  "ジュンぺい 美瑛":"준페이",
+  "海鮮居酒屋 はち丸 すすきの":"하치마루",
+  "氷雪の門 すすきの":"효세쓰노몬",
+  "パフェテリア ミルク村 札幌":"밀크무라",
+  "小樽オルゴール堂 本館":"오르골당",
+  "ルタオ 小樽本店":"르타오",
+  "かま栄 小樽本店":"가마에이",
+  "小樽 三角市場":"삼각시장",
+  "小樽運河":"오타루 운하",
+  "白樺山荘 札幌":"시라카바산소",
+  "スープカレー GARAKU 札幌":"GARAKU",
+  "二条市場 どんぶり茶屋":"돈부리차야",
+  "二条市場":"니조시장",
+  "新千歳空港":"신치토세 공항"
+};
+
+/* ══════════════════ D-day ══════════════════ */
+function ddayText(){
+  var now = new Date();
+  var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var s0 = new Date(START.getFullYear(), START.getMonth(), START.getDate());
+  var diff = Math.round((s0 - d0) / 86400000);
+  if(now > END) return { short:"다녀왔어요 ❄️", long:"다녀왔어요 ❄️" };
+  if(diff === 0) return { short:"D-DAY", long:"D-DAY · 오늘 출발! ✈️" };
+  if(diff < 0){
+    var day = Math.floor((d0 - s0) / 86400000) + 1;
+    return { short:"여행 " + day + "일차", long:"여행 중 · " + day + "일차 ❄️" };
+  }
+  return { short:"D-" + diff, long:"D-" + diff + " · 눈을 만나러 가요" };
+}
+function renderDday(){
+  var d = ddayText();
+  $("#heroDday").textContent = d.short;
+  $("#coverDday").textContent = d.long;
+}
+
+/* ══════════════════ 탭 ══════════════════ */
+var TABS = ["schedule","tours","packing","money","decide"];
+function showTab(name, scroll){
+  if(TABS.indexOf(name) < 0) name = "schedule";
+  S.tab = name; save();
+  $all(".tab").forEach(function(b){
+    var on = b.getAttribute("data-tab") === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  TABS.forEach(function(t){ $("#tab-" + t).hidden = (t !== name); });
+  if(scroll !== false) window.scrollTo(0, 0);
+}
+$all(".tab").forEach(function(b){
+  b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+});
+
+/* ══════════════════ 커버 ══════════════════ */
+function openCover(){
+  var ov = $("#inviteOverlay");
+  ov.classList.add("on"); ov.setAttribute("aria-hidden","false");
+  document.body.classList.add("invite-open");
+}
+function closeCover(){
+  var ov = $("#inviteOverlay");
+  ov.classList.add("hide");
+  setTimeout(function(){
+    ov.classList.remove("on"); ov.classList.remove("hide");
+    ov.setAttribute("aria-hidden","true");
+    document.body.classList.remove("invite-open");
+  }, 300);
+  S.coverSeen = true; save();
+}
+$("#inviteEnter").addEventListener("click", closeCover);
+$("#coverShare").addEventListener("click", function(){ copyText(location.href.split("#")[0]); });
+$("#coverOpen").addEventListener("click", openCover);
+
+/* ══════════════════ 공유 / 링크 복사 ══════════════════ */
+function shareLink(){
+  var url = location.href.split("#")[0];
+  if(navigator.share){
+    navigator.share({ title:"❄️ 2027 삿포로 · 여자 셋 3박 4일", text:"3월 2~5일 삿포로 여행 페이지", url:url })
+      .catch(function(){});
+    return;
+  }
+  copyText(url);
+}
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("링크 복사 완료! 붙여넣기 하면 돼요"); },
+      function(){ fallbackCopy(txt); });
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast("링크 복사 완료!"); }
+  catch(e){ showUrlFallback(); }
+  document.body.removeChild(ta);
+}
+function showUrlFallback(){
+  var box = $("#urlBox"), inp = $("#urlInput");
+  inp.value = location.href.split("#")[0];
+  box.classList.add("on");
+  setTimeout(function(){ try{ inp.select(); }catch(e){} }, 60);
+}
+$("#urlClose").addEventListener("click", function(){ $("#urlBox").classList.remove("on"); });
+$("#shareBtn").addEventListener("click", function(){ copyText(location.href.split("#")[0]); });
+
+/* ══════════════════ 일정 데이터 ══════════════════ */
+var DAYS = {
+  1: [
+    { t:"오전", h:"✈️ 김해공항 출발", d:"부산 → 신치토세 (직항 약 2시간 30분 · 시차 없음)", tip:"공항 2시간 전 도착 · 여권·eSIM 미리 확인" },
+    { t:"점심", h:"🛬 신치토세 도착", d:"입국 → JR 쾌속 에어포트로 삿포로역까지 약 40분", tip:"JR 패스 or 키타카 IC 카드 준비하면 편해요" },
+    { t:"오후", h:"🏨 숙소 체크인 · 짐 풀기", d:"삿포로 시내 숙소 (권역은 '정할 것' 탭에서)", tip:"체크인 전이면 짐 보관부터 맡기기" },
+    { t:"저녁", h:"🍣 첫 끼: 토리톤 스시 or 다루마 징기스칸", d:"회전초밥 토리톤은 웨이팅 있음 · 다루마는 연기 가득한 로컬 징기스칸", tip:"웨이팅 길면 근처 다른 지점으로!", maps:["回転寿司 トリトン 札幌","ジンギスカン だるま すすきの"] },
+    { t:"밤", h:"🛍️ 돈키호테 · 타누키코지 쇼핑", d:"오도리·스스키노 근처. 첫날 밤에 기념품 미리 담아두기", tip:"돈키호테는 심야까지 영업 · 면세는 여권 챙기기", maps:["ドン・キホーテ 札幌 狸小路"] },
+    { t:"밤", h:"♨️ 숙소 대욕장 or 시내 온천", d:"첫날은 일찍 자고 2일차 비에이 투어 준비", tip:"투어 07시 출발이면 23시 전 취침!" }
+  ],
+  2: [
+    { t:"06:00", h:"⏰ 기상 · 아침 준비", d:"편의점 도시락이나 호텔 조식. 핫팩·장갑·보조배터리 챙기기", tip:"투어 출발 20분 전 집결지 도착" },
+    { t:"07:00", h:"🚌 비에이 투어 출발", d:"투어사별 출발 시간 다름 · 삿포로역 or 오도리 집결", maps:["札幌駅","大通公園"] },
+    { t:"오전", h:"🌾 비에이 · 후라노 설경", d:"켄과 메리 나무, 흰수염폭포, 청의호수 등 코스", tip:"차 안이 덥고 밖이 추워요 — 벗기 쉬운 옷" },
+    { t:"점심", h:"🍳 준페이 (비에이)", d:"비에이 오므라이스로 유명한 집 · 투어 포함 여부 확인", tip:"준페이는 현금 결제만 되는 경우 많아요", maps:["ジュンぺい 美瑛"] },
+    { t:"오후", h:"❄️ 비에이 마을 산책", d:"투어 코스에 따라 자유시간 30~60분", tip:"사진 많이 찍어두기 — 3월 눈은 금방 녹아요" },
+    { t:"저녁", h:"🚌 삿포로 복귀 (17:30~18:30)", d:"버스에서 푹 자두면 저녁에 체력 남아요" },
+    { t:"저녁", h:"🦀 스스키노 해산물 이자카야 or 털게", d:"하치마루·효세쓰노몬 같은 집. 털게는 예산 크게 잡기", tip:"주말·수요일은 예약이 안전해요", maps:["海鮮居酒屋 はち丸 すすきの","氷雪の門 すすきの"] },
+    { t:"밤", h:"🍨 시메파르페", d:"삿포로식 마무리 파르페 — 스스키노 골목골목에 많아요", tip:"파페테리아 밀크무라도 유명해요", maps:["パフェテリア ミルク村 札幌"] }
+  ],
+  3: [
+    { t:"08:30", h:"🚃 삿포로역 → 미나미오타루", d:"JR 하코다테 본선 쾌속으로 약 45분 · 창가가 바다 뷰", tip:"왕복 표를 미리 사두면 저녁에 줄 안 서요" },
+    { t:"09:30", h:"🎶 오르골당 (메르헨가)", d:"미나미오타루역에서 도보 5분 · 오르골 고르는 재미", tip:"오르골은 부피가 있어요 — 캐리어 공간 미리 비우기", maps:["小樽オルゴール堂 本館"] },
+    { t:"11:00", h:"🧀 르타오 본점", d:"치즈케이크·르타오 쿠키 · 2층 카페에서 한 조각", tip:"케이크는 포장해서 숙소에서 먹어도 좋아요", maps:["ルタオ 小樽本店"] },
+    { t:"12:00", h:"🍢 가마에이 본점", d:"오타루 어묵 · 바로 튀겨주는 걸 먹기", tip:"줄 서서 먹는 게 정상 — 10분 정도", maps:["かま栄 小樽本店"] },
+    { t:"13:00", h:"🍣 점심: 삼각시장 카이센동", d:"오타루역 옆 시장 · 게·성게·연어알 덮밥", tip:"시장은 오후에 닫아요 — 14시 전에 가기", maps:["小樽 三角市場"] },
+    { t:"15:00", h:"📷 오타루 운하", d:"석조 창고 · 가스등 · 겨울엔 눈 덮인 운하", tip:"사진은 운하 다리 위에서 · 17시 이후 라이트업", maps:["小樽運河"] },
+    { t:"16:30", h:"🎁 오타루 쇼핑 (사카이마치)", d:"유리공예·오르골·기념품 골목", tip:"깨지기 쉬운 것 많아요 — 옷으로 감싸기" },
+    { t:"17:30", h:"🚃 삿포로 복귀", d:"오타루 → 삿포로 약 45분" },
+    { t:"저녁", h:"🍜 삿포로 라멘 or 스프카레", d:"白樺山荘(미소)·すみれ·GARAKU 스프카레", tip:"GARAKU는 웨이팅 김 — 20시 이후가 나아요", maps:["白樺山荘 札幌","スープカレー GARAKU 札幌"] },
+    { t:"밤", h:"♨️ 대욕장 · 짐 정리", d:"마지막 밤은 사우나에서 피로 풀기", tip:"내일 아침 시장 가려면 23시 취침" }
+  ],
+  4: [
+    { t:"07:30", h:"🐟 니조시장 아침", d:"돈베이(どんぶり茶屋) 카이센동 or 오이소 초밥", tip:"아침 8시 전이 한산해요 · 시장은 15시쯤 닫음", maps:["二条市場 どんぶり茶屋","二条市場"] },
+    { t:"09:30", h:"🧳 숙소 체크아웃 · 짐 정리", d:"짐은 숙소 보관 or 삿포로역 코인락커", tip:"위탁 수하물 무게 확인 (보통 15~23kg)" },
+    { t:"10:30", h:"🎁 삿포로 시내 마지막 쇼핑", d:"타누키코지·다이마루·스텔라플레이스", tip:"액체류(술·향수)는 위탁으로!" },
+    { t:"점심", h:"🚃 신치토세 공항 이동", d:"JR 쾌속 에어포트 약 40분", tip:"출발 2시간 30분 전 공항 도착" },
+    { t:"오후", h:"🛍️ 신치토세 공항 쇼핑", d:"르타오·시키사이·북해도 유제품·기념품", tip:"공항이 마지막 쇼핑 성지 — 여기서 다 사도 돼요", maps:["新千歳空港"] },
+    { t:"저녁", h:"✈️ 신치토세 → 부산", d:"비행 약 2시간 30분 · 시차 없음", tip:"세관 신고서 미리 작성" },
+    { t:"밤", h:"🏠 부산 도착", d:"수고했어요! ❄️ 사진 정리하고 정산 마무리", tip:"정산 탭에서 금액 확인하고 서로 송금" }
+  ]
+};
+function renderDays(){
+  [1,2,3,4].forEach(function(day){
+    var ul = document.querySelector('.tl[data-day="' + day + '"]');
+    ul.innerHTML = DAYS[day].map(function(it){
+      var maps = "";
+      if(it.maps && it.maps.length){
+        maps = '<span class="maprow">' + it.maps.map(function(q){
+          return '<a class="maplink" href="' + mapUrl(q) + '" target="_blank" rel="noopener">📍 ' +
+            esc(MAP_LABEL[q] || "지도") + '</a>';
+        }).join(" ") + '</span>';
+      }
+      return '<li><span class="tt">' + esc(it.t) + '</span><span class="dot"></span>' +
+        '<span class="tc"><b>' + it.h + '</b><span class="td">' + esc(it.d) + '</span>' +
+        (it.tip ? '<span class="tipbox">💡 ' + esc(it.tip) + '</span>' : '') + maps + '</span></li>';
+    }).join("");
+  });
+}
+
+/* 일정 메모 */
+$all("[data-memo]").forEach(function(inp){
+  var key = inp.getAttribute("data-memo");
+  inp.value = S.memo[key] || "";
+  inp.addEventListener("input", function(){
+    S.memo[key] = inp.value; save(); updateMemoNote();
+    if(key === "addr") updateHotelMap();
+  });
+});
+function updateMemoNote(){
+  var filled = (S.memo.flight ? 1 : 0) + (S.memo.hotel ? 1 : 0);
+  var el = $("#memoNote");
+  if(filled >= 2){
+    el.classList.remove("warn");
+    el.innerHTML = '<span class="dot"></span><span>항공·숙소 다 적혔어요. 정해지면 예약번호도 같이 적어두면 편해요.</span>';
+  } else {
+    el.classList.add("warn");
+    el.innerHTML = '<span class="dot"></span><span>' + (filled ? "하나만 더 적으면 준비 끝!" : "항공·숙소가 정해지면 이 칸에 적어두세요. 자동 저장돼요.") + '</span>';
+  }
+}
+function updateHotelMap(){
+  var q = (S.memo.addr || S.memo.hotel || "삿포로역").trim();
+  $("#hotelMap").href = mapUrl(q || "삿포로역");
+}
+
+/* ══════════════════ 맛집 ══════════════════ */
+var FOODS = [
+  { cat:"seafood", i:"🍣", name:"회전초밥 토리톤", where:"삿포로 시내·공항 지점", why:"홋카이도 인기 회전초밥. 네타가 두껍고 가성비 좋아요. 웨이팅 있음.", q:"回転寿司 トリトン 札幌" },
+  { cat:"seafood", i:"🍣", name:"네무로 하나마루", where:"삿포로역 스텔라플레이스", why:"삿포로역 안에서 초밥. 이동 전후로 들기 좋고 줄이 길어요.", q:"根室花まる ステラプレイス" },
+  { cat:"seafood", i:"🐟", name:"니조시장 · 돈부리차야", where:"니조시장 (오도리 근처)", why:"아침 카이센동. 4일차 아침 코스로 딱.", q:"二条市場 どんぶり茶屋" },
+  { cat:"seafood", i:"🦀", name:"오타루 삼각시장", where:"오타루역 옆", why:"게·성게·연어알 덮밥. 오후에 닫으니 14시 전에!", q:"小樽 三角市場" },
+  { cat:"seafood", i:"🦑", name:"하치마루 (이자카야)", where:"스스키노", why:"해산물 이자카야. 사시미·조개구이에 사케 한 잔.", q:"海鮮居酒屋 はち丸 すすきの" },
+  { cat:"seafood", i:"🦀", name:"효세쓰노몬", where:"스스키노", why:"털게·킹크랩 전문. 예산을 크게 잡는 날의 한 끼.", q:"氷雪の門 すすきの" },
+  { cat:"seafood", i:"🍣", name:"마사즈시 본점", where:"오타루", why:"오타루 대표 스시집. 예약하고 가면 안전해요.", q:"政寿司 小樽 本店" },
+  { cat:"meat", i:"🐑", name:"다루마 징기스칸", where:"스스키노 본점", why:"연기 자욱한 로컬 징기스칸. 줄 길고 옷에 냄새 배요.", q:"ジンギスカン だるま すすきの" },
+  { cat:"meat", i:"🐑", name:"마쓰오 징기스칸", where:"삿포로역 앞", why:"깔끔한 체인. 첫날 짐 풀고 바로 가기 좋아요.", q:"松尾ジンギスカン 札幌駅前" },
+  { cat:"noodle", i:"🍛", name:"스프카레 GARAKU", where:"스스키노", why:"삿포로 스프카레 대표. 20시 이후가 덜 붐벼요.", q:"スープカレー GARAKU 札幌" },
+  { cat:"noodle", i:"🍜", name:"시라카바산소", where:"스스키노", why:"된장라멘 진한 맛. 마무리 라멘으로.", q:"白樺山荘 札幌" },
+  { cat:"noodle", i:"🍜", name:"에비스소바 잇켄", where:"스스키노", why:"새우 라멘. 국물이 진해요.", q:"えびそば一幻 すすきの" },
+  { cat:"noodle", i:"🍳", name:"준페이 (비에이)", where:"비에이", why:"비에이 오므라이스. 투어 점심 코스로 유명. 현금 챙기기.", q:"ジュンぺい 美瑛" },
+  { cat:"dessert", i:"🧀", name:"르타오 본점", where:"오타루", why:"치즈케이크·쿠키. 2층 카페에서 먹고 포장까지.", q:"ルタオ 小樽本店" },
+  { cat:"dessert", i:"🍨", name:"파페테리아 밀크무라", where:"삿포로 시내", why:"아이스크림·파르페 전문. 밤 마무리로 유명.", q:"パフェテリア ミルク村 札幌" },
+  { cat:"dessert", i:"🍦", name:"유키진 파라", where:"오도리 근처", why:"홋카이도 우유 아이스크림. 낮에 잠깐 쉬기 좋아요.", q:"雪印パーラー 札幌" },
+  { cat:"dessert", i:"🍫", name:"롯카테이 삿포로 본점", where:"삿포로 시내", why:"홋카이도 대표 과자. 선물 사기 좋아요.", q:"六花亭 札幌本店" },
+  { cat:"dessert", i:"🍮", name:"가마에이", where:"오타루", why:"오타루 어묵. 튀긴 걸 그 자리에서.", q:"かま栄 小樽本店" }
+];
+var CATS = [
+  { k:"all", label:"전체" },
+  { k:"seafood", label:"🍣 해산물·스시" },
+  { k:"meat", label:"🐑 고기·징기스칸" },
+  { k:"noodle", label:"🍜 카레·라멘" },
+  { k:"dessert", label:"🍨 디저트" }
+];
+var foodCat = "all";
+function renderFood(){
+  $("#foodChips").innerHTML = CATS.map(function(c){
+    return '<button class="chip' + (foodCat === c.k ? " on" : "") + '" data-cat="' + c.k + '" type="button">' + c.label + '</button>';
+  }).join("");
+  var list = FOODS.filter(function(f){ return foodCat === "all" || f.cat === foodCat; });
+  $("#foodList").innerHTML = list.map(function(f){
+    return '<li class="food"><span class="ficon">' + f.i + '</span>' +
+      '<span class="fbody"><span class="fname">' + esc(f.name) + '</span>' +
+      '<span class="fwhere">' + esc(f.where) + '</span>' +
+      '<span class="fwhy">' + esc(f.why) + '</span></span>' +
+      '<a class="maplink fmap" href="' + mapUrl(f.q) + '" target="_blank" rel="noopener">지도</a></li>';
+  }).join("");
+  $all("#foodChips .chip").forEach(function(b){
+    b.addEventListener("click", function(){ foodCat = b.getAttribute("data-cat"); renderFood(); });
+  });
+}
+
+/* ══════════════════ 준비물 ══════════════════ */
+var PACK = [
+  { g:"🧥 옷", items:[
+    ["p-boots","방수 부츠 + 미끄럼 방지(아이젠)","3월 길은 눈·얼음 — 이거 없으면 하루 종일 미끄러워요"],
+    ["p-padding","숏패딩 or 다운","실내는 더워서 벗기 쉬운 게 좋아요"],
+    ["p-heat","히트텍 상하 2벌","3박이면 세탁 없이 2벌이 딱"],
+    ["p-knit","니트·맨투맨 2~3개",""],
+    ["p-jeans","기모 바지·레깅스",""],
+    ["p-gloves","장갑 (터치 가능)","사진 찍을 때 벗었다 꼈다 해요"],
+    ["p-scarf","목도리·비니·귀도리","오타루 바닷바람 대비"],
+    ["p-socks","두꺼운 양말 3켤레 + 여분",""],
+    ["p-extra","여분 옷 1벌","눈 맞아 젖는 날이 있어요"]
+  ]},
+  { g:"🎒 필수", items:[
+    ["p-hotpack","핫팩 (대형 + 발용)","한국에서 사 가면 훨씬 싸요"],
+    ["p-battery","보조배터리 + 케이블","추위에 배터리가 빨리 닳아요"],
+    ["p-plug","110V 돼지코 · 멀티탭","콘센트가 적어서 멀티탭이 편해요"],
+    ["p-esim","eSIM or 로밍 신청","출국 전에 설치·활성화 확인"],
+    ["p-cash","엔화 현금","시장·작은 가게는 카드 안 되는 곳 있어요"],
+    ["p-card","신용카드 2장","한 장이 안 될 때 대비"],
+    ["p-passport","여권 (유효기간 6개월+)","제일 먼저 확인!"],
+    ["p-insure","여행자보험","가입 확인서 캡처"],
+    ["p-med","상비약 (감기·소화제·밴드)",""],
+    ["p-umbrella","접이식 우산 or 방수 후드","3월은 눈·비 섞여 와요"]
+  ]},
+  { g:"🧴 몸·편의", items:[
+    ["p-lip","립밤 · 핸드크림","건조해서 금방 갈라져요"],
+    ["p-sun","선크림 · 선글라스","설면 반사가 강해요"],
+    ["p-sleep","수면안대 · 목베개","비행기·버스에서 자기"],
+    ["p-bottle","보온병","따뜻한 물 하나 있으면 든든"],
+    ["p-bag","접이식 장바구니","돈키호테 쇼핑용"],
+    ["p-ziplock","지퍼백 몇 장","젖은 장갑·옷 넣기"],
+    ["p-tissue","물티슈·휴지",""]
+  ]},
+  { g:"📱 예약·서류", items:[
+    ["p-voucher","투어 바우처 캡처","오프라인에서도 보이게 저장"],
+    ["p-hotel","숙소 예약 확인서",""],
+    ["p-ic","교통카드 (키타카·스이카)","휴대폰 지갑에 넣으면 더 편해요"],
+    ["p-route","오타루·비에이 동선 캡처","전철 안에서 인터넷이 약해요"],
+    ["p-line","여행 링크 이 페이지 저장","홈 화면에 추가해두면 앱처럼 열려요"]
+  ]}
+];
+var PACK_MAP = {};
+PACK.forEach(function(g){ g.items.forEach(function(it){ PACK_MAP[it[0]] = it[1]; }); });
+
+function renderPack(){
+  $("#packGroups").innerHTML = PACK.map(function(g){
+    return '<div class="checkgroup"><h3>' + g.g + '</h3><ul class="clist">' +
+      g.items.map(function(it){
+        var id = it[0], done = !!S.checks[id];
+        return '<li class="' + (done ? "done" : "") + '">' +
+          '<label class="ck"><input type="checkbox" data-ck="' + id + '"' + (done ? " checked" : "") + '>' +
+          '<span class="ctxt">' + esc(it[1]) + (it[2] ? '<span class="cnote">' + esc(it[2]) + '</span>' : '') + '</span></label></li>';
+      }).join("") + '</ul></div>';
+  }).join("") + renderCustomPack();
+  var total = countPackAll(), doneN = countPackDone();
+  var pct = total ? Math.round(doneN / total * 100) : 0;
+  $("#progBar").style.width = pct + "%";
+  $("#progTxt").textContent = doneN + " / " + total;
+  $("#packPct").textContent = pct + "%";
+  $all("[data-ck]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      S.checks[cb.getAttribute("data-ck")] = cb.checked; save();
+      cb.closest("li").classList.toggle("done", cb.checked);
+      updatePackProgress();
+    });
+  });
+  $all("[data-delcustom]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var idx = parseInt(b.getAttribute("data-delcustom"), 10);
+      S.custom.splice(idx, 1); save(); renderPack();
+    });
+  });
+}
+function renderCustomPack(){
+  if(!S.custom.length) return "";
+  return '<div class="checkgroup"><h3>✏️ 내가 추가한 것</h3><ul class="clist">' +
+    S.custom.map(function(c, i){
+      var id = "c-" + i, done = !!S.checks[id];
+      return '<li class="' + (done ? "done" : "") + '">' +
+        '<label class="ck"><input type="checkbox" data-ck="' + id + '"' + (done ? " checked" : "") + '>' +
+        '<span class="ctxt">' + esc(c) + '</span></label>' +
+        '<button class="delx" data-delcustom="' + i + '" type="button" aria-label="삭제">✕</button></li>';
+    }).join("") + '</ul></div>';
+}
+function countPackAll(){
+  var n = 0;
+  PACK.forEach(function(g){ n += g.items.length; });
+  return n + S.custom.length;
+}
+function countPackDone(){
+  var n = 0;
+  PACK.forEach(function(g){ g.items.forEach(function(it){ if(S.checks[it[0]]) n++; }); });
+  S.custom.forEach(function(c, i){ if(S.checks["c-" + i]) n++; });
+  return n;
+}
+function updatePackProgress(){
+  var total = countPackAll(), doneN = countPackDone();
+  var pct = total ? Math.round(doneN / total * 100) : 0;
+  $("#progBar").style.width = pct + "%";
+  $("#progTxt").textContent = doneN + " / " + total;
+  $("#packPct").textContent = pct + "%";
+}
+$("#packAdd").addEventListener("click", function(){
+  var v = $("#packInput").value.trim();
+  if(!v){ toast("챙길 물건을 적어주세요"); return; }
+  if(S.custom.length >= 30){ toast("30개까지만 추가할 수 있어요"); return; }
+  S.custom.push(v); save(); $("#packInput").value = ""; renderPack();
+  toast("추가했어요");
+});
+$("#packInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#packAdd").click(); });
+
+/* ══════════════════ 정산 ══════════════════ */
+function toKRW(amt, cur){ return cur === "JPY" ? amt * S.rate / 100 : amt; }
+function renderMembers(){
+  $("#memberRow").innerHTML = S.members.map(function(n, i){
+    return '<div class="mfield"><label for="mem' + i + '">참가자 ' + (i + 1) + '</label>' +
+      '<input id="mem' + i + '" data-mem="' + i + '" type="text" maxlength="10" value="' + esc(n) + '"></div>';
+  }).join("");
+  $all("[data-mem]").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var i = parseInt(inp.getAttribute("data-mem"), 10);
+      S.members[i] = inp.value.trim() || ("참가자 " + (i + 1));
+      save(); renderPayerOptions(); renderSplitRow(); renderExpenses();
+    });
+  });
+  renderPayerOptions(); renderSplitRow();
+}
+function renderPayerOptions(){
+  var sel = $("#expPayer"), prev = sel.value;
+  sel.innerHTML = S.members.map(function(n, i){
+    return '<option value="' + i + '">' + esc(n) + '</option>';
+  }).join("");
+  if(prev !== "" && prev !== null && sel.options[parseInt(prev,10)]) sel.value = prev;
+}
+var splitSel = [true, true, true];
+function renderSplitRow(){
+  var row = $("#splitRow");
+  row.innerHTML = '<span class="sl">나눌 사람</span>' + S.members.map(function(n, i){
+    return '<label class="splitck"><input type="checkbox" data-split="' + i + '"' + (splitSel[i] ? " checked" : "") + '>' + esc(n) + '</label>';
+  }).join("");
+  $all("[data-split]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      splitSel[parseInt(cb.getAttribute("data-split"), 10)] = cb.checked;
+    });
+  });
+}
+$("#rateInput").addEventListener("input", function(){
+  var v = parseFloat($("#rateInput").value);
+  if(!(v > 0)) return;
+  S.rate = v; save(); renderExpenses();
+});
+$("#expAdd").addEventListener("click", function(){
+  var title = $("#expTitle").value.trim();
+  var amt = parseFloat($("#expAmt").value);
+  var cur = $("#expCur").value;
+  var payer = parseInt($("#expPayer").value, 10) || 0;
+  var split = splitSel.map(function(v, i){ return v ? i : -1; }).filter(function(i){ return i >= 0; });
+  if(!title){ toast("내용을 적어주세요"); $("#expTitle").focus(); return; }
+  if(!(amt > 0)){ toast("금액을 적어주세요"); $("#expAmt").focus(); return; }
+  if(!split.length){ toast("나눌 사람을 한 명 이상 골라주세요"); return; }
+  S.expenses.push({ id: Date.now(), title: title, amt: amt, cur: cur, payer: payer, split: split });
+  save();
+  $("#expTitle").value = ""; $("#expAmt").value = "";
+  renderExpenses(); toast("경비 추가 완료");
+});
+$("#expAmt").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#expAdd").click(); });
+
+function renderExpenses(){
+  var list = $("#expList");
+  if(!S.expenses.length){
+    list.innerHTML = '<li class="empty">아직 적은 경비가 없어요.<br>여행 중에 쓴 돈을 하나씩 적으면 자동으로 N빵돼요.</li>';
+  } else {
+    list.innerHTML = S.expenses.slice().reverse().map(function(e){
+      var krw = toKRW(e.amt, e.cur);
+      var payerName = S.members[e.payer] || "?";
+      return '<li class="exp"><span class="eb"><span class="etitle">' + esc(e.title) + '</span>' +
+        '<span class="emeta">' + esc(payerName) + ' 결제 · ' + e.split.length + '명 N빵</span></span>' +
+        '<span class="eamt">' + (e.cur === "JPY" ? yen(e.amt) : won(e.amt)) +
+        '<span class="sub">' + (e.cur === "JPY" ? won(krw) : "엔화 아님") + '</span></span>' +
+        '<button class="delx" data-delexp="' + e.id + '" type="button" aria-label="삭제">✕</button></li>';
+    }).join("");
+  }
+  $all("[data-delexp]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = parseInt(b.getAttribute("data-delexp"), 10);
+      S.expenses = S.expenses.filter(function(e){ return e.id !== id; });
+      save(); renderExpenses(); toast("지웠어요");
+    });
+  });
+  renderSummary();
+}
+
+function renderSummary(){
+  var total = 0, paid = [0,0,0], share = [0,0,0];
+  S.expenses.forEach(function(e){
+    var krw = toKRW(e.amt, e.cur);
+    total += krw;
+    paid[e.payer] = (paid[e.payer] || 0) + krw;
+    var each = krw / e.split.length;
+    e.split.forEach(function(i){ share[i] = (share[i] || 0) + each; });
+  });
+  $("#sumTotal").textContent = won(total);
+  var n = S.members.length;
+  var per = total / n;
+  $("#sumPer").textContent = won(per);
+  var rows = S.members.map(function(name, i){
+    var bal = (paid[i] || 0) - (share[i] || 0);
+    var cls = Math.abs(bal) < 1 ? "zero" : (bal > 0 ? "get" : "pay");
+    var txt = Math.abs(bal) < 1 ? "정산 끝" : (bal > 0 ? "받을 " + won(bal) : "낼 " + won(-bal));
+    return '<li><span class="bn">' + esc(name) + '</span>' +
+      '<span class="bcalc">냈음 ' + won(paid[i] || 0) + ' · 부담 ' + won(share[i] || 0) + '</span>' +
+      '<span class="bres ' + cls + '">' + txt + '</span></li>';
+  }).join("");
+  $("#balanceList").innerHTML = rows;
+}
+
+/* JSON 내보내기 / 불러오기 */
+$("#expExport").addEventListener("click", function(){
+  var data = JSON.stringify(S, null, 2);
+  var blob = new Blob([data], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sapporo-2027.json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+  toast("JSON 파일로 저장했어요");
+});
+$("#expImportBtn").addEventListener("click", function(){ $("#expImport").click(); });
+$("#expImport").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var o = JSON.parse(reader.result);
+      if(!o || typeof o !== "object") throw new Error("bad");
+      if(Array.isArray(o.members) && o.members.length === 3) S.members = o.members;
+      if(Array.isArray(o.expenses)) S.expenses = o.expenses;
+      if(typeof o.rate === "number" && o.rate > 0) S.rate = o.rate;
+      if(o.checks && typeof o.checks === "object") S.checks = o.checks;
+      if(Array.isArray(o.custom)) S.custom = o.custom;
+      if(o.memo && typeof o.memo === "object") S.memo = o.memo;
+      if(o.decisions && typeof o.decisions === "object") S.decisions = o.decisions;
+      if(Array.isArray(o.wish)) S.wish = o.wish;
+      save(); renderAll(); toast("불러왔어요");
+    }catch(e){ toast("이 파일은 읽을 수 없어요"); }
+    $("#expImport").value = "";
+  };
+  reader.readAsText(f);
+});
+var clearArmed = false, clearTimer = null;
+$("#expClear").addEventListener("click", function(){
+  if(!clearArmed){
+    clearArmed = true;
+    $("#expClear").textContent = "한 번 더 누르면 삭제";
+    $("#expClear").classList.add("pink");
+    clearTimer = setTimeout(function(){
+      clearArmed = false;
+      $("#expClear").textContent = "🗑️ 전체 지우기";
+      $("#expClear").classList.remove("pink");
+    }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer); clearArmed = false;
+  S.expenses = []; save(); renderExpenses();
+  $("#expClear").textContent = "🗑️ 전체 지우기";
+  $("#expClear").classList.remove("pink");
+  toast("경비를 모두 지웠어요");
+});
+
+/* ══════════════════ 정할 것 ══════════════════ */
+var DECISIONS = [
+  { k:"flight", icon:"✈️", q:"항공편 시간대", opts:["오전 9~10시 출발","11시~12시 출발","오후 출발","아직 고민"] },
+  { k:"stay", icon:"🏨", q:"숙소 권역", opts:["삿포로역 (이동 편함)","오도리·타누키코지 (중심)","스스키노 (밤 놀기)"] },
+  { k:"tour", icon:"🚌", q:"비에이 투어", opts:["인디고트래블 79,000","베이스캠프 72,000","라쿠투어 59,900","투어스토리 69,662","비에이 안 감"] },
+  { k:"dinner", icon:"🍣", q:"첫날 저녁", opts:["토리톤 스시","다루마 징기스칸","스스키노 이자카야"] }
+];
+function renderDecisions(){
+  $("#decisionBox").innerHTML = DECISIONS.map(function(d){
+    var pick = S.decisions[d.k];
+    var badge = pick ? '<span class="badge ice" style="margin-left:auto">정해짐</span>'
+                     : '<span class="badge ghost" style="margin-left:auto">고민 중</span>';
+    return '<div class="decision"><div class="dhead"><span class="dicon">' + d.icon + '</span>' +
+      '<span class="dq">' + esc(d.q) + '</span>' + badge + '</div>' +
+      '<div class="optrow">' + d.opts.map(function(o){
+        return '<button class="opt' + (pick === o ? " on" : "") + '" type="button" data-dec="' + d.k + '" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+      }).join("") + '</div></div>';
+  }).join("");
+  $all("[data-dec]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-dec"), o = b.getAttribute("data-opt");
+      S.decisions[k] = (S.decisions[k] === o) ? "" : o;
+      save(); renderDecisions();
+      if(S.decisions[k]) toast("“" + o + "” 골랐어요");
+    });
+  });
+}
+
+/* 위시리스트 */
+function renderWish(){
+  var ul = $("#wishList");
+  if(!S.wish.length){
+    ul.innerHTML = '<li class="empty">아직 없어요. 가고 싶은 곳·먹고 싶은 걸 적어두면 여행 중에 안 잊어버려요.</li>';
+  } else {
+    ul.innerHTML = S.wish.map(function(w, i){
+      return '<li><span class="wn">' + esc(w) + '</span>' +
+        '<button class="delx" data-delwish="' + i + '" type="button" aria-label="삭제">✕</button></li>';
+    }).join("");
+  }
+  $("#wishCount").textContent = S.wish.length + "개";
+  $all("[data-delwish]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.wish.splice(parseInt(b.getAttribute("data-delwish"), 10), 1);
+      save(); renderWish();
+    });
+  });
+}
+$("#wishAdd").addEventListener("click", function(){
+  var v = $("#wishInput").value.trim();
+  if(!v){ toast("적어주세요"); return; }
+  S.wish.push(v); save(); $("#wishInput").value = ""; renderWish(); toast("담았어요");
+});
+$("#wishInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#wishAdd").click(); });
+
+/* ══════════════════ 눈 ══════════════════ */
+(function snowCanvas(){
+  var cvs = document.getElementById("snowCanvas");
+  if(!cvs || !cvs.getContext) return;
+  var ctx = cvs.getContext("2d");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var flakes = [], W = 0, H = 0, raf = null, last = 0;
+  function newFlake(init){
+    return { x: Math.random()*W, y: init ? Math.random()*H : -14, r: 1+Math.random()*2.7,
+      vy: 13+Math.random()*34, vx: -7+Math.random()*14, ph: Math.random()*Math.PI*2,
+      sw: .35+Math.random()*.85, a: .32+Math.random()*.45 };
+  }
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = cvs.clientWidth; H = cvs.clientHeight;
+    cvs.width = Math.max(1, Math.floor(W*dpr)); cvs.height = Math.max(1, Math.floor(H*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count = Math.round(Math.min(90, Math.max(28, (W*H)/9000)));
+    flakes = [];
+    for(var i=0;i<count;i++) flakes.push(newFlake(true));
+  }
+  function frame(ts){
+    if(!last) last = ts;
+    var dt = Math.min(.05, (ts-last)/1000); last = ts;
+    ctx.clearRect(0,0,W,H);
+    ctx.shadowColor = "rgba(190,220,245,.55)"; ctx.shadowBlur = 2.5;
+    for(var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      f.ph += dt*f.sw; f.y += f.vy*dt; f.x += f.vx*dt + Math.sin(f.ph)*.55;
+      if(f.y > H+12 || f.x < -16 || f.x > W+16){ var nf = newFlake(false); nf.x = Math.random()*W; flakes[i] = nf; continue; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,255,255," + f.a.toFixed(2) + ")"; ctx.fill();
+    }
+    raf = window.requestAnimationFrame(frame);
+  }
+  function start(){ if(reduce) return; if(!raf){ last = 0; raf = window.requestAnimationFrame(frame); } }
+  function stop(){ if(raf){ window.cancelAnimationFrame(raf); raf = null; } }
+  resize(); start();
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) stop(); else start(); });
+})();
+
+/* ══════════════════ 시작 ══════════════════ */
+function renderAll(){
+  renderDday();
+  renderDays();
+  updateMemoNote(); updateHotelMap();
+  renderFood();
+  renderPack();
+  $("#rateInput").value = S.rate;
+  renderMembers();
+  renderExpenses();
+  renderDecisions();
+  renderWish();
+  showTab(S.tab || "schedule", false);
+}
+renderAll();
+if(!S.coverSeen) openCover();
+
+/* 자정 지나면 D-day 갱신 */
+setInterval(renderDday, 60 * 1000);
+</script>
+</body>
+</html>
