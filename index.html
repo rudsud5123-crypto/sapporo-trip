@@ -1037,7 +1037,7 @@ table.cmp tr:last-child td{border-bottom:0}
   </div>
   <div id="view-d4" hidden>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">4</span><span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 시내 → 14:30 공항 → 17:10 출발</span></span></div>
+      <div class="dayhead"><span class="dnum">4</span><span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 아리오 삿포로 → 14:30 공항 → 17:10 출발</span></span></div>
       <ul class="tl" data-day="4"></ul>
     </div>
   </div>
@@ -1351,7 +1351,8 @@ var MAP_LABEL = {
   "スープカレー GARAKU 札幌":"GARAKU",
   "二条市場 どんぶり茶屋":"돈부리차야",
   "二条市場":"니조시장",
-  "新千歳空港":"신치토세 공항"
+  "新千歳空港":"신치토세 공항",
+  "アリオ札幌":"아리오 삿포로(아카짱혼포)"
 };
 
 /* 이름·아바타 헬퍼 */
@@ -1514,7 +1515,7 @@ var DAYS = {
   4: [
     { t:"07:30", h:"🐟 니조시장 아침", d:"돈베이(どんぶり茶屋) 카이센동 or 오이소 초밥", tip:"아침 8시 전이 한산해요", maps:["二条市場 どんぶり茶屋","二条市場"] },
     { t:"09:30", h:"🧳 체크아웃 · 짐 정리", d:"짐은 숙소 보관 or 삿포로역 코인락커", tip:"위탁 수하물 무게 확인" },
-    { t:"10:30", h:"🎁 시내 마지막 쇼핑", d:"타누키코지·다이마루·스텔라플레이스", tip:"액체류(술·향수)는 위탁으로" },
+    { t:"10:00", h:"🍼 아리오 삿포로 · 아카짱혼포", d:"JR 나에보역 3분/택시 5분 · 아기/출산용품·푸티마인·유니클로·다이소 원스톱 (10:00 오픈)", tip:"세전 5,000엔 이상 면세 — 여권 지참! 삿포로역 라커에 짐 두고 가볍게", maps:["アリオ札幌","札幌駅"] },
     { t:"12:30", h:"🍜 점심 (삿포로역 근처)", d:"라멘 한 그릇 가볍게" },
     { t:"14:30", h:"🚆 신치토세 공항으로", d:"JR 쾌속 약 38분 → 15:10 공항 도착", maps:["新千歳空港"] },
     { t:"15:10", h:"🛍️ 국내선에서 쇼핑", d:"르타오·시키사이·북해도 유제품 · 선물은 여기서 미리", tip:"국제선 면세 구역이 작아요", maps:["新千歳空港"] },
@@ -2173,6 +2174,7 @@ function closeProfile(){ $("#profBox").classList.remove("on"); }
 var SPOTS = [
   { n:"숙소", q:function(){ return S.memo.addr || S.memo.hotel || "삿포로역"; }, e:"숙소", icon:"🏨" },
   { n:"삿포로역", q:"札幌駅", e:"Sapporo Station", icon:"🚉" },
+  { n:"아리오 삿포로(아카짱혼포)", q:"アリオ札幌", e:"Ario Sapporo", icon:"🍼" },
   { n:"오도리공원", q:"大通公園", e:"Odori Park", icon:"🌳" },
   { n:"스스키노", q:"すすきの", e:"Susukino", icon:"🌃" },
   { n:"토리톤 스시", q:"回転寿司 トリトン 札幌", e:"Kaiten Sushi Triton", icon:"🍣" },
