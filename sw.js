@@ -1,4 +1,4 @@
-var CACHE = "sapporo2027-v8";
+var CACHE = "sapporo2027-v9";
 var PRECACHE = [
   "./",
   "./index.html",

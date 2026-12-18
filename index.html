@@ -1547,7 +1547,7 @@ body.dash-open{overflow:hidden}
   <div class="profCard bgmfb-card">
     <div class="profHead"><b>🎵 BGM</b><button class="x" id="bgmFbClose" type="button" aria-label="닫기">✕</button></div>
     <p class="bgmfb-txt">이 화면에서는 유튜브를 바로 재생할 수 없어요.<br>아래 버튼으로 유튜브에서 열어 들어보세요.</p>
-    <a class="btn primary" id="bgmFbLink" href="https://www.youtube.com/watch?v=JEhvYhWT0IM" target="_blank" rel="noopener">▶ 유튜브에서 열기</a>
+    <a class="btn primary" id="bgmFbLink" href="https://www.youtube.com/watch?v=dQX71chTE6k" target="_blank" rel="noopener">▶ 유튜브에서 열기</a>
   </div>
 </div>
 
@@ -1862,7 +1862,7 @@ $("#coverShare").addEventListener("click", function(){ copyText(location.href.sp
 $("#coverOpen").addEventListener("click", openCover);
 
 /* ══════════════════ 🎵 BGM — 유튜브 영상 (YouTube IFrame Player) ══════════════════ */
-var BGM_VIDEO_ID = "JEhvYhWT0IM";
+var BGM_VIDEO_ID = "dQX71chTE6k";
 var BGM_URL = "https://www.youtube.com/watch?v=" + BGM_VIDEO_ID;
 var bgm = { player:null, apiReady:false, apiRequested:false, apiFailed:false, ready:false, createTried:false,
             loading:false, playing:false, wanted:false, apiTimer:null, playerTimer:null, watchTimer:null,
@@ -1904,7 +1904,7 @@ function bgmCreatePlayer(){
   try{
     bgm.player = new YT.Player("bgmPlayer", {
       width: 1, height: 1, videoId: BGM_VIDEO_ID,
-      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3 },
+      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, loop: 1, playlist: BGM_VIDEO_ID },
       events: {
         onReady: function(){
           clearTimeout(bgm.playerTimer);
@@ -1921,7 +1921,7 @@ function bgmCreatePlayer(){
             bgm.playing = true; bgm.loading = false; bgm.wanted = true; bgmRender();
           }
           else if(e.data === 2 || e.data === 5){ clearTimeout(bgm.watchTimer); bgm.playing = false; bgm.loading = false; bgmRender(); }
-          else if(e.data === 0){
+          else if(e.data === 0 || (window.YT && window.YT.PlayerState && e.data === window.YT.PlayerState.ENDED)){
             if(bgm.wanted){ try{ bgm.player.seekTo(0, true); bgm.player.playVideo(); }catch(err){} }
             else { bgm.playing = false; bgmRender(); }
           }
