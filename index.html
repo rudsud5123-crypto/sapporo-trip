@@ -883,11 +883,50 @@ body.dash-open{overflow:hidden}
 .qv-hint{font-size:12px;color:rgba(255,255,255,.85);line-height:1.4}
 
 /* ---------- 🗺️ 삿포로 한눈에 지도 카드 ---------- */
+.mapTabs{display:flex;gap:8px;margin:2px 0 10px}
+.maptab{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:6px 10px;border-radius:13px;border:2.5px solid var(--ink);background:#fff;color:#6C7682;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(18,32,46,.10);line-height:1.3}
+.maptab:active{transform:translateY(1px);box-shadow:none}
+.maptab.on{background:var(--navy);color:#fff;box-shadow:0 3px 0 rgba(10,31,54,.35)}
 .gmapbtn{display:block;width:100%;padding:0;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#EAF4FB;cursor:zoom-in;position:relative;line-height:0;box-shadow:0 3px 0 rgba(18,32,46,.14);font:inherit;color:inherit}
 .gmapbtn:active{transform:translateY(1px);box-shadow:none}
 .gmapbtn img{width:100%;height:auto;display:block}
 .gmapbtn .gmapzoom{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Gowun Dodum',sans-serif}
 .gmaphint{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+/* 구별 대시보드 칩 + 상세 시트 */
+.gugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.guchip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;cursor:pointer;text-align:left;border:2.5px solid var(--ink);border-radius:15px;background:#fff;padding:10px 11px 10px;color:var(--ink);font-family:inherit;box-shadow:0 3px 0 rgba(18,32,46,.12);line-height:1.25;min-height:76px}
+.guchip:active{transform:translateY(2px);box-shadow:none}
+.guchip:last-child:nth-child(odd){grid-column:1/-1}
+.guchip .guna{display:inline-flex;align-items:center;font-family:'Jua','Gowun Dodum',sans-serif;font-size:18px;line-height:1.2;color:#fff;background:var(--gc);border-radius:999px;padding:2px 12px}
+.guchip .gutag{font-size:13px;font-weight:700;color:var(--gd);margin-top:3px;word-break:keep-all}
+.guchip .gucnt{font-size:11.5px;color:var(--muted)}
+.gudgrp{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--navy);margin:12px 0 0}
+.gudgrp:first-child{margin-top:2px}
+.gudgrp + .gudlist{margin-top:6px}
+.gudlist + .gudlist{margin-top:8px}
+#guDash{position:fixed;inset:0;z-index:640;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(6,22,39,.66)}
+#guDash.on{display:flex}
+.gudcard{width:100%;max-width:430px;max-height:88vh;overflow:auto;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:0 10px 0 rgba(0,0,0,.30)}
+.gudhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.gudhead .x{margin-left:auto;flex:0 0 auto;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:50%;width:36px;height:36px;font-size:16px;font-weight:700;line-height:1;padding:0}
+.gudname{font-family:'Jua','Gowun Dodum',sans-serif;font-size:22px;color:#fff;background:var(--gc,#E95D8A);border-radius:999px;padding:3px 14px;line-height:1.25}
+.gudtag{font-size:13.5px;font-weight:700;color:#2C4658;line-height:1.3}
+.gudsum{font-size:15px;line-height:1.6;color:#22384C;word-break:keep-all;margin:2px 0 10px}
+.gudmove{display:flex;gap:8px;align-items:flex-start;background:var(--ice-soft);border:2px solid #BFDCEC;border-radius:14px;padding:9px 11px;font-size:14px;line-height:1.55;color:#1F3C55;margin-bottom:12px;word-break:keep-all}
+.gudmove .ic{flex:0 0 auto;font-size:17px;line-height:1.3}
+.gudsec{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--navy);margin:0 0 7px}
+.gudsec .badge{margin-left:auto}
+.gudlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.guditem{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:9px 10px 10px;box-shadow:0 3px 0 rgba(18,32,46,.09)}
+.guditem .gh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gudday{flex:0 0 auto;display:inline-flex;align-items:center;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;background:var(--gt);color:var(--gd);border:1.5px solid var(--gc);line-height:1.7;white-space:nowrap}
+.guditem .gn{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all}
+.guditem .gdesc{font-size:13px;line-height:1.55;color:#3C5164;margin:4px 0 7px;word-break:keep-all}
+.guditem .grow{display:flex;gap:6px}
+.guditem .grow .maplink{flex:1;min-width:0;justify-content:center;font-size:12.5px;padding:6px 3px;border-radius:10px;border:2px solid #BFDCEC;background:var(--ice-soft);color:var(--ice-deep);text-decoration:none;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;line-height:1.35}
+.guditem .grow .maplink.dir{border-color:#C9D6E3;background:#F2F7FB;color:#2E5A7A}
+.guditem .grow .maplink:active{transform:translateY(1px)}
+.guditem .grow .maplink.tx{border-color:#E7CF95;background:#FFF3D9;color:#7C5B12}
 /* 전체화면 확대 보기 */
 #mapView{position:fixed;inset:0;z-index:720;display:none;flex-direction:column;background:#081B2E}
 #mapView.on{display:flex}
@@ -1320,12 +1359,22 @@ body.dash-open{overflow:hidden}
 <section id="tab-map" hidden>
 
   <div class="card" id="guideMapCard">
-    <h2><span class="u">삿포로 한눈에 지도</span> <span class="badge gold" style="margin-left:auto">눌러서 크게</span></h2>
-    <button type="button" class="gmapbtn" id="guideMapOpen" aria-label="삿포로 한눈에 지도 크게 보기">
-      <img src="sapporo-guide-map.png" width="1200" height="1500" alt="삿포로 구역 6개와 지하철 3노선, JR, 우리 여행 포인트 5곳을 담은 한눈에 지도">
+    <h2><span class="u">한눈에 지도</span> <span class="badge gold" style="margin-left:auto">눌러서 크게</span></h2>
+    <div class="mapTabs" id="mapTabs" role="tablist" aria-label="지도 선택">
+      <button class="maptab on" type="button" data-map="sapporo" role="tab" aria-selected="true">🗺️ 삿포로 지도</button>
+      <button class="maptab" type="button" data-map="otaru" role="tab" aria-selected="false">⚓ 오타루 지도</button>
+    </div>
+    <button type="button" class="gmapbtn" id="guideMapOpen" aria-label="한눈에 지도 크게 보기">
+      <img id="guideMapImg" src="sapporo-guide-map.png" width="1200" height="1150" alt="삿포로 구별 색 5개(주오·기타·히가시·니시·미나미)와 지하철 3노선, JR, 우리 여행 핵심 스팟을 담은 한눈에 지도">
       <span class="gmapzoom">🔍 크게 보기</span>
     </button>
-    <span class="gmaphint">6개 구역 색 + 지하철 3노선 + JR + 우리 여행 포인트만 모았어요. 지도를 누르면 확대해서 볼 수 있어요.</span>
+    <span class="gmaphint" id="guideMapHint">구별 색 5개 + 지하철 3노선 + JR + 우리 여행 핵심 스팟만 큼직하게 담았어요. 지도를 누르면 확대해서 볼 수 있어요.</span>
+  </div>
+
+  <div class="card" id="guDashCard">
+    <h2><span class="u">구별 대시보드</span> <span class="badge ghost" style="margin-left:auto">눌러서 보기</span></h2>
+    <div class="gugrid" id="guGrid"></div>
+    <span class="gmaphint">구를 누르면 그 동네의 우리 여행 스팟·맛집·이동 방법을 한눈에 볼 수 있어요.</span>
   </div>
 
   <div class="card">
@@ -1590,7 +1639,7 @@ body.dash-open{overflow:hidden}
 
 <!-- 🗺️ 삿포로 한눈에 지도 확대 보기 -->
 <div id="mapView" role="dialog" aria-modal="true" aria-label="삿포로 한눈에 지도 확대 보기" aria-hidden="true">
-  <div class="mvTop"><b>🗺️ 삿포로 한눈에 지도</b><button class="x" id="mapViewClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="mvTop"><b id="mapViewTitle">🗺️ 삿포로 한눈에 지도</b><button class="x" id="mapViewClose" type="button" aria-label="닫기">✕</button></div>
   <div class="mvStage" id="mapStage">
     <div class="mvCanvas" id="mapCanvas"><img id="mapImg" src="sapporo-guide-map.png" alt="삿포로 한눈에 지도" draggable="false"></div>
   </div>
@@ -1600,6 +1649,14 @@ body.dash-open{overflow:hidden}
     <button class="mvb" id="mapZoomIn" type="button" aria-label="확대">＋</button>
     <button class="mvb reset" id="mapZoomReset" type="button">원래 크기</button>
     <span class="mvtip">＋/－ 버튼 · 두 손가락 벌리기 · 드래그로 이동 · 두 번 탭하면 확대</span>
+  </div>
+</div>
+
+<!-- 🗺️ 구별 대시보드 -->
+<div id="guDash" role="dialog" aria-modal="true" aria-label="구별 대시보드" aria-hidden="true">
+  <div class="gudcard" id="guDashPanel">
+    <div class="gudhead"><b id="guDashTitle"></b><button class="x" id="guDashClose" type="button" aria-label="닫기">✕</button></div>
+    <div id="guDashBody"></div>
   </div>
 </div>
 
@@ -3789,6 +3846,7 @@ function renderQrView(){
       else if($("#liveBox") && $("#liveBox").classList.contains("on")) closeLiveBox();
       else if($("#bgmFallback") && $("#bgmFallback").classList.contains("on")) closeBgmFallback();
       else if($("#dayEditBox") && $("#dayEditBox").classList.contains("on")) closeDayEdit();
+      else if($("#guDash") && $("#guDash").classList.contains("on")) closeGuDash();
       else if($("#mapView") && $("#mapView").classList.contains("on")) closeMapView();
       else if($("#qrView").classList.contains("on")) closeQrView();
       else if($("#dashBox").classList.contains("on")) closeDash();
@@ -3796,8 +3854,40 @@ function renderQrView(){
   });
 })();
 
-/* ══════════════════ 🗺️ 삿포로 한눈에 지도 확대 보기 ══════════════════ */
-var mapZoom = { scale:1, tx:0, ty:0, baseW:0, baseH:0, min:1, max:6 };
+/* ══════════════════ 🗺️ 한눈에 지도 (삿포로 ↔ 오타루 전환 + 확대 보기) ══════════════════ */
+var GUIDE_MAPS = {
+  sapporo: { key:"sapporo", title:"🗺️ 삿포로 한눈에 지도", src:"sapporo-guide-map.png",
+    alt:"삿포로 구별 색 5개(주오·기타·히가시·니시·미나미)와 지하철 3노선, JR, 우리 여행 핵심 스팟을 담은 한눈에 지도",
+    hint:"구별 색 5개 + 지하철 3노선 + JR + 우리 여행 핵심 스팟만 큼직하게 담았어요. 지도를 누르면 확대해서 볼 수 있어요." },
+  otaru: { key:"otaru", title:"⚓ 오타루 입문자용 MAP", src:"otaru-guide-map.png",
+    alt:"오타루역에서 삼각시장·운하·사카이마치를 지나 미나미오타루역까지 가는 3일차 도보 코스 지도",
+    hint:"3일차 당일치기 오타루 도보 코스 — 색깔 배지(맛집·쇼핑·디저트·주변명소)와 번호 순서대로 걸어요." }
+};
+var guideMapSel = "sapporo";
+function setGuideMap(key){
+  var m = GUIDE_MAPS[key] || GUIDE_MAPS.sapporo;
+  guideMapSel = m.key;
+  var img = $("#guideMapImg"); if(img){ img.src = m.src; img.alt = m.alt; }
+  var hint = $("#guideMapHint"); if(hint) hint.textContent = m.hint;
+  var mvImg = $("#mapImg"); if(mvImg){ mvImg.src = m.src; mvImg.alt = m.alt; }
+  var mvTitle = $("#mapViewTitle"); if(mvTitle) mvTitle.textContent = m.title;
+  $all("#mapTabs .maptab").forEach(function(b){
+    var on = b.getAttribute("data-map") === m.key;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  var v = $("#mapView");
+  if(v && v.classList.contains("on")) mapFit(false);
+}
+(function bindMapTabs(){
+  var tabs = $("#mapTabs"); if(!tabs) return;
+  tabs.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("[data-map]") : null;
+    if(b) setGuideMap(b.getAttribute("data-map"));
+  });
+  setGuideMap(guideMapSel);
+})();
+var mapZoom = { scale:1, tx:0, ty:0, baseW:0, baseH:0, min:1, max:6, home:1 };
 function mapZoomAt(newScale, cx, cy){
   var stage = $("#mapStage"); if(!stage) return;
   newScale = Math.min(mapZoom.max, Math.max(mapZoom.min, newScale));
@@ -3828,16 +3918,21 @@ function mapFit(keepScale){
   var stage = $("#mapStage"); if(!stage) return;
   var sw = stage.clientWidth, sh = stage.clientHeight;
   if(!sw || !sh) return;
-  var ratio = 1200 / 1500;
+  var ratio = 1200 / 1150;
   mapZoom.baseW = Math.max(220, Math.min(sw, sh * ratio));
   mapZoom.baseH = mapZoom.baseW / ratio;
-  if(!keepScale) mapZoom.scale = 1;
+  /* 모바일 세로 화면: 지도가 화면에 꽉 차게 보이도록 처음 배율을 1.35배로 */
+  mapZoom.home = (sw < sh * 1.25) ? 1.35 : 1;
+  if(!keepScale) mapZoom.scale = mapZoom.home;
   mapZoom.tx = (sw - mapZoom.baseW * mapZoom.scale) / 2;
   mapZoom.ty = (sh - mapZoom.baseH * mapZoom.scale) / 2;
   mapClampApply();
 }
 function openMapView(){
   var v = $("#mapView"); if(!v) return;
+  var m = GUIDE_MAPS[guideMapSel] || GUIDE_MAPS.sapporo;
+  var mvImg = $("#mapImg"); if(mvImg){ mvImg.src = m.src; mvImg.alt = m.alt; }
+  var mvTitle = $("#mapViewTitle"); if(mvTitle) mvTitle.textContent = m.title;
   v.classList.add("on"); v.setAttribute("aria-hidden", "false");
   document.body.classList.add("dash-open");
   mapZoom.baseW = 0; mapZoom.scale = 1;
@@ -3868,7 +3963,7 @@ function closeMapView(){
         stage.classList.add("dragging");
         var now = Date.now();
         if(now - lastTap < 320 && lastTapXY && Math.hypot(p.x - lastTapXY.x, p.y - lastTapXY.y) < 28){
-          if(mapZoom.scale > 1.05) mapFit(false); else mapZoomAt(2.4, p.x, p.y);
+          if(mapZoom.scale > mapZoom.home + 0.9) mapFit(false); else mapZoomAt(2.7, p.x, p.y);
           lastTap = 0; lastTapXY = null;
         } else { lastTap = now; lastTapXY = p; }
       } else if(list.length === 2){
@@ -3917,7 +4012,7 @@ function closeMapView(){
     }, { passive:false });
     stage.addEventListener("dblclick", function(ev){
       var p = localXY(ev);
-      if(mapZoom.scale > 1.05) mapFit(false); else mapZoomAt(2.4, p.x, p.y);
+      if(mapZoom.scale > mapZoom.home + 0.9) mapFit(false); else mapZoomAt(2.7, p.x, p.y);
     });
   }
   var zi = $("#mapZoomIn"); if(zi) zi.addEventListener("click", function(){
@@ -3934,6 +4029,675 @@ function closeMapView(){
     var v = $("#mapView");
     if(v && v.classList.contains("on")) mapFit(true);
   });
+})();
+
+/* ══════════════════ 🗺️ 구별 대시보드 (구별 칩 → 상세 시트) ══════════════════ */
+function dirUrl(q){ return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q); }
+var GUIDES = {
+ "chuo": {
+  "name": "주오구",
+  "tag": "중심 · 스스키노",
+  "color": "#E95D8A",
+  "tint": "#FBDDE8",
+  "dark": "#B23366",
+  "summary": "삿포로 여행의 중심 — 오도리 공원부터 스스키노·다누키코지까지 걸어서 이어지는 번화가예요. 맛집·쇼핑 대부분이 여기 있어요.",
+  "move": "삿포로역에서 지하철 난보쿠선으로 오도리 2분 · 스스키노 3분 / 오도리 ↔ 스스키노 도보 15분",
+  "spots": [
+   {
+    "g": "🌳 명소·산책",
+    "i": "🌳",
+    "n": "오도리 공원",
+    "q": "大通公園",
+    "d": "중심",
+    "note": "공원 산책 · 오도리역 바로 앞 · 겨울 눈 풍경"
+   },
+   {
+    "g": "🌳 명소·산책",
+    "i": "🗼",
+    "n": "TV 타워",
+    "q": "さっぽろテレビ塔",
+    "d": "중심",
+    "note": "오도리 공원 옆 전망대 · 삿포로 시내 한눈에"
+   },
+   {
+    "g": "🌳 명소·산책",
+    "i": "🌃",
+    "n": "스스키노 · 다누키코지",
+    "q": "狸小路商店街",
+    "d": "1일차 밤",
+    "note": "기념품·심야 식당 골목 · 지하 아케이드"
+   },
+   {
+    "g": "🌳 명소·산책",
+    "i": "🛒",
+    "n": "돈키호테 타누키코지",
+    "q": "ドン・キホーテ 札幌 狸小路",
+    "d": "1일차 21:00",
+    "note": "기념품·과자·상비약 · 면세는 여권"
+   },
+   {
+    "g": "🌳 명소·산책",
+    "i": "🏨",
+    "n": "숙소권역 (란도르 부근)",
+    "q": "すすきの駅",
+    "d": "1~4일차 숙소",
+    "note": "체크인 18:00 · 란도르 호텔 프레스티지 부근"
+   },
+   {
+    "g": "🌳 명소·산책",
+    "i": "🦀",
+    "n": "니조시장",
+    "q": "二条市場",
+    "d": "4일차 07:30",
+    "note": "아침 시장 · 오전 이른 시간이 한산해요"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🍚",
+    "n": "니조시장 · 오이소",
+    "q": "二条市場 大磯",
+    "d": "4일차 아침",
+    "note": "성게 덮밥 유명 · 7시 30분 오픈 · 수요일 휴무"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🍚",
+    "n": "니조시장 · 돈부리차야",
+    "q": "二条市場 どんぶり茶屋",
+    "d": "4일차 07:30",
+    "note": "아침 카이센동 코스로 딱"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🐟",
+    "n": "니조시장 · 나가모리",
+    "q": "食事処 ながもり 二条市場",
+    "d": "4일차 후보",
+    "note": "생선구이 정식 · 7~14시 · 화요일 휴무 · 현금"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🍣",
+    "n": "회전초밥 토리톤",
+    "q": "回転寿司 トリトン 札幌",
+    "d": "1일차 저녁",
+    "note": "홋카이도 회전초밥 대표 · LINE 대기 확인"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🦐",
+    "n": "하치마루 (해산물 이자카야)",
+    "q": "海鮮居酒屋 はち丸 すすきの",
+    "d": "2일차 저녁",
+    "note": "해산물 이자카야 · 주말·수요일은 예약이 안전"
+   },
+   {
+    "g": "🦀 해산물·스시",
+    "i": "🦀",
+    "n": "효세쓰노몬",
+    "q": "氷雪の門 すすきの",
+    "d": "2일차 저녁 후보",
+    "note": "털게·킹크랩 전문 · 예산 크게 잡는 날"
+   },
+   {
+    "g": "🐑 고기·징기스칸",
+    "i": "🐑",
+    "n": "다루마 징기스칸",
+    "q": "ジンギスカン だるま すすきの",
+    "d": "1일차 저녁",
+    "note": "스스키노 본점 · 연기 가득한 로컬 분위기 · 줄 김"
+   },
+   {
+    "g": "🐑 고기·징기스칸",
+    "i": "🐑",
+    "n": "마사진 징기스칸",
+    "q": "北海道ジンギスカン MASAJIN すすきの本店",
+    "d": "후보",
+    "note": "생 양고기를 깔끔하게 · 예약 가능"
+   },
+   {
+    "g": "🐑 고기·징기스칸",
+    "i": "🐑",
+    "n": "히츠지야돈",
+    "q": "羊屋 どん すすきの",
+    "d": "후보",
+    "note": "숙성 생 양고기 숯불 · 저녁 6시 오픈"
+   },
+   {
+    "g": "🐑 고기·징기스칸",
+    "i": "🐑",
+    "n": "다이치 징기스칸",
+    "q": "ジンギスカン 札幌 大一",
+    "d": "후보",
+    "note": "부부 운영 작은 가게 · 예약 권장"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍛",
+    "n": "가라쿠 스프카레 (GARAKU)",
+    "q": "スープカレー GARAKU 札幌",
+    "d": "3일차 저녁",
+    "note": "스프카레 대표 · 20시 이후가 덜 붐벼요"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍛",
+    "n": "스아게 (Suage)",
+    "q": "スープカレー スアゲ 札幌",
+    "d": "후보",
+    "note": "바삭하게 구운 채소가 올라간 스프카레"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍜",
+    "n": "라멘 하루카",
+    "q": "札幌ラーメン 春香 すすきの",
+    "d": "후보",
+    "note": "미소 버터콘 라멘 · 9석 작은 가게"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍜",
+    "n": "신겐 라멘",
+    "q": "信玄ラーメン 札幌",
+    "d": "야식 후보",
+    "note": "진한 미소 라멘 · 늘 줄을 서요"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍜",
+    "n": "시라카바산소",
+    "q": "白樺山荘 札幌",
+    "d": "3일차 저녁 후보",
+    "note": "된장라멘 진한 맛 · 마무리 라멘"
+   },
+   {
+    "g": "🍛 카레·라멘",
+    "i": "🍜",
+    "n": "에비스소바 잇켄",
+    "q": "えびそば一幻 すすきの",
+    "d": "후보",
+    "note": "새우 라멘 · 국물이 진해요"
+   },
+   {
+    "g": "🍨 디저트",
+    "i": "🍨",
+    "n": "파페테리아 밀크무라",
+    "q": "パフェテリア ミルク村 札幌",
+    "d": "2일차 밤",
+    "note": "시메파르페 · 삿포로식 마무리"
+   },
+   {
+    "g": "🍨 디저트",
+    "i": "🍦",
+    "n": "유키진 파라",
+    "q": "雪印パーラー 札幌",
+    "d": "오도리 근처",
+    "note": "홋카이도 우유 아이스크림 · 낮에 잠깐"
+   },
+   {
+    "g": "🍨 디저트",
+    "i": "🍫",
+    "n": "롯카테이 삿포로 본점",
+    "q": "六花亭 札幌本店",
+    "d": "선물",
+    "note": "마리모노카바·버터샌드"
+   },
+   {
+    "g": "🍨 디저트",
+    "i": "🏛️",
+    "n": "키타카로 삿포로 본관",
+    "q": "北菓楼 札幌本館",
+    "d": "선물",
+    "note": "바움쿠헨·오카키 · 옛 도서관 건물"
+   },
+   {
+    "g": "🛍️ 쇼핑",
+    "i": "🛒",
+    "n": "코코노 마르쉐 (COCONO B1)",
+    "q": "COCONO SUSUKINO ココノマルシェ",
+    "d": "저녁 할인",
+    "note": "도시락·반찬·간식 · 숙소 야식용"
+   }
+  ]
+ },
+ "kita": {
+  "name": "기타구",
+  "tag": "삿포로역 · 투어",
+  "color": "#D99A1E",
+  "tint": "#FBF0CF",
+  "dark": "#8A5E0B",
+  "summary": "JR 삿포로역과 비에이 투어 집결지(북광장)가 있는 북쪽 관문이에요. 여행의 기준점이에요.",
+  "move": "여행의 기준점 — 오도리·스스키노까지 지하철 난보쿠선 2~3분 · JR로 오타루·공항까지 바로",
+  "spots": [
+   {
+    "g": "🚉 삿포로역",
+    "i": "🚉",
+    "n": "삿포로역",
+    "q": "札幌駅",
+    "d": "1·3·4일차",
+    "note": "JR·지하철 환승 · 스텔라플레이스 · 다이마루"
+   },
+   {
+    "g": "🚉 삿포로역",
+    "i": "🚌",
+    "n": "삿포로역 북광장 (비에이 투어 집결)",
+    "q": "札幌駅 北口広場",
+    "d": "2일차 07:20",
+    "note": "인디고트래블 07:40 출발 · 20분 전에 도착"
+   },
+   {
+    "g": "🚉 삿포로역",
+    "i": "🧳",
+    "n": "삿포로역 코인락커",
+    "q": "札幌駅 コインロッカー",
+    "d": "4일차 09:30",
+    "note": "체크아웃 후 짐 보관 · 라커에 두고 쇼핑"
+   },
+   {
+    "g": "🚉 삿포로역",
+    "i": "🛍️",
+    "n": "스텔라플레이스",
+    "q": "ステラプレイス 札幌",
+    "d": "역 바로 위",
+    "note": "삿포로역 쇼핑몰 · 식당가 · 네무로 하나마루"
+   },
+   {
+    "g": "🚉 삿포로역",
+    "i": "🏬",
+    "n": "다이마루 삿포로점",
+    "q": "大丸札幌店",
+    "d": "역 바로 옆",
+    "note": "백화점 식품관·선물"
+   },
+   {
+    "g": "🍽️ 먹거리",
+    "i": "🍣",
+    "n": "네무로 하나마루",
+    "q": "根室花まる ステラプレイス",
+    "d": "역 안",
+    "note": "스텔라플레이스 초밥 · 줄이 길어요"
+   },
+   {
+    "g": "🍽️ 먹거리",
+    "i": "🍛",
+    "n": "오쿠시바쇼텐 에키마에",
+    "q": "奥芝商店 駅前創成寺",
+    "d": "역 도보 2분",
+    "note": "새우 스프카레 · 지하로 바로 연결"
+   },
+   {
+    "g": "🍽️ 먹거리",
+    "i": "🐑",
+    "n": "마쓰오 징기스칸",
+    "q": "松尾ジンギスカン 札幌駅前",
+    "d": "1일차 저녁 후보",
+    "note": "깔끔한 체인 · 첫날 짐 풀고 바로 가기 좋아요"
+   },
+   {
+    "g": "🍽️ 먹거리",
+    "i": "🍪",
+    "n": "삿포로 농학교 밀크쿠키 (JR삿포로역점)",
+    "q": "札幌農学校 札幌駅",
+    "d": "선물",
+    "note": "앙버터 밀크쿠키"
+   },
+   {
+    "g": "🍽️ 먹거리",
+    "i": "🍜",
+    "n": "삿포로역 근처 라멘",
+    "q": "札幌駅 ラーメン",
+    "d": "4일차 12:30",
+    "note": "점심 한 그릇 가볍게"
+   }
+  ]
+ },
+ "higashi": {
+  "name": "히가시구",
+  "tag": "아리오 쇼핑",
+  "color": "#2A9D95",
+  "tint": "#D6F2EF",
+  "dark": "#166B65",
+  "summary": "동쪽 — 아리오 삿포로(아카짱혼포)가 있는 아기용품·쇼핑 코스예요.",
+  "move": "삿포로역 → JR 나에보역 2정거장 4분 → 도보 3분 · 택시 5~8분",
+  "spots": [
+   {
+    "g": "🛍️ 아리오 삿포로",
+    "i": "🛍️",
+    "n": "아리오 삿포로 · 아카짱혼포",
+    "q": "アリオ札幌",
+    "d": "4일차 10:00",
+    "note": "아기·출산용품·푸티마인·유니클로·다이소 원스톱 (10시 오픈)"
+   },
+   {
+    "g": "🛍️ 아리오 삿포로",
+    "i": "🍼",
+    "n": "아카짱혼포 (아리오 삿포로)",
+    "q": "アカチャンホンポ アリオ札幌",
+    "d": "4일차 10:00",
+    "note": "기저귀·분유·이유식·물티슈 한 번에"
+   },
+   {
+    "g": "🛍️ 아리오 삿포로",
+    "i": "🧴",
+    "n": "다이소 · 유니클로 (아리오 안)",
+    "q": "アリオ札幌",
+    "d": "4일차",
+    "note": "세전 5,000엔 이상 면세 — 여권 지참!"
+   },
+   {
+    "g": "🛍️ 아리오 삿포로",
+    "i": "🚉",
+    "n": "JR 나에보역",
+    "q": "苗穂駅",
+    "d": "4일차",
+    "note": "삿포로역에서 2정거장 4분 · 아리오 도보 3분"
+   }
+  ]
+ },
+ "nishi": {
+  "name": "니시구",
+  "tag": "코이비토 · 오타루",
+  "color": "#7C63C9",
+  "tint": "#E7E1F8",
+  "dark": "#513A9E",
+  "summary": "서쪽 — 시로이 코이비토 파크와 오타루로 가는 JR 길목이에요.",
+  "move": "삿포로역 → 미야노사와역 지하철 1정거장 3분 → 도보 7분 · 오타루는 JR 35~45분",
+  "spots": [
+   {
+    "g": "🍪 니시구 스팟",
+    "i": "🍪",
+    "n": "시로이 코이비토 파크",
+    "q": "白い恋人パーク",
+    "d": "시간 여유",
+    "note": "초콜릿 테마파크 · 미야노사와역 도보 7분"
+   },
+   {
+    "g": "🍪 니시구 스팟",
+    "i": "🚉",
+    "n": "미야노사와역",
+    "q": "宮の沢駅",
+    "d": "니시구",
+    "note": "지하철 도자이선 · 코이비토 파크 도보 7분"
+   },
+   {
+    "g": "🍪 니시구 스팟",
+    "i": "🚃",
+    "n": "오타루 가는 길목 (JR)",
+    "q": "小樽駅",
+    "d": "3일차 08:30",
+    "note": "삿포로역 → 오타루 JR 35~45분 · 창가 바다 뷰"
+   }
+  ]
+ },
+ "minami": {
+  "name": "미나미구",
+  "tag": "모이와야마 야경",
+  "color": "#3B6EA8",
+  "tint": "#DCE8F6",
+  "dark": "#234C7D",
+  "summary": "남쪽 — 모이와야마 로프웨이와 야경 전망대가 있는 동네예요.",
+  "move": "스스키노 → 지하철 난보쿠선 호로노베역 5분 → 로프웨이 버스 10분 · 택시 15~20분",
+  "spots": [
+   {
+    "g": "🌃 모이와야마",
+    "i": "🚡",
+    "n": "모이와야마 로프웨이",
+    "q": "藻岩山 ロープウェイ",
+    "d": "저녁 코스",
+    "note": "산麓 로프웨이역 · 왕복권 사고 올라가요"
+   },
+   {
+    "g": "🌃 모이와야마",
+    "i": "🌃",
+    "n": "모이와야마 전망대 (야경)",
+    "q": "藻岩山 山頂展望台",
+    "d": "저녁 코스",
+    "note": "일몰 30분 전에 올라가면 최고 · 삿포로 야경"
+   }
+  ]
+ },
+ "otaru": {
+  "name": "오타루",
+  "tag": "3일차 당일치기",
+  "color": "#0E7C9B",
+  "tint": "#D4EEF5",
+  "dark": "#0A566B",
+  "summary": "3일차 당일치기 — 오타루역에서 삼각시장·운하·사카이마치를 지나 미나미오타루역까지 걷는 코스예요.",
+  "move": "삿포로역 → JR 하코다테 본선 쾌속 약 35분 (미나미오타루 45분) · 시내는 도보 코스",
+  "spots": [
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🚉",
+    "n": "오타루역",
+    "q": "小樽駅",
+    "d": "3일차 08:30",
+    "note": "JR 삿포로역에서 35~45분 · 코스 시작"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🐟",
+    "n": "삼각시장 (카이센동)",
+    "q": "小樽 三角市場",
+    "d": "3일차 13:00",
+    "note": "오타루역 옆 시장 · 14시 전에 가야 해요"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🛤️",
+    "n": "구 테미야선 기찻길",
+    "q": "旧国鉄手宮線",
+    "d": "3일차 산책",
+    "note": "옛 철길 산책로 · 운하로 이어져요"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "⚓",
+    "n": "오타루 운하",
+    "q": "小樽運河",
+    "d": "3일차 15:00",
+    "note": "석조 창고·가스등 · 17시 이후 라이트업"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🛍️",
+    "n": "오타루 타이쇼 유리의 관",
+    "q": "大正硝子館 本店",
+    "d": "3일차",
+    "note": "유리공예 구경·체험"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🍢",
+    "n": "카마에이 본점 (어묵공장)",
+    "q": "かま栄 小樽本店",
+    "d": "3일차 12:00",
+    "note": "바로 튀긴 어묵 · 줄 서서 먹기"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🍰",
+    "n": "류게츠 오타루 본점",
+    "q": "柳月 オタルトルテ",
+    "d": "3일차",
+    "note": "홋카이도 대표 과자 · 사카이마치"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🍫",
+    "n": "사와와 오타루점",
+    "q": "Sawawa 小樽",
+    "d": "3일차",
+    "note": "사카이마치 디저트"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🧸",
+    "n": "미피 포트타운",
+    "q": "MIFFY PORT TOWN 小樽",
+    "d": "3일차",
+    "note": "미피 굿즈숍"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🧀",
+    "n": "르타오 본점",
+    "q": "ルタオ 小樽本店",
+    "d": "3일차 11:00",
+    "note": "치즈케이크·쿠키 · 2층 카페에서 한 조각"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🎁",
+    "n": "오르골당 본관 (메르헨가)",
+    "q": "小樽オルゴール堂 本館",
+    "d": "3일차 09:30",
+    "note": "미나미오타루역 도보 5분 · 오르골 고르기"
+   },
+   {
+    "g": "🚶 3일차 도보 코스",
+    "i": "🚉",
+    "n": "미나미오타루역",
+    "q": "南小樽駅",
+    "d": "3일차",
+    "note": "코스 마무리 · 삿포로 복귀 JR 45분"
+   },
+   {
+    "g": "🍽️ 그 외 먹거리",
+    "i": "🐟",
+    "n": "사와사키수산 해산물식당",
+    "q": "澤崎水産 海鮮食堂 小樽",
+    "d": "후보",
+    "note": "수산회사 직영 · 운하 옆 · 특선 해산물덮밥"
+   },
+   {
+    "g": "🍽️ 그 외 먹거리",
+    "i": "🍣",
+    "n": "마사즈시 본점",
+    "q": "政寿司 小樽 本店",
+    "d": "후보",
+    "note": "오타루 대표 스시집 · 예약하고 가면 안전"
+   },
+   {
+    "g": "🎁 오타루 쇼핑",
+    "i": "🛍️",
+    "n": "오타루 쇼핑 (사카이마치)",
+    "q": "堺町通り 小樽",
+    "d": "3일차 16:30",
+    "note": "유리공예·오르골·기념품 골목"
+   }
+  ]
+ },
+ "trip": {
+  "name": "공항·투어",
+  "tag": "비에이 · 신치토세",
+  "color": "#5167D9",
+  "tint": "#E3E8FC",
+  "dark": "#3548A8",
+  "summary": "비에이 투어(2일차)와 신치토세 공항 왕복(1·4일차) — 구 밖 일정이에요.",
+  "move": "삿포로역 ↔ 신치토세 공항 JR 쾌속 약 37분 · 2일차 비에이 투어는 삿포로역 북광장 07:20 집결",
+  "spots": [
+   {
+    "g": "✈️ 공항",
+    "i": "✈️",
+    "n": "신치토세 공항",
+    "q": "新千歳空港",
+    "d": "1일차 16:10 · 4일차 14:30",
+    "note": "1일차 도착 · 4일차 15:10 공항 도착 → 국내선 쇼핑"
+   },
+   {
+    "g": "✈️ 공항",
+    "i": "🍪",
+    "n": "삿포로 농학교 밀크쿠키 (공항점)",
+    "q": "札幌農学校 新千歳空港ファクトリー店",
+    "d": "4일차 15:10",
+    "note": "공항 매장은 줄이 길어요 — 시간 두고 가기"
+   },
+   {
+    "g": "🚌 2일차 비에이 투어",
+    "i": "🚌",
+    "n": "비에이 투어 (인디고트래블)",
+    "q": "美瑛町",
+    "d": "2일차 07:40",
+    "note": "삿포로역 북광장 출발 · 3인 231,000원 결제 완료"
+   },
+   {
+    "g": "🚌 2일차 비에이 투어",
+    "i": "🍳",
+    "n": "준페이 (비에이)",
+    "q": "ジュンぺい 美瑛",
+    "d": "2일차 점심",
+    "note": "비에이 오므라이스 · 투어 식사 포함"
+   },
+   {
+    "g": "🚌 2일차 비에이 투어",
+    "i": "❄️",
+    "n": "비에이 설경 코스 (켄과 메리 나무·흰수염폭포·청의호수)",
+    "q": "白ひげの滝",
+    "d": "2일차 오전",
+    "note": "투어 코스에 따라 · 차 안 덥고 밖 추워요"
+   }
+  ]
+ }
+};
+var GU_ORDER = ["chuo", "kita", "higashi", "nishi", "minami", "otaru", "trip"];
+function renderGuGrid(){
+  var el = $("#guGrid"); if(!el) return;
+  el.innerHTML = GU_ORDER.map(function(k){
+    var g = GUIDES[k];
+    return '<button class="guchip" type="button" data-gu="' + k + '" style="--gc:' + g.color + ';--gt:' + g.tint + ';--gd:' + g.dark + '">' +
+      '<span class="guna">' + esc(g.name) + '</span>' +
+      '<span class="gutag">' + esc(g.tag) + '</span>' +
+      '<span class="gucnt">스팟·맛집 ' + g.spots.length + '곳 ›</span></button>';
+  }).join("");
+}
+function openGuDash(key){
+  var g = GUIDES[key]; if(!g) return;
+  var box = $("#guDash"); if(!box) return;
+  box.style.setProperty("--gc", g.color); box.style.setProperty("--gt", g.tint); box.style.setProperty("--gd", g.dark);
+  $("#guDashTitle").innerHTML = '<span class="gudname">' + esc(g.name) + '</span><span class="gudtag">' + esc(g.tag) + '</span>';
+  var order = [], gmap = {};
+  g.spots.forEach(function(sp){
+    var gk = sp.g || "📍 스팟";
+    if(!gmap[gk]){ gmap[gk] = []; order.push(gk); }
+    gmap[gk].push(sp);
+  });
+  var html = '<p class="gudsum">' + esc(g.summary) + '</p>' +
+    '<div class="gudmove"><span class="ic">🚇</span><span>' + esc(g.move) + '</span></div>' +
+    '<div class="gudsec">📍 우리 여행 스팟·맛집 <span class="badge ghost">' + g.spots.length + '곳</span></div>';
+  order.forEach(function(gk){
+    var arr = gmap[gk];
+    html += '<div class="gudgrp">' + esc(gk) + ' <span style="color:var(--muted);font-weight:400">' + arr.length + '</span></div>' +
+      '<ul class="gudlist">' + arr.map(function(sp){
+        return '<li class="guditem">' +
+          '<div class="gh"><span class="gudday">' + esc(sp.d) + '</span><span class="gn">' + sp.i + ' ' + esc(sp.n) + '</span></div>' +
+          (sp.note ? '<div class="gdesc">' + esc(sp.note) + '</div>' : '') +
+          '<div class="grow">' +
+            '<a class="maplink" href="' + mapUrl(sp.q) + '" target="_blank" rel="noopener">🗺️ 구글맵</a>' +
+            '<a class="maplink dir" href="' + dirUrl(sp.q) + '" target="_blank" rel="noopener">🧭 길찾기</a>' +
+            '<button class="maplink tx" type="button" data-taxiq="' + esc(sp.q) + '" data-taxin="' + esc(sp.n) + '">🚕 택시</button>' +
+          '</div></li>';
+      }).join("") + '</ul>';
+  });
+  $("#guDashBody").innerHTML = html;
+  var card = $("#guDashPanel"); if(card) card.scrollTop = 0;
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false");
+  document.body.classList.add("dash-open");
+}
+function closeGuDash(){
+  var box = $("#guDash"); if(!box) return;
+  box.classList.remove("on"); box.setAttribute("aria-hidden", "true");
+  if(!$("#dashBox").classList.contains("on") && !($("#mapView") && $("#mapView").classList.contains("on"))) document.body.classList.remove("dash-open");
+}
+(function bindGuDash(){
+  var grid = $("#guGrid");
+  if(grid) grid.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("[data-gu]") : null;
+    if(b) openGuDash(b.getAttribute("data-gu"));
+  });
+  var box = $("#guDash"); if(box) box.addEventListener("click", function(e){ if(e.target === box) closeGuDash(); });
+  var x = $("#guDashClose"); if(x) x.addEventListener("click", closeGuDash);
+  renderGuGrid();
 })();
 
 
