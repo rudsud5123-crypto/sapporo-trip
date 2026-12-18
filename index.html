@@ -722,7 +722,7 @@ h3{font-size:17px;margin:0;line-height:1.25}
 .gaterow a{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ice-deep);text-decoration:none;
   border:2px solid #BFDCEC;background:var(--ice-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
 
-/* ══ 각자 보관함 (대시보드) ══ */
+/* ══ 각자 체크리스트 (개인 화면) ══ */
 body.dash-open{overflow:hidden}
 #dashBox{position:fixed;inset:0;z-index:670;display:none;align-items:stretch;justify-content:center;background:rgba(6,22,39,.72)}
 #dashBox.on{display:flex}
@@ -942,7 +942,7 @@ body.dash-open{overflow:hidden}
     <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
   </button>
   <div class="crew" id="crewRow"></div>
-  <div class="crewhint">👆 누르면 각자 보관함 · 준비물 (사진·이름도 안에서)</div>
+  <div class="crewhint">프로필을 누르면 각자 체크리스트 (사진·이름도 안에서 바꿔요)</div>
   <div class="heroBtns">
     <button class="hbtn" id="shareBtn" type="button">🔗 링크 복사</button>
     <button class="hbtn ghost" id="taxiBtn" type="button">🚕 택시</button>
@@ -971,7 +971,7 @@ body.dash-open{overflow:hidden}
 
   <div id="view-pre">
 
-    <div class="packnotice" id="packNotice">🎒 준비물 34종은 맨 위 가영·수정·경녕 각자 대시보드에서 체크해요</div>
+    <div class="packnotice" id="packNotice">🎒 준비물 34종은 맨 위 가영·수정·경녕 각자 체크리스트에서 체크해요</div>
 
     <div class="card">
       <h2><span class="u">항공편</span> <span class="badge jeju" style="margin-left:auto">진에어 LJ527 · LJ528</span></h2>
@@ -1338,8 +1338,8 @@ body.dash-open{overflow:hidden}
   </div>
 </div>
 
-<!-- 🗂️ 각자 보관함 (입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트) -->
-<div id="dashBox" role="dialog" aria-modal="true" aria-label="각자 보관함" aria-hidden="true">
+<!-- 🗂️ 각자 체크리스트 (입국·관세 QR · 여권 사본 · 할인쿠폰 · 개인 준비물) -->
+<div id="dashBox" role="dialog" aria-modal="true" aria-label="각자 체크리스트" aria-hidden="true">
   <div class="dashCard">
     <div class="dashHead" id="dashHead"></div>
     <div class="dashSwitch" id="dashSwitch"></div>
@@ -1851,7 +1851,7 @@ var PACK = [
     ["p-tissue","물티슈·휴지",""]
   ]},
   { g:"📱 예약·서류", items:[
-    ["p-qr","입국·관세 QR 저장","상단 내 프로필 → 각자 보관함에 사진으로 저장해요"],
+    ["p-qr","입국·관세 QR 저장","상단 내 프로필 → 각자 체크리스트에 사진으로 저장해요"],
     ["p-voucher","투어 바우처 캡처","오프라인에서도 보이게 저장"],
     ["p-hotel","숙소 예약 확인서",""],
     ["p-ic","교통카드 (키타카·스이카)","휴대폰 지갑에 넣으면 더 편해요"],
@@ -1861,7 +1861,7 @@ var PACK = [
 ];
 var PACK_MAP = {};
 PACK.forEach(function(g){ g.items.forEach(function(it){ PACK_MAP[it[0]] = it[1]; }); });
-/* 준비물 체크리스트는 여행전 페이지에서 빼고 각자 보관함(대시보드)의 dashPackSlot에서만 쓴다 */
+/* 준비물 체크리스트는 여행전 페이지에서 빼고 각자 체크리스트의 dashPackSlot에서만 쓴다 */
 
 /* ══════════════════ 정산 ══════════════════ */
 function toKRW(amt, cur){ return cur === "JPY" ? amt * S.rate / 100 : amt; }
@@ -2279,7 +2279,7 @@ function renderCrew(){
   var el = $("#crewRow");
   if(el){
     el.innerHTML = S.members.map(function(m, i){
-      return '<button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 보관함 열기">' +
+      return '<button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 체크리스트 열기">' +
         avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></button>';
     }).join("");
     $all("#crewRow [data-openprof]").forEach(function(b){
@@ -2362,11 +2362,11 @@ function openProfile(idx){
 }
 function closeProfile(){
   $("#profBox").classList.remove("on");
-  /* 보관함 모달에서 프로필을 바꿨으면 뒤에 열린 보관함 머리·탭도 새 이름·사진으로 맞춘다 */
+  /* 체크리스트에서 프로필을 바꿨으면 뒤에 열린 체크리스트 머리·탭도 새 이름·사진으로 맞춘다 */
   if($("#dashBox") && $("#dashBox").classList.contains("on")) renderDash();
 }
 
-/* ══════════════════ 각자 보관함 (대시보드) ══════════════════ */
+/* ══════════════════ 각자 체크리스트 (개인 화면) ══════════════════ */
 var DASH_KEY = "sapporo2027.dash.v1";
 var DASH_LS_PREFIX = "sapporo2027.dashimg.";
 var DASH_BASE = [
@@ -2594,12 +2594,12 @@ function dashCheckSlot(i){
   DASH_BASE.forEach(function(it){ if(d.checks[it[0]]) doneN++; });
   d.extra.forEach(function(it){ if(d.checks[it.id]) doneN++; });
   var total = DASH_BASE.length + d.extra.length;
-  return '<section class="dslot"><h3>✅ ' + esc(mName(i)) + ' 체크리스트 <span class="dsb">' + doneN + ' / ' + total + '</span></h3>' +
+  return '<section class="dslot"><h3>✅ 개인 체크리스트 <span class="dsb">' + doneN + ' / ' + total + '</span></h3>' +
     '<span class="ds-hint">출발 전에 하나씩 확인해 보세요.</span>' +
     '<ul class="clist">' + rows + '</ul>' +
     '<div class="addrow"><input id="dashExtraInput" type="text" maxlength="40" placeholder="내 체크 항목 추가">' +
     '<button class="btn small primary" type="button" data-dextraadd="1">추가</button></div></section>' +
-    '<section class="dslot"><h3>📝 ' + esc(mName(i)) + ' 개인 메모</h3>' +
+    '<section class="dslot"><h3>📝 개인 메모</h3>' +
     '<span class="ds-hint">쇼핑 목록·비상 연락처 등 자유롭게 적어 두세요.</span>' +
     '<textarea class="voucher" id="dashMemo" data-dmemo="1" placeholder="예: 선물 목록 · 숙소 비번 · 연락처">' + esc(d.memo) + '</textarea></section>' +
     dashPackSlot(i);
@@ -2624,7 +2624,7 @@ function dashPackSlot(i){
     }).join("");
     return '<div class="checkgroup"><h3>' + g.g + '</h3><ul class="clist">' + rows + '</ul></div>';
   }).join("");
-  return '<section class="dslot" id="dashPackSlot"><h3>🎒 ' + esc(mName(i)) + ' 준비물 체크리스트 <span class="dsb" id="dashPackCount">' + countDashPack(i) + ' / ' + total + '</span></h3>' +
+  return '<section class="dslot" id="dashPackSlot"><h3>🎒 준비물 체크리스트 <span class="dsb" id="dashPackCount">' + countDashPack(i) + ' / ' + total + '</span></h3>' +
     '<span class="ds-hint">여행 준비물 ' + total + '종이에요. ' + esc(mName(i)) + ' 짐 싼 대로 하나씩 체크해 보세요. (나만 따로 저장돼요)</span>' +
     groups + '</section>';
 }
@@ -2633,8 +2633,7 @@ function renderDash(){
   var head = $("#dashHead"), sw = $("#dashSwitch"), body = $("#dashBody");
   if(!head || !body || !sw) return;
   head.innerHTML = '<button class="dashWho" type="button" id="dashWho" aria-label="' + esc(mName(i)) + ' 프로필 사진·이름 바꾸기">' + avatarHTML(i, "") +
-    '<span class="dh-txt"><span class="dh-name">' + esc(mName(i)) + ' 보관함<span class="dh-edit">✏️ 프로필 변경</span></span>' +
-    '<span class="dh-sub">👆 이름을 누르면 사진·이름을 바꿔요</span></span></button>' +
+    '<span class="dh-txt"><span class="dh-name">' + esc(mName(i)) + ' 체크리스트<span class="dh-edit">✏️ 프로필 변경</span></span></span></button>' +
     '<button class="x" id="dashClose" type="button" aria-label="닫기">✕</button>';
   sw.innerHTML = S.members.map(function(m, n){
     return '<button type="button" class="' + (n === i ? "on" : "") + '" data-dswitch="' + n + '">' + avatarHTML(n, "sm") +
