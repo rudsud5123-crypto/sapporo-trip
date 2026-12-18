@@ -815,9 +815,12 @@ body.dash-open{overflow:hidden}
 .igopen[hidden]{display:none}
 .igempty{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:5px}
 .igempty[hidden]{display:none}
-.crewCell{display:flex;flex-direction:column;align-items:center;gap:2px}
-.igmini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;border:1.5px solid #fff;border-radius:999px;padding:0 6px;font-size:9.5px;font-weight:700;line-height:1.7;text-decoration:none;letter-spacing:.02em;box-shadow:0 1px 0 rgba(0,0,0,.25)}
-.igmini:active{transform:translateY(1px)}
+.crewCell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.igpill{display:inline-flex;align-items:center;justify-content:center;gap:2px;max-width:92px;box-sizing:border-box;background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;border:1.5px solid #fff;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;line-height:1.7;text-decoration:none;letter-spacing:-.01em;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.igpill .igid{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.igpill:active{transform:translateY(1px)}
+.igadd{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);color:#fff;border:1.5px dashed rgba(255,255,255,.72);border-radius:999px;padding:1px 8px;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.7;cursor:pointer;white-space:nowrap}
+.igadd:active{transform:translateY(1px);background:rgba(255,255,255,.28)}
 .dashBody .linkrow{padding:6px 9px}
 .dashBody .linkrow .lt b{font-size:13.5px}
 .dashBody .addrow input{font-size:14px}
@@ -857,6 +860,37 @@ body.dash-open{overflow:hidden}
 .mvCtl .mvb.reset{font-size:14px}
 .mvCtl .mvpct{min-width:54px;text-align:center;color:#fff;font-size:14px;font-weight:700}
 .mvCtl .mvtip{flex-basis:100%;text-align:center;font-size:12px;color:rgba(255,255,255,.75);line-height:1.4}
+/* ── 1~4일차 일정 편집 ── */
+.daytools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1.5px dashed #E7E1D6}
+.btn.ghost{background:#fff;color:#6C7682;border-color:#D8D2C8;box-shadow:0 3px 0 rgba(18,32,46,.10)}
+.btn.danger{background:#fff;color:#B3453C;border-color:#B3453C;box-shadow:0 3px 0 rgba(179,69,60,.18)}
+.drowh{display:flex;align-items:flex-start;gap:6px}
+.drowh b{flex:1;min-width:0}
+.dedit{flex:0 0 auto;cursor:pointer;border:1.5px solid #D8D2C8;background:#fff;border-radius:9px;width:30px;height:30px;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-top:-2px}
+.dedit:active{transform:translateY(1px);background:var(--ice-soft)}
+.dayeditcard .dflbl{display:block;font-size:12.5px;font-weight:700;color:var(--ice-deep);margin:9px 0 3px}
+.dayeditcard .dfin,.dayeditcard .dfarea{width:100%;box-sizing:border-box;border:2px solid #D8D2C8;border-radius:11px;padding:8px 10px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.dayeditcard .dfarea{min-height:74px;resize:vertical}
+.dayeditcard .dfin:focus,.dayeditcard .dfarea:focus{outline:none;border-color:var(--ice-deep);box-shadow:0 0 0 3px rgba(46,127,176,.15)}
+.debtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.debtns .btn{flex:1;min-width:74px}
+.debtns #deDelete[data-arm="1"]{background:#B3453C;color:#fff}
+/* ── 일차별 위시리스트 ── */
+.wchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.wchip{display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:2px solid #D8D2C8;background:#fff;border-radius:999px;padding:3px 10px 3px 4px;font-family:inherit;font-size:13px;font-weight:700;color:#6C7682;line-height:1.5}
+.wchip.on{background:var(--navy);border-color:var(--ink);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wchip .ava{border-width:2px}
+.wchip:active{transform:translateY(1px)}
+.dwlist li{align-items:flex-start;gap:6px;padding:7px 0}
+.dwlist .dwck{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+.dwlist .dwmeta{display:inline-flex;align-items:center;gap:4px;margin-right:4px;padding:0 7px 0 2px;border-radius:999px;background:var(--ice-soft);border:1.5px solid #BFDCEC;vertical-align:middle}
+.dwlist .dwmeta .ava{width:18px;height:18px;font-size:9px;border-width:1.5px}
+.dwlist .dwname{font-size:11.5px;font-weight:700;line-height:1.5}
+.dwlist .dwtext{vertical-align:middle}
+.dwlist li.done .dwtext{color:#9AA3AC;text-decoration:line-through}
+.dwlist li.done .dwmeta{opacity:.6}
+#dashInstaSlot.flash{animation:dashflash 1.4s ease}
+@keyframes dashflash{0%,100%{box-shadow:0 3px 0 rgba(18,32,46,.1)}30%{box-shadow:0 0 0 4px rgba(46,127,176,.38),0 3px 0 rgba(18,32,46,.1)}}
 </style>
 </head>
 <body>
@@ -1122,38 +1156,52 @@ body.dash-open{overflow:hidden}
       </div>
     </div>
 
-    <div class="card">
-      <h2><span class="u">입국 · 할인쿠폰</span></h2>
-      <div class="linklist" id="couponBox"></div>
-      <label class="vlabel2" for="voucherMemo">내 바우처·예약번호 메모</label>
-      <textarea class="voucher" id="voucherMemo" placeholder="투어 바우처 번호 등"></textarea>
-    </div>
   </div>
 
   <div id="view-d1" hidden>
     <div class="card daycard">
       <div class="dayhead"><span class="dnum">1</span><span><span class="dtitle">3월 2일 (화) · 도착</span><span class="dsub">13:50 부산 → 16:10 신치토세 → 삿포로</span></span></div>
       <ul class="tl" data-day="1"></ul>
+      <div class="daytools">
+        <button class="btn small primary" type="button" data-dayadd="1">＋ 일정 추가</button>
+        <button class="btn small ghost" type="button" data-dayrestore="1">↺ 기본 일정 복원</button>
+      </div>
     </div>
+    <div class="card daywishcard" data-daywish="1"></div>
   </div>
   <div id="view-d2" hidden>
     <div class="card daycard">
       <div class="dayhead"><span class="dnum">2</span><span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">인디고트래블 확정 · 07:40 삿포로역 북광장 출발 → 18:30 복귀 · 준페이 요청</span></span></div>
       <ul class="tl" data-day="2"></ul>
       <button class="btn small" type="button" data-tool="talk" style="margin-top:8px">🗣️ 큰 글씨 일본어</button>
+      <div class="daytools">
+        <button class="btn small primary" type="button" data-dayadd="2">＋ 일정 추가</button>
+        <button class="btn small ghost" type="button" data-dayrestore="2">↺ 기본 일정 복원</button>
+      </div>
     </div>
+    <div class="card daywishcard" data-daywish="2"></div>
   </div>
   <div id="view-d3" hidden>
     <div class="card daycard">
       <div class="dayhead"><span class="dnum">3</span><span><span class="dtitle">3월 4일 (목) · 오타루</span><span class="dsub">미나미오타루 → 운하 → 삼각시장 → 삿포로</span></span></div>
       <ul class="tl" data-day="3"></ul>
+      <div class="daytools">
+        <button class="btn small primary" type="button" data-dayadd="3">＋ 일정 추가</button>
+        <button class="btn small ghost" type="button" data-dayrestore="3">↺ 기본 일정 복원</button>
+      </div>
     </div>
+    <div class="card daywishcard" data-daywish="3"></div>
   </div>
   <div id="view-d4" hidden>
     <div class="card daycard">
       <div class="dayhead"><span class="dnum">4</span><span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 아리오 삿포로 → 14:30 공항 → 17:10 출발</span></span></div>
       <ul class="tl" data-day="4"></ul>
+      <div class="daytools">
+        <button class="btn small primary" type="button" data-dayadd="4">＋ 일정 추가</button>
+        <button class="btn small ghost" type="button" data-dayrestore="4">↺ 기본 일정 복원</button>
+      </div>
     </div>
+    <div class="card daywishcard" data-daywish="4"></div>
   </div>
 </section>
 
@@ -1356,6 +1404,26 @@ body.dash-open{overflow:hidden}
   <div class="profCard">
     <div class="profHead"><b>👥 자유부인</b><button class="x" id="profClose" type="button" aria-label="닫기">✕</button></div>
     <div id="profRows"></div>
+  </div>
+</div>
+
+<!-- ✏️ 1~4일차 일정 추가·수정 모달 -->
+<div id="dayEditBox" class="profOverlay" role="dialog" aria-modal="true" aria-label="일정 수정" aria-hidden="true">
+  <div class="profCard dayeditcard">
+    <div class="profHead"><b id="dayEditTitle">일정 수정</b><button class="x" id="dayEditClose" type="button" aria-label="닫기">✕</button></div>
+    <label class="dflbl" for="deTime">시간</label>
+    <input class="dfin" id="deTime" type="text" maxlength="12" placeholder="예: 14:30 · 점심 · 밤">
+    <label class="dflbl" for="deTitle">제목</label>
+    <input class="dfin" id="deTitle" type="text" maxlength="60" placeholder="예: 🍜 라멘 한 그릇">
+    <label class="dflbl" for="deMemo">메모 (위치 · 설명)</label>
+    <textarea class="voucher dfarea" id="deMemo" maxlength="200" placeholder="어디서 · 무엇을"></textarea>
+    <label class="dflbl" for="deTip">팁 (선택)</label>
+    <input class="dfin" id="deTip" type="text" maxlength="120" placeholder="예: 20시 이후가 덜 붐벼요">
+    <div class="debtns">
+      <button class="btn primary" id="deSave" type="button">저장</button>
+      <button class="btn danger" id="deDelete" type="button">🗑 삭제</button>
+      <button class="btn" id="deCancel" type="button">취소</button>
+    </div>
   </div>
 </div>
 
@@ -1689,8 +1757,8 @@ function showUrlFallback(){
 $("#urlClose").addEventListener("click", function(){ $("#urlBox").classList.remove("on"); });
 $("#shareBtn").addEventListener("click", function(){ copyText(location.href.split("#")[0]); });
 
-/* ══════════════════ 일정 데이터 ══════════════════ */
-var DAYS = {
+/* ══════════════════ 일정 데이터 (기본값) ══════════════════ */
+var DAYS_SEED = {
   1: [
     { t:"11:50", h:"🛫 김해공항 국제선 도착", d:"진에어 B카운터 체크인 · 여권·eSIM 확인 · 포항 09:00 리무진 / 자차 09:30 출발 기준", tip:"출발 2시간 전 · 탑승구는 전광판 확인" },
     { t:"13:50", h:"✈️ LJ527 부산 → 신치토세", d:"진에어 · 약 2시간 20분 · 시차 없음", flt:"LJ527" },
@@ -1734,10 +1802,75 @@ var DAYS = {
     { t:"19:55", h:"🏠 부산 도착", d:"수고했어요! ❄️ 정산 탭에서 금액 확인", tip:"정산 탭에서 서로 송금" }
   ]
 };
+/* ══════════════════ 1~4일차 일정 편집 (localStorage) ══════════════════ */
+var DAY_IDS = [1, 2, 3, 4];
+var DAYS_KEY = "sapporo2027.days.v1";
+function cloneSeedDay(day){
+  return (DAYS_SEED[day] || []).map(function(it, n){
+    var o = { id: "d" + day + "-" + n, t: it.t, h: it.h, d: it.d || "" };
+    if(it.tip) o.tip = it.tip;
+    if(it.flt) o.flt = it.flt;
+    if(it.maps && it.maps.length) o.maps = it.maps.slice();
+    return o;
+  });
+}
+function normDayItem(day, it, n){
+  if(!it || typeof it !== "object") return null;
+  var o = {
+    id: String(it.id || ("m" + day + "-" + n)),
+    t: String(it.t == null ? "" : it.t).slice(0, 14),
+    h: String(it.h == null ? "" : it.h).slice(0, 80),
+    d: String(it.d == null ? "" : it.d).slice(0, 220)
+  };
+  if(it.tip) o.tip = String(it.tip).slice(0, 160);
+  if(it.flt) o.flt = String(it.flt).slice(0, 12);
+  if(Array.isArray(it.maps) && it.maps.length) o.maps = it.maps.map(String).slice(0, 4);
+  return o;
+}
+function loadDays(){
+  var out = {};
+  DAY_IDS.forEach(function(d){ out[d] = cloneSeedDay(d); });
+  try{
+    var raw = JSON.parse(localStorage.getItem(DAYS_KEY) || "null");
+    if(raw && typeof raw === "object"){
+      DAY_IDS.forEach(function(d){
+        if(Array.isArray(raw[d])) out[d] = raw[d].map(function(it, n){ return normDayItem(d, it, n); }).filter(Boolean);
+      });
+    }
+  }catch(e){}
+  return out;
+}
+function saveDays(){ try{ localStorage.setItem(DAYS_KEY, JSON.stringify(DAYS)); }catch(e){} }
+function timeSortKey(t){
+  var s = String(t || "").trim();
+  var m = s.match(/^(\d{1,2})\s*[:：시.]\s*(\d{0,2})/);
+  if(m){
+    var hh = parseInt(m[1], 10), mm = parseInt(m[2] || "0", 10);
+    if(!isNaN(hh)) return hh * 60 + (isNaN(mm) ? 0 : mm);
+  }
+  var words = [["새벽", 240], ["아침", 420], ["오전", 540], ["점심", 720], ["오후", 840], ["저녁", 1080], ["밤", 1260]];
+  for(var i = 0; i < words.length; i++){ if(s.indexOf(words[i][0]) >= 0) return words[i][1]; }
+  return 1440;
+}
+function sortDay(day){
+  var arr = DAYS[day] || [];
+  arr.forEach(function(it, n){ it._ord = n; });
+  arr.sort(function(a, b){
+    var ka = timeSortKey(a.t), kb = timeSortKey(b.t);
+    if(ka !== kb) return ka - kb;
+    return a._ord - b._ord;
+  });
+  arr.forEach(function(it){ delete it._ord; });
+  DAYS[day] = arr;
+}
+var DAYS = loadDays();
+
 function renderDays(){
-  [1,2,3,4].forEach(function(day){
+  DAY_IDS.forEach(function(day){
     var ul = document.querySelector('.tl[data-day="' + day + '"]');
-    ul.innerHTML = DAYS[day].map(function(it){
+    if(!ul) return;
+    var list = DAYS[day] || [];
+    ul.innerHTML = list.map(function(it){
       var maps = "";
       if(it.maps && it.maps.length){
         maps = '<span class="maprow">' + it.maps.map(function(q){
@@ -1746,12 +1879,238 @@ function renderDays(){
             '<button class="maplink tx" type="button" data-taxiq="' + esc(q) + '" data-taxin="' + esc(lb) + '">🚕</button>';
         }).join("") + '</span>';
       }
+      var title = (it.flt ? '<em class="jflt">✈ ' + esc(it.flt) + '</em>' : '') + esc(it.h);
       return '<li' + (it.flt ? ' class="ljflight"' : '') + '><span class="tt">' + esc(it.t) + '</span><span class="dot"></span>' +
-        '<span class="tc"><b>' + (it.flt ? '<em class="jflt">✈ ' + esc(it.flt) + '</em>' : '') + it.h + '</b><span class="td">' + esc(it.d) + '</span>' +
+        '<span class="tc"><span class="drowh"><b>' + title + '</b>' +
+        '<button class="dedit" type="button" data-dayedit="' + day + '|' + esc(it.id) + '" aria-label="' + day + '일차 일정 수정" title="수정">✏️</button></span>' +
+        (it.d ? '<span class="td">' + esc(it.d) + '</span>' : '') +
         (it.tip ? '<span class="tipbox">💡 ' + esc(it.tip) + '</span>' : '') + maps + '</span></li>';
-    }).join("");
+    }).join("") || '<li class="dwempty" style="display:block;border:0;color:var(--muted);font-size:13.5px;padding:12px 0">아직 일정이 없어요. 아래 <b>＋ 일정 추가</b>로 넣어보세요.</li>';
   });
 }
+
+/* 일정 추가·수정 모달 */
+var dayEdit = { day: 0, id: null, mode: "edit", delArm: false };
+function findDayItem(day, id){
+  var arr = DAYS[day] || [];
+  for(var i = 0; i < arr.length; i++){ if(arr[i].id === id) return arr[i]; }
+  return null;
+}
+function openDayEdit(day, id){
+  var it = id ? findDayItem(day, id) : null;
+  dayEdit.day = day;
+  dayEdit.id = it ? id : null;
+  dayEdit.mode = it ? "edit" : "add";
+  dayEdit.delArm = false;
+  $("#dayEditTitle").textContent = day + "일차 · " + (it ? "일정 수정" : "일정 추가");
+  $("#deTime").value = it ? it.t : "";
+  $("#deTitle").value = it ? it.h : "";
+  $("#deMemo").value = it ? (it.d || "") : "";
+  $("#deTip").value = it ? (it.tip || "") : "";
+  var del = $("#deDelete");
+  del.style.display = it ? "" : "none";
+  del.removeAttribute("data-arm");
+  del.textContent = "🗑 삭제";
+  var box = $("#dayEditBox");
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false");
+  setTimeout(function(){ var f = $("#deTime"); if(f) f.focus(); }, 80);
+}
+function closeDayEdit(){
+  var box = $("#dayEditBox");
+  if(box){ box.classList.remove("on"); box.setAttribute("aria-hidden", "true"); }
+}
+function saveDayEdit(){
+  var t = $("#deTime").value.trim(), h = $("#deTitle").value.trim();
+  var d = $("#deMemo").value.trim(), tip = $("#deTip").value.trim();
+  if(!t){ toast("시간을 적어주세요 (예: 14:30 · 점심)"); $("#deTime").focus(); return; }
+  if(!h){ toast("제목을 적어주세요"); $("#deTitle").focus(); return; }
+  var day = dayEdit.day;
+  if(dayEdit.mode === "edit"){
+    var it = findDayItem(day, dayEdit.id);
+    if(!it){ closeDayEdit(); toast("일정을 찾을 수 없어요"); return; }
+    it.t = t.slice(0, 14); it.h = h.slice(0, 80); it.d = d.slice(0, 220);
+    if(tip) it.tip = tip.slice(0, 160); else delete it.tip;
+  } else {
+    if(!DAYS[day]) DAYS[day] = [];
+    DAYS[day].push({
+      id: "u" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+      t: t.slice(0, 14), h: h.slice(0, 80), d: d.slice(0, 220)
+    });
+    if(tip) DAYS[day][DAYS[day].length - 1].tip = tip.slice(0, 160);
+  }
+  var wasEdit = dayEdit.mode === "edit";
+  sortDay(day); saveDays(); renderDays(); closeDayEdit();
+  toast(wasEdit ? "일정을 수정했어요" : "일정을 추가했어요");
+}
+function restoreDay(day){
+  DAYS[day] = cloneSeedDay(day);
+  saveDays(); renderDays();
+  toast(day + "일차 일정을 기본 일정으로 되돌렸어요");
+}
+(function bindDayTools(){
+  var box = $("#dayEditBox");
+  if(box) box.addEventListener("click", function(e){ if(e.target === box) closeDayEdit(); });
+  var x = $("#dayEditClose"); if(x) x.addEventListener("click", closeDayEdit);
+  var c = $("#deCancel"); if(c) c.addEventListener("click", closeDayEdit);
+  var s = $("#deSave"); if(s) s.addEventListener("click", saveDayEdit);
+  var del = $("#deDelete");
+  if(del) del.addEventListener("click", function(){
+    if(!dayEdit.delArm){
+      dayEdit.delArm = true;
+      del.setAttribute("data-arm", "1");
+      del.textContent = "정말 삭제할까요?";
+      return;
+    }
+    var day = dayEdit.day;
+    DAYS[day] = (DAYS[day] || []).filter(function(it){ return it.id !== dayEdit.id; });
+    saveDays(); renderDays(); closeDayEdit();
+    toast("일정을 삭제했어요");
+  });
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+    var ed = el.closest("[data-dayedit]");
+    if(ed){
+      var p = String(ed.getAttribute("data-dayedit")).split("|");
+      openDayEdit(parseInt(p[0], 10), p[1] || null);
+      return;
+    }
+    var ad = el.closest("[data-dayadd]");
+    if(ad){ openDayEdit(parseInt(ad.getAttribute("data-dayadd"), 10), null); return; }
+    var rs = el.closest("[data-dayrestore]");
+    if(rs){
+      if(rs.getAttribute("data-arm") === "1"){
+        rs.removeAttribute("data-arm");
+        rs.textContent = "↺ 기본 일정 복원";
+        restoreDay(parseInt(rs.getAttribute("data-dayrestore"), 10));
+      } else {
+        rs.setAttribute("data-arm", "1");
+        rs.textContent = "다시 누르면 되돌려요";
+        setTimeout(function(){
+          if(rs && document.body.contains(rs)){
+            rs.removeAttribute("data-arm");
+            rs.textContent = "↺ 기본 일정 복원";
+          }
+        }, 4000);
+      }
+    }
+  });
+})();
+
+/* ══════════════════ 1~4일차 위시리스트 (작성자 표시) ══════════════════ */
+var DAYWISH_KEY = "sapporo2027.daywish.v1";
+var dayWishWho = 0;
+var dayWishDraft = {};
+function loadDayWish(){
+  var out = { 1: [], 2: [], 3: [], 4: [] };
+  try{
+    var raw = JSON.parse(localStorage.getItem(DAYWISH_KEY) || "null");
+    if(raw && typeof raw === "object"){
+      DAY_IDS.forEach(function(d){
+        if(Array.isArray(raw[d])) out[d] = raw[d].filter(function(it){ return it && typeof it === "object"; }).map(function(it, n){
+          return {
+            id: String(it.id || ("w" + d + "-" + n)),
+            who: Math.max(0, Math.min(2, parseInt(it.who, 10) || 0)),
+            text: String(it.text || "").slice(0, 60),
+            done: !!it.done
+          };
+        }).filter(function(it){ return it.text; });
+      });
+    }
+  }catch(e){}
+  return out;
+}
+var DAYWISH = loadDayWish();
+function saveDayWish(){ try{ localStorage.setItem(DAYWISH_KEY, JSON.stringify(DAYWISH)); }catch(e){} }
+function renderDayWish(){
+  DAY_IDS.forEach(function(day){
+    var card = document.querySelector('[data-daywish="' + day + '"]');
+    if(!card) return;
+    var list = DAYWISH[day] || [];
+    var chips = S.members.map(function(m, i){
+      return '<button class="wchip' + (i === dayWishWho ? " on" : "") + '" type="button" data-dwwho="' + i + '" aria-pressed="' + (i === dayWishWho ? "true" : "false") + '">' +
+        avatarHTML(i, "xs") + '<span>' + esc(mName(i)) + '</span></button>';
+    }).join("");
+    var items = list.map(function(it){
+      var who = Math.max(0, Math.min(2, it.who || 0));
+      var col = (S.members[who] && S.members[who].color) || "#2E7FB0";
+      return '<li class="' + (it.done ? "done" : "") + '">' +
+        '<label class="ck dwck"><input type="checkbox" data-dwcheck="' + esc(it.id) + '"' + (it.done ? " checked" : "") + '>' +
+        '<span class="ctxt"><span class="dwmeta">' + avatarHTML(who, "xs") + '<span class="dwname" style="color:' + esc(col) + '">' + esc(mName(who)) + '</span></span>' +
+        '<span class="dwtext">' + esc(it.text) + '</span></span></label>' +
+        '<button class="delx" type="button" data-dwdel="' + esc(it.id) + '" aria-label="삭제">✕</button></li>';
+    }).join("");
+    card.innerHTML = '<h2><span class="u">✨ ' + day + '일차 위시리스트</span> <span class="badge ghost" id="dwCount' + day + '">' + list.length + '개</span></h2>' +
+      '<span class="ds-hint" style="display:block;font-size:12px;color:var(--muted);margin:-4px 0 7px">하고 싶은 것·먹고 싶은 것을 누가 적었는지 함께 남겨보세요.</span>' +
+      '<div class="wchips" role="group" aria-label="작성자 선택">' + chips + '</div>' +
+      '<ul class="wishlist dwlist" data-dwlist="' + day + '">' + (items || '<li style="display:block;border:0;color:var(--muted);font-size:13px">아직 없어요. 첫 위시를 적어보세요.</li>') + '</ul>' +
+      '<div class="addrow"><input data-dwinput="' + day + '" type="text" maxlength="60" placeholder="' + day + '일차에 하고 싶은 것 · 먹고 싶은 것" value="' + esc(dayWishDraft[day] || "") + '">' +
+      '<button class="btn small primary" type="button" data-dwadd="' + day + '">추가</button></div>';
+  });
+}
+function addDayWish(day){
+  var inp = document.querySelector('[data-dwinput="' + day + '"]');
+  var v = inp ? inp.value.trim() : "";
+  if(!v){ toast("하고 싶은 것을 적어주세요"); if(inp) inp.focus(); return; }
+  if(!DAYWISH[day]) DAYWISH[day] = [];
+  if(DAYWISH[day].length >= 30){ toast("30개까지만 넣을 수 있어요"); return; }
+  DAYWISH[day].push({
+    id: "w" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+    who: dayWishWho, text: v.slice(0, 60), done: false
+  });
+  dayWishDraft[day] = "";
+  saveDayWish(); renderDayWish();
+  toast(mName(dayWishWho) + " 위시로 담았어요");
+  var ni = document.querySelector('[data-dwinput="' + day + '"]'); if(ni) ni.focus();
+}
+(function bindDayWish(){
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+    var ch = el.closest("[data-dwwho]");
+    if(ch){
+      dayWishWho = parseInt(ch.getAttribute("data-dwwho"), 10) || 0;
+      $all("[data-dwwho]").forEach(function(b){
+        var on = (parseInt(b.getAttribute("data-dwwho"), 10) || 0) === dayWishWho;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      return;
+    }
+    var ad = el.closest("[data-dwadd]");
+    if(ad){ addDayWish(parseInt(ad.getAttribute("data-dwadd"), 10)); return; }
+    var dl = el.closest("[data-dwdel]");
+    if(dl){
+      var card = dl.closest("[data-daywish]");
+      var day = card ? parseInt(card.getAttribute("data-daywish"), 10) : 0;
+      var id = dl.getAttribute("data-dwdel");
+      DAYWISH[day] = (DAYWISH[day] || []).filter(function(it){ return it.id !== id; });
+      saveDayWish(); renderDayWish();
+    }
+  });
+  document.addEventListener("change", function(e){
+    var cb = e.target && e.target.closest ? e.target.closest("[data-dwcheck]") : null;
+    if(!cb) return;
+    var card = cb.closest("[data-daywish]");
+    var day = card ? parseInt(card.getAttribute("data-daywish"), 10) : 0;
+    var id = cb.getAttribute("data-dwcheck");
+    (DAYWISH[day] || []).forEach(function(it){ if(it.id === id) it.done = cb.checked; });
+    saveDayWish();
+    var li = cb.closest("li"); if(li) li.classList.toggle("done", cb.checked);
+  });
+  document.addEventListener("input", function(e){
+    var inp = e.target;
+    if(inp && inp.matches && inp.matches("[data-dwinput]")){
+      dayWishDraft[inp.getAttribute("data-dwinput")] = inp.value;
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && e.target && e.target.matches && e.target.matches("[data-dwinput]")){
+      e.preventDefault();
+      addDayWish(parseInt(e.target.getAttribute("data-dwinput"), 10));
+    }
+  });
+})();
 
 /* 일정 메모 */
 $all("[data-memo]").forEach(function(inp){
@@ -2277,6 +2636,7 @@ $("#wishInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $
 function renderAll(){
   renderDday();
   renderDays();
+  renderDayWish();
   updateHotelMap();
   renderFood();
   $("#rateInput").value = S.rate;
@@ -2288,7 +2648,6 @@ function renderAll(){
   renderCoverCrew();
   renderProfile();
   renderSpots();
-  renderCoupons();
   if($("#taxiSelect") && !$("#taxiSelect").options.length) bindTaxi();
   showTab(S.tab || "plan", false);
   showView(S.view || "pre");
@@ -2318,11 +2677,16 @@ function renderCrew(){
       var ig = (DASHD[i] && normInsta(DASHD[i].insta)) || "";
       return '<span class="crewCell"><button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 체크리스트 열기">' +
         avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></button>' +
-        (ig ? '<a class="igmini" href="' + esc(instaUrl(ig)) + '" target="_blank" rel="noopener" aria-label="' + esc(mName(i)) + ' 인스타그램 열기">IG</a>' : '') +
+        (ig
+          ? '<a class="igpill" href="' + esc(instaUrl(ig)) + '" target="_blank" rel="noopener" aria-label="' + esc(mName(i)) + ' 인스타그램 @' + esc(ig) + ' 새 창으로 열기" title="@' + esc(ig) + ' 인스타그램 열기">📸 <span class="igid">@' + esc(ig) + '</span></a>'
+          : '<button class="igadd" type="button" data-instagoto="' + i + '" aria-label="' + esc(mName(i)) + ' 인스타그램 아이디 등록하기">+ 인스타</button>') +
         '</span>';
     }).join("");
     $all("#crewRow [data-openprof]").forEach(function(b){
       b.addEventListener("click", function(){ openDash(parseInt(b.getAttribute("data-openprof"), 10)); });
+    });
+    $all("#crewRow [data-instagoto]").forEach(function(b){
+      b.addEventListener("click", function(){ openDash(parseInt(b.getAttribute("data-instagoto"), 10), { focusInsta: true }); });
     });
   }
 }
@@ -2837,7 +3201,7 @@ function renderDash(){
     });
   });
 }
-function openDash(i){
+function openDash(i, opts){
   if(typeof i !== "number" || isNaN(i) || i < 0 || i > 2) i = dashIdx || 0;
   dashIdx = i; dashReveal = false;
   renderDash();
@@ -2846,6 +3210,19 @@ function openDash(i){
   box.classList.add("on"); box.setAttribute("aria-hidden", "false");
   document.body.classList.add("dash-open");
   var b = $("#dashBody"); if(b) b.scrollTop = 0;
+  if(opts && opts.focusInsta){
+    setTimeout(function(){
+      var body = $("#dashBody"), slot = $("#dashInstaSlot");
+      if(body && slot){
+        var d = slot.getBoundingClientRect().top - body.getBoundingClientRect().top;
+        body.scrollTop = Math.max(0, body.scrollTop + d - 12);
+        slot.classList.add("flash");
+        setTimeout(function(){ slot.classList.remove("flash"); }, 1500);
+      }
+      var ig = $("#dashInstaInput");
+      if(ig){ try{ ig.focus({ preventScroll: true }); }catch(e){ ig.focus(); } }
+    }, 80);
+  }
 }
 function closeDash(){
   var box = $("#dashBox");
@@ -2889,7 +3266,8 @@ function renderQrView(){
   if(db) db.addEventListener("click", function(e){ if(e.target === db) closeDash(); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
-      if($("#mapView") && $("#mapView").classList.contains("on")) closeMapView();
+      if($("#dayEditBox") && $("#dayEditBox").classList.contains("on")) closeDayEdit();
+      else if($("#mapView") && $("#mapView").classList.contains("on")) closeMapView();
       else if($("#qrView").classList.contains("on")) closeQrView();
       else if($("#dashBox").classList.contains("on")) closeDash();
     }
@@ -3315,7 +3693,7 @@ function startSpeech(){
   }catch(e){ toast("음성 입력을 쓸 수 없어요"); }
 }
 
-/* 입국·쿠폰 */
+/* 입국·쿠폰 링크 — 여행전 공용 카드는 없애고 각자 체크리스트 '할인쿠폰' 안에서만 쓴다 */
 var LINKS = [
   { i:"🛂", t:"Visit Japan Web", d:"입국심사·세관 QR 미리 등록", u:"https://vjw.digital.go.jp/" },
   { i:"🛍️", t:"돈키호테 쿠폰·면세", d:"계산대에서 쿠폰 바코드 제시", u:"https://www.donki.com/coupon/" },
@@ -3323,22 +3701,6 @@ var LINKS = [
   { i:"📷", t:"빅카메라 쿠폰", d:"면세 + 할인 쿠폰", u:"https://www.biccamera.com/bc/coupon/" },
   { i:"🗺️", t:"삿포로 관광 공식", d:"행사·교통 안내 (한국어)", u:"https://www.sapporo.travel/?lang=ko" }
 ];
-function renderCoupons(){
-  var box = $("#couponBox");
-  if(box){
-    box.innerHTML = LINKS.map(function(l){
-      return '<a class="linkrow" href="' + l.u + '" target="_blank" rel="noopener"><span class="li">' + l.i + '</span>' +
-        '<span class="lt"><b>' + esc(l.t) + '</b><span>' + esc(l.d) + '</span></span><span class="lar">↗</span></a>';
-    }).join("");
-  }
-  var t = $("#voucherMemo");
-  if(t){
-    try{ t.value = localStorage.getItem("sapporo2027.voucher") || ""; }catch(e){}
-    t.addEventListener("input", function(){
-      try{ localStorage.setItem("sapporo2027.voucher", t.value); }catch(e){}
-    });
-  }
-}
 
 /* 날씨 */
 var CITIES = [
