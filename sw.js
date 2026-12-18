@@ -1,4 +1,4 @@
-var CACHE = "sapporo2027-v1";
+var CACHE = "sapporo2027-v2";
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(["./", "./index.html"]); }).then(function(){ return self.skipWaiting(); }));
 });

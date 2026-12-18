@@ -481,7 +481,7 @@ table.cmp tr:last-child td{border-bottom:0}
 .urlcard input{width:100%;border:2px solid #D8D2C8;border-radius:10px;padding:8px;font-size:13.5px;background:#fff}
 .urlcard .btn{margin-top:9px;width:100%}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
-  z-index:600;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:999px;
+  z-index:900;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:999px;
   padding:7px 15px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -733,6 +733,77 @@ table.cmp tr:last-child td{border-bottom:0}
 .gaterow input:focus{outline:none;border-color:var(--ice-deep)}
 .gaterow a{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ice-deep);text-decoration:none;
   border:2px solid #BFDCEC;background:var(--ice-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
+
+/* ══ 각자 보관함 (대시보드) ══ */
+body.dash-open{overflow:hidden}
+#dashBox{position:fixed;inset:0;z-index:670;display:none;align-items:stretch;justify-content:center;background:rgba(6,22,39,.72)}
+#dashBox.on{display:flex}
+.dashCard{width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--paper)}
+@media (min-width:600px){
+  #dashBox{align-items:center;padding:18px}
+  .dashCard{height:auto;max-height:90vh;border:3px solid var(--ink);border-radius:24px;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+}
+.dashHead{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;
+  background:linear-gradient(160deg,#173D63,#0E2A47);color:#fff;border-bottom:3px solid var(--ink)}
+.dashHead .ava{width:44px;height:44px;border-color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.dashHead .dh-txt{flex:1;min-width:0}
+.dashHead .dh-name{font-family:'Jua','Gowun Dodum',sans-serif;font-size:20px;line-height:1.2}
+.dashHead .dh-sub{font-size:11.5px;opacity:.85;line-height:1.35;margin-top:1px}
+.dashHead .x{margin-left:auto;flex:0 0 auto;cursor:pointer;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;
+  border-radius:50%;width:40px;height:40px;font-size:16px;font-weight:700;line-height:1}
+.dashSwitch{flex:0 0 auto;display:flex;gap:5px;padding:8px 10px;background:var(--ice-soft);border-bottom:2px solid var(--ink)}
+.dashSwitch button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;
+  border:2px solid #D8D2C8;background:#fff;border-radius:12px;font-size:13px;font-weight:700;color:#6C7682;cursor:pointer;font-family:inherit;padding:3px 4px}
+.dashSwitch button .ava{width:24px;height:24px;border-width:2px}
+.dashSwitch button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dashSwitch button.on{background:var(--navy);border-color:var(--ink);color:#fff}
+.dashBody{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(24px + env(safe-area-inset-bottom));background:var(--paper)}
+.dashNote{display:flex;gap:6px;align-items:flex-start;font-size:11.8px;line-height:1.5;color:#34566E;background:var(--ice-soft);
+  border:1.5px dashed #BFDCEC;border-radius:12px;padding:7px 9px;margin-bottom:11px}
+.dashNote b{color:var(--navy)}
+.dslot{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:10px 11px 11px;margin-bottom:10px;box-shadow:0 3px 0 rgba(18,32,46,.1)}
+.dslot.saved{background:linear-gradient(180deg,#fff 0%,#F5FBFF 100%)}
+.dslot h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px;margin:0 0 2px}
+.dslot .dsb{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--ice-soft);color:var(--ice-deep);border:1.5px solid #BFDCEC;border-radius:999px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.dslot .ds-hint{display:block;font-size:11.8px;color:var(--muted);line-height:1.45;margin:0 0 6px}
+.dthumb{display:flex;align-items:center;gap:9px}
+.dimgwrap{position:relative;width:78px;height:78px;flex:0 0 auto;border-radius:13px;overflow:hidden;border:2px solid var(--ink);background:#fff}
+.dimgwrap img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.dimgwrap img.blur{filter:blur(13px);transform:scale(1.12)}
+.dcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:0;background:rgba(14,42,71,.62);color:#fff;font-size:10.5px;font-weight:700;line-height:1.25;cursor:pointer;font-family:inherit}
+.dt-info{flex:1;min-width:0}
+.dt-ok{display:block;font-size:13.5px;font-weight:700;color:var(--ice-deep);line-height:1.35}
+.dbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.dbtns .btn,.dbtns label.btn{flex:0 0 auto}
+.dbtns label.btn input{display:none}
+.dslinks{margin-top:8px}
+.dslinks a{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--ice-deep);text-decoration:none;
+  border:1.5px solid #BFDCEC;background:var(--ice-soft);border-radius:999px;padding:2px 9px;line-height:1.7}
+.dup{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:50px;border:2px dashed #B9C9D6;
+  border-radius:13px;background:var(--ice-soft);color:var(--ice-deep);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center;padding:6px 8px}
+.dup input{display:none}
+.dup:active{transform:translateY(1px)}
+.cpugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:2px}
+.cpu{position:relative;aspect-ratio:1/1;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.cpu img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.cpu .x{position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:#B3453C;font-size:12px;font-weight:700;cursor:pointer;line-height:1}
+.dslbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 0}
+.dashBody .linkrow{padding:6px 9px}
+.dashBody .linkrow .lt b{font-size:13.5px}
+.dashBody .addrow input{font-size:14px}
+/* 크게 보기 (QR 전체화면) */
+#qrView{position:fixed;inset:0;z-index:700;display:none;flex-direction:column;background:#081B2E}
+#qrView.on{display:flex}
+.qvTop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;color:#fff}
+.qvTop b{font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qvTop .x{margin-left:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.qvBody{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;overflow:auto}
+.qvBody img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff;display:block}
+.qvBody img.blur{filter:blur(28px);transform:scale(1.04)}
+.qvFoot{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+.qvFoot .btn{background:#fff}
+.qv-hint{font-size:12px;color:rgba(255,255,255,.85);line-height:1.4}
 </style>
 </head>
 <body>
@@ -844,7 +915,7 @@ table.cmp tr:last-child td{border-bottom:0}
   <h1>삿포로 <span class="ddchip pink" id="heroDday">D-75</span></h1>
   <div class="sub">2027.03.02(화) ~ 03.05(금) · 부산 출발</div>
   <div class="nextline" id="nextLine"></div>
-  <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기">
+  <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기" style="display:none">
     <span class="wxmain" id="heroWxMain">🌡️ 삿포로 날씨 불러오는 중…</span>
     <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
   </button>
@@ -947,6 +1018,7 @@ table.cmp tr:last-child td{border-bottom:0}
     <div class="card">
       <h2><span class="u">우리 셋</span> <button class="btn small" type="button" data-prof="1" style="margin-left:auto">프로필 편집</button></h2>
       <div class="crewRow2" id="crewRow2"></div>
+      <span class="hint">프로필을 누르면 <b>각자 보관함</b>이 열려요 — 입국·관세 QR, 여권 사본, 할인쿠폰, 체크리스트·메모</span>
     </div>
 
     <div class="card">
@@ -1026,10 +1098,12 @@ table.cmp tr:last-child td{border-bottom:0}
       <h2><span class="u">알아두면 좋은 것</span></h2>
       <div class="tipcard">
         <ul>
-          <li><b>신발이 제일 중요.</b> 3월 삿포로 길은 눈·얼음이 섞여 미끄러워요. 방수 부츠 + 미끄럼 방지(아이젠) 필수.</li>
-          <li><b>전압은 100V, 콘센트는 A타입(돼지코).</b> 한국 플러그 그대로 꽂히지만 변환 돼지코 하나 있으면 편해요.</li>
-          <li><b>현금 조금은 꼭.</b> 시장·작은 가게는 카드가 안 되는 곳이 있어요.</li>
-          <li><b>핫팩은 한국에서 사 가기.</b> 일본도 팔지만 가격이 세요.</li>
+          <li><b>신발이 제일 중요.</b> 3월 초는 낮에 눈이 녹아 길이 진창이에요. 어그·일반 운동화는 금방 젖으니 <b>발목 높은 방수·방한 부츠</b>가 필수.</li>
+          <li><b>숏패딩 + 레이어드.</b> 실내·지하상가·전철 히터가 강해서 롱패딩은 덥고 불편해요.</li>
+          <li><b>목도리·비니·손가락 트임 장갑 + 선글라스.</b> 비에이 강풍에 대비하고, 눈 반사광엔 선글라스가 좋아요. 사진은 밝은 니트·머플러로 포인트!</li>
+          <li><b>전압은 100V, 콘센트는 A타입(돼지코).</b> 돼지코 어댑터 1인 2개와 멀티탭을 챙기면 편해요.</li>
+          <li><b>현금 조금은 꼭.</b> 시장·작은 가게는 카드가 안 되는 곳이 있어요. 동전 지갑도 있으면 좋아요.</li>
+          <li><b>핫팩·보조배터리는 한국에서.</b> 추위에 배터리가 급소모돼요 — 비에이 투어엔 핫팩 필수.</li>
           <li><b>비에이·오타루는 더 추워요.</b> 삿포로보다 5~10°C 낮게 보고 목도리·비니까지 챙기기.</li>
         </ul>
       </div>
@@ -1128,6 +1202,7 @@ table.cmp tr:last-child td{border-bottom:0}
   <div class="card" id="wxCard">
     <h2><span class="u">실시간 날씨</span> <span class="badge ice" id="wxBadge">삿포로 · 비에이 · 오타루</span></h2>
     <div id="wxBox"></div>
+    <div class="wxnote" id="wxFailNote" style="display:none">지금은 실시간 날씨를 불러올 수 없어요 — <a href="https://www.google.com/search?q=%EC%82%BF%ED%8F%AC%EB%A1%9C+%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">구글 날씨</a> · <a href="https://tenki.jp/" target="_blank" rel="noopener">tenki.jp</a>에서 확인해 주세요.</div>
   </div>
 
   <div class="card">
@@ -1268,6 +1343,22 @@ table.cmp tr:last-child td{border-bottom:0}
     <input id="urlInput" readonly>
     <button class="btn primary" id="urlClose" type="button">닫기</button>
   </div>
+</div>
+
+<!-- 🗂️ 각자 보관함 (입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트) -->
+<div id="dashBox" role="dialog" aria-modal="true" aria-label="각자 보관함" aria-hidden="true">
+  <div class="dashCard">
+    <div class="dashHead" id="dashHead"></div>
+    <div class="dashSwitch" id="dashSwitch"></div>
+    <div class="dashBody" id="dashBody"></div>
+  </div>
+</div>
+
+<!-- 🔍 QR·여권 크게 보기 -->
+<div id="qrView" role="dialog" aria-modal="true" aria-label="크게 보기" aria-hidden="true">
+  <div class="qvTop"><b id="qvTitle"></b><button class="x" id="qvClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="qvBody" id="qvBody"></div>
+  <div class="qvFoot" id="qvFoot"></div>
 </div>
 
 <script>
@@ -1434,11 +1525,11 @@ function renderDday(){
   if(nl){
     var now2 = new Date();
     var days = ["1일차 · 도착 · 첫 끼 · 돈키호테", "2일차 · 비에이 투어 07:40 삿포로역 출발", "3일차 · 오타루 당일치기", "4일차 · 니조시장 · 17:10 출발"];
-    if(now2 < START) nl.textContent = "✈️ 3/2 13:50 김해 출발 · 진에어 LJ527";
-    else if(now2 <= END){
+    if(now2 >= START && now2 <= END){
       var idx = Math.floor((new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()) - new Date(START.getFullYear(), START.getMonth(), START.getDate())) / 86400000);
       nl.textContent = "📍 오늘은 " + (days[idx] || "");
-    } else nl.textContent = "❄️ 다녀온 여행, 정산만 마무리하면 끝";
+    } else if(now2 > END) nl.textContent = "❄️ 다녀온 여행, 정산만 마무리하면 끝";
+    else nl.textContent = "";
   }
   $("#coverDday").textContent = d.long;
 }
@@ -1620,31 +1711,56 @@ function updateHotelMap(){
 
 /* ══════════════════ 맛집 ══════════════════ */
 var FOODS = [
-  { cat:"seafood", i:"🍣", name:"회전초밥 토리톤", where:"삿포로 시내·공항 지점", why:"홋카이도 인기 회전초밥. 네타가 두껍고 가성비 좋아요. 웨이팅 있음.", q:"回転寿司 トリトン 札幌" },
+  /* 해산물·스시 */
+  { cat:"seafood", i:"🍣", name:"회전초밥 토리톤", where:"삿포로 시내 9개 지점 (마루야마·기타8조 등)", why:"홋카이도 회전초밥 대표. 네타가 두껍고 신선해요. 공식 LINE(matoca)으로 지점별 대기를 보고, 매장 발권 QR을 등록하면 원격 웨이팅 — 시간 맞춰 돌아오면 돼요.", q:"回転寿司 トリトン 札幌" },
   { cat:"seafood", i:"🍣", name:"네무로 하나마루", where:"삿포로역 스텔라플레이스", why:"삿포로역 안에서 초밥. 이동 전후로 들기 좋고 줄이 길어요.", q:"根室花まる ステラプレイス" },
-  { cat:"seafood", i:"🐟", name:"니조시장 · 돈부리차야", where:"니조시장 (오도리 근처)", why:"아침 카이센동. 4일차 아침 코스로 딱.", q:"二条市場 どんぶり茶屋" },
-  { cat:"seafood", i:"🦀", name:"오타루 삼각시장", where:"오타루역 옆", why:"게·성게·연어알 덮밥. 오후에 닫으니 14시 전에!", q:"小樽 三角市場" },
-  { cat:"seafood", i:"🦑", name:"하치마루 (이자카야)", where:"스스키노", why:"해산물 이자카야. 사시미·조개구이에 사케 한 잔.", q:"海鮮居酒屋 はち丸 すすきの" },
+  { cat:"seafood", i:"🦀", name:"니조시장 · 오이소", where:"니조시장 (오도리 근처)", why:"성게 덮밥으로 유명한 니조시장 대표집. 덮밥이 30가지가 넘고 오전 7시 반부터 열어요. 수요일 휴무.", q:"二条市場 大磯" },
+  { cat:"seafood", i:"🐟", name:"니조시장 · 나가모리", where:"니조시장", why:"생선구이 정식(홋케·은대구)이 중심인 작은 시장 식당. 오전 7시~14시, 화요일 휴무 — 현금 챙기기.", q:"食事処 ながもり 二条市場" },
+  { cat:"seafood", i:"🍚", name:"니조시장 · 돈부리차야", where:"니조시장", why:"아침 카이센동. 4일차 아침 코스로 딱.", q:"二条市場 どんぶり茶屋" },
+  { cat:"seafood", i:"🦀", name:"오타루 삼각시장", where:"오타루역 옆", why:"게·성게·연어알 덮밥. 오후에 닫으니 14시 전에 가세요.", q:"小樽 三角市場" },
+  { cat:"seafood", i:"🍥", name:"사와사키수산 해산물식당", where:"오타루 출발소(운하 옆)", why:"수산회사 직영이라 신선해요. 특선 해산물덮밥이 인기 — 운하 산책하다 들르기 좋아요.", q:"澤崎水産 海鮮食堂 小樽" },
+  { cat:"seafood", i:"🦐", name:"하치마루 (이자카야)", where:"스스키노", why:"해산물 이자카야. 사시미·조개구이에 사케 한 잔.", q:"海鮮居酒屋 はち丸 すすきの" },
   { cat:"seafood", i:"🦀", name:"효세쓰노몬", where:"스스키노", why:"털게·킹크랩 전문. 예산을 크게 잡는 날의 한 끼.", q:"氷雪の門 すすきの" },
   { cat:"seafood", i:"🍣", name:"마사즈시 본점", where:"오타루", why:"오타루 대표 스시집. 예약하고 가면 안전해요.", q:"政寿司 小樽 本店" },
-  { cat:"meat", i:"🐑", name:"다루마 징기스칸", where:"스스키노 본점", why:"연기 자욱한 로컬 징기스칸. 줄 길고 옷에 냄새 배요.", q:"ジンギスカン だるま すすきの" },
+
+  /* 고기·징기스칸 */
+  { cat:"meat", i:"🐑", name:"다루마 징기스칸", where:"스스키노 본점", why:"구글 평점 4.4의 징기스칸 대표집. 연기 자욱한 로컬 분위기, 줄이 길고 옷에 냄새가 배요.", q:"ジンギスカン だるま すすきの" },
+  { cat:"meat", i:"🐑", name:"마사진 징기스칸 (MASAJIN)", where:"스스키노 본점", why:"생 양고기를 깔끔하게. 스스키노점이 숙소에서도 가깝고 예약도 돼요.", q:"北海道ジンギスカン MASAJIN すすきの本店" },
+  { cat:"meat", i:"🐑", name:"히츠지야돈 (羊屋どん)", where:"스스키노 (N그란데 3층)", why:"숙성 생 양고기를 숯불에 구워 먹는 인기집. 저녁 6시 오픈, 예약 가능.", q:"羊屋 どん すすきの" },
+  { cat:"meat", i:"🐑", name:"다이치 징기스칸 (大一)", where:"스스키노 도요히코스스키노역 1분", why:"부부가 운영하는 작은 가게라 자리가 적어요 — 예약하고 가는 게 안전해요.", q:"ジンギスカン 札幌 大一" },
   { cat:"meat", i:"🐑", name:"마쓰오 징기스칸", where:"삿포로역 앞", why:"깔끔한 체인. 첫날 짐 풀고 바로 가기 좋아요.", q:"松尾ジンギスカン 札幌駅前" },
-  { cat:"noodle", i:"🍛", name:"스프카레 GARAKU", where:"스스키노", why:"삿포로 스프카레 대표. 20시 이후가 덜 붐벼요.", q:"スープカレー GARAKU 札幌" },
+
+  /* 카레·라멘 */
+  { cat:"noodle", i:"🍛", name:"가라쿠 스프카레 (GARAKU)", where:"스스키노 본점 · 신치토세공항 3층", why:"삿포로 스프카레 대표. 공항 3층에도 있어 마지막 날 공항에서 먹기 좋아요. 본점은 20시 이후가 덜 붐벼요.", q:"スープカレー GARAKU 札幌" },
+  { cat:"noodle", i:"🍛", name:"오쿠시바쇼텐 에키마에", where:"삿포로역 도보 2분 (호쿠렌빌딩 B1)", why:"매일 아침 단새우 머리로 육수를 내는 새우 스프카레. 삿포로역과 지하로 바로 연결돼요.", q:"奥芝商店 駅前創成寺" },
+  { cat:"noodle", i:"🍛", name:"스아게 (Suage)", where:"스스키노", why:"바삭하게 구운 채소가 올라간 스프카레. 줄 서는 인기집이에요.", q:"スープカレー スアゲ 札幌" },
+  { cat:"noodle", i:"🍜", name:"라멘 하루카", where:"스스키노 라멘요코초", why:"미소 버터콘·마늘 라멘으로 유명한 9석 작은 가게. 줄이 길면 각오하고 가세요.", q:"札幌ラーメン 春香 すすきの" },
+  { cat:"noodle", i:"🍜", name:"신겐 라멘", where:"스스키노 (남6서8)", why:"진한 미소 라멘으로 유명해 늘 줄을 서요. 늦은 밤·야식으로.", q:"信玄ラーメン 札幌" },
   { cat:"noodle", i:"🍜", name:"시라카바산소", where:"스스키노", why:"된장라멘 진한 맛. 마무리 라멘으로.", q:"白樺山荘 札幌" },
   { cat:"noodle", i:"🍜", name:"에비스소바 잇켄", where:"스스키노", why:"새우 라멘. 국물이 진해요.", q:"えびそば一幻 すすきの" },
-  { cat:"noodle", i:"🍳", name:"준페이 (비에이)", where:"비에이", why:"비에이 오므라이스. 투어 점심 코스로 유명. 현금 챙기기.", q:"ジュンぺい 美瑛" },
+  { cat:"noodle", i:"🍳", name:"준페이 (비에이)", where:"비에이", why:"비에이 오므라이스. 투어 점심으로 유명. 현금 챙기기.", q:"ジュンぺい 美瑛" },
+
+  /* 디저트 */
   { cat:"dessert", i:"🧀", name:"르타오 본점", where:"오타루", why:"치즈케이크·쿠키. 2층 카페에서 먹고 포장까지.", q:"ルタオ 小樽本店" },
   { cat:"dessert", i:"🍨", name:"파페테리아 밀크무라", where:"삿포로 시내", why:"아이스크림·파르페 전문. 밤 마무리로 유명.", q:"パフェテリア ミルク村 札幌" },
   { cat:"dessert", i:"🍦", name:"유키진 파라", where:"오도리 근처", why:"홋카이도 우유 아이스크림. 낮에 잠깐 쉬기 좋아요.", q:"雪印パーラー 札幌" },
-  { cat:"dessert", i:"🍫", name:"롯카테이 삿포로 본점", where:"삿포로 시내", why:"홋카이도 대표 과자. 선물 사기 좋아요.", q:"六花亭 札幌本店" },
-  { cat:"dessert", i:"🍮", name:"가마에이", where:"오타루", why:"오타루 어묵. 튀긴 걸 그 자리에서.", q:"かま栄 小樽本店" }
+  { cat:"dessert", i:"🍫", name:"롯카테이 삿포로 본점", where:"삿포로 시내", why:"홋카이도 대표 과자. 마리모노카바·버터샌드가 선물용으로 좋아요.", q:"六花亭 札幌本店" },
+  { cat:"dessert", i:"🍮", name:"가마에이", where:"오타루", why:"오타루 어묵. 튀긴 걸 그 자리에서.", q:"かま栄 小樽本店" },
+
+  /* 쇼핑·기념품 */
+  { cat:"shop", i:"🍪", name:"삿포로 농학교 밀크쿠키 (앙버터)", where:"신치토세공항 2층 · JR삿포로역점", why:"겉바속촉 밀크쿠키에 앙버터 샌드. 공항 매장은 줄이 길어요 — 4일차 공항에서 시간 두고 가세요.", q:"札幌農学校 新千歳空港ファクトリー店" },
+  { cat:"shop", i:"🏛️", name:"키타카로 삿포로 본관 (北菓楼)", where:"삿포로 시내 (옛 도서관 건물)", why:"바움쿠헨·오카키·생케익 등 선물용 간식. 건물 구경만 해도 좋아요.", q:"北菓楼 札幌本館" },
+  { cat:"shop", i:"🍼", name:"아리오 삿포로 · 아카짱혼포", where:"아리오 삿포로", why:"아기용품 전문 매장. 기저귀·분유·이유식·물티슈를 한 번에 살 수 있어요.", q:"アカチャンホンポ アリオ札幌" },
+  { cat:"shop", i:"🛒", name:"코코노 마르쉐 (지하 식품관)", where:"스스키노 COCONO B1", why:"저녁 할인 도시락·반찬·간식을 사기 좋아요. 숙소 야식용.", q:"COCONO SUSUKINO ココノマルシェ" },
+  { cat:"shop", i:"🛍️", name:"돈키호테 타누키코지", where:"타누키코지 상점가", why:"기념품·과자·상비약까지 한 번에. 면세는 여권 지참, 쿠폰 화면도 저장해 두세요.", q:"ドン・キホーテ 札幌 狸小路" }
 ];
 var CATS = [
   { k:"all", label:"전체" },
   { k:"seafood", label:"🍣 해산물·스시" },
   { k:"meat", label:"🐑 고기·징기스칸" },
   { k:"noodle", label:"🍜 카레·라멘" },
-  { k:"dessert", label:"🍨 디저트" }
+  { k:"dessert", label:"🍨 디저트" },
+  { k:"shop", label:"🛍️ 쇼핑·기념품" }
 ];
 var foodCat = "all";
 function renderFood(){
@@ -1667,39 +1783,42 @@ function renderFood(){
 
 /* ══════════════════ 준비물 ══════════════════ */
 var PACK = [
-  { g:"🧥 옷", items:[
-    ["p-boots","방수 부츠 + 미끄럼 방지(아이젠)","3월 길은 눈·얼음 — 이거 없으면 하루 종일 미끄러워요"],
-    ["p-padding","숏패딩 or 다운","실내는 더워서 벗기 쉬운 게 좋아요"],
+  { g:"🧥 옷·신발", items:[
+    ["p-boots","발목 높은 방수·방한 부츠","3월 초는 눈이 녹아 진창길 — 어그·일반 운동화는 젖어요"],
+    ["p-padding","숏패딩 + 레이어드","실내·지하상가·전철 히터가 강해서 롱패딩은 덥고 불편해요"],
     ["p-heat","히트텍 상하 2벌","3박이면 세탁 없이 2벌이 딱"],
     ["p-knit","니트·맨투맨 2~3개",""],
+    ["p-bright","밝은 색 니트·머플러","눈 배경 사진엔 어두운 옷보다 밝은 포인트가 잘 받아요"],
     ["p-jeans","기모 바지·레깅스",""],
-    ["p-gloves","장갑 (터치 가능)","사진 찍을 때 벗었다 꼈다 해요"],
-    ["p-scarf","목도리·비니·귀도리","오타루 바닷바람 대비"],
+    ["p-gloves","손가락 트임·터치 장갑","비에이 강풍에도 손이 시리지 않고 사진 찍기 편해요"],
+    ["p-scarf","목도리·비니·귀도리","비에이 강풍 대비 — 목도리는 꼭 챙기기"],
     ["p-socks","두꺼운 양말 3켤레 + 여분",""],
     ["p-extra","여분 옷 1벌","눈 맞아 젖는 날이 있어요"]
   ]},
   { g:"🎒 필수", items:[
-    ["p-hotpack","핫팩 (대형 + 발용)","한국에서 사 가면 훨씬 싸요"],
-    ["p-battery","보조배터리 + 케이블","추위에 배터리가 빨리 닳아요"],
-    ["p-plug","110V 돼지코 · 멀티탭","콘센트가 적어서 멀티탭이 편해요"],
+    ["p-hotpack","핫팩 (비에이 투어용)","한국에서 사 가면 훨씬 싸요 — 투어·대기 시간에 필수"],
+    ["p-battery","보조배터리 + 케이블","추위에 배터리가 급소모돼요"],
+    ["p-plug","110V 돼지코 어댑터 (1인 2개) · 멀티탭","콘센트가 적어 1인 2개 + 멀티탭이 편해요"],
+    ["p-coins","동전 지갑","자판기·락커·시장에서 동전 쓸 일이 있어요"],
     ["p-esim","eSIM or 로밍 신청","출국 전에 설치·활성화 확인"],
     ["p-cash","엔화 현금","시장·작은 가게는 카드 안 되는 곳 있어요"],
     ["p-card","신용카드 2장","한 장이 안 될 때 대비"],
     ["p-passport","여권 (유효기간 6개월+)","제일 먼저 확인!"],
     ["p-insure","여행자보험","가입 확인서 캡처"],
-    ["p-med","상비약 (감기·소화제·밴드)",""],
+    ["p-med","개인 상비약 (감기·소화제·밴드)",""],
     ["p-umbrella","접이식 우산 or 방수 후드","3월은 눈·비 섞여 와요"]
   ]},
   { g:"🧴 몸·편의", items:[
-    ["p-lip","립밤 · 핸드크림","건조해서 금방 갈라져요"],
-    ["p-sun","선크림 · 선글라스","설면 반사가 강해요"],
+    ["p-lip","강력 보습제 — 립밤·핸드크림·수분크림","건조해서 금방 갈라져요"],
+    ["p-sun","선크림 · 선글라스","눈 반사광이 강해서 선글라스가 꼭 필요해요"],
     ["p-sleep","수면안대 · 목베개","비행기·버스에서 자기"],
     ["p-bottle","보온병","따뜻한 물 하나 있으면 든든"],
-    ["p-bag","접이식 장바구니","돈키호테 쇼핑용"],
+    ["p-bag","접이식 에코백","쇼핑·짐이 늘 때 — 돈키호테·시장 다니기"],
     ["p-ziplock","지퍼백 몇 장","젖은 장갑·옷 넣기"],
     ["p-tissue","물티슈·휴지",""]
   ]},
   { g:"📱 예약·서류", items:[
+    ["p-qr","입국·관세 QR 저장","상단 내 프로필 → 각자 보관함에 사진으로 저장해요"],
     ["p-voucher","투어 바우처 캡처","오프라인에서도 보이게 저장"],
     ["p-hotel","숙소 예약 확인서",""],
     ["p-ic","교통카드 (키타카·스이카)","휴대폰 지갑에 넣으면 더 편해요"],
@@ -2194,11 +2313,11 @@ function renderCrew(){
   var el = $("#crewRow");
   if(el){
     el.innerHTML = S.members.map(function(m, i){
-      return '<button class="crewBtn" type="button" data-openprof="' + i + '">' +
+      return '<button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 보관함 열기">' +
         avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></button>';
     }).join("");
     $all("#crewRow [data-openprof]").forEach(function(b){
-      b.addEventListener("click", function(){ openProfile(parseInt(b.getAttribute("data-openprof"), 10)); });
+      b.addEventListener("click", function(){ openDash(parseInt(b.getAttribute("data-openprof"), 10)); });
     });
   }
   var el2 = $("#crewRow2");
@@ -2209,7 +2328,7 @@ function renderCrew(){
     }).join("");
     $all("#crewRow2 [data-openprof2]").forEach(function(el3){
       el3.style.cursor = "pointer";
-      el3.addEventListener("click", function(){ openProfile(parseInt(el3.getAttribute("data-openprof2"), 10)); });
+      el3.addEventListener("click", function(){ openDash(parseInt(el3.getAttribute("data-openprof2"), 10)); });
     });
   }
 }
@@ -2283,6 +2402,379 @@ function openProfile(idx){
   }
 }
 function closeProfile(){ $("#profBox").classList.remove("on"); }
+
+/* ══════════════════ 각자 보관함 (대시보드) ══════════════════ */
+var DASH_KEY = "sapporo2027.dash.v1";
+var DASH_LS_PREFIX = "sapporo2027.dashimg.";
+var DASH_BASE = [
+  ["qd0", "입국 QR 저장"],
+  ["qd1", "관세 QR 저장"],
+  ["qd2", "여권 사본 저장"],
+  ["qd3", "할인쿠폰 저장"],
+  ["qd4", "eSIM·로밍 준비"],
+  ["qd5", "엔화 현금 환전"],
+  ["qd6", "여행자보험 가입"],
+  ["qd7", "비상 연락처 메모"]
+];
+var DASHD = loadDash();
+function loadDash(){
+  var out = {};
+  for(var i = 0; i < 3; i++) out[i] = { memo:"", couponMemo:"", checks:{}, extra:[] };
+  try{
+    var o = JSON.parse(localStorage.getItem(DASH_KEY) || "{}") || {};
+    for(var j = 0; j < 3; j++){
+      var p = o[j] || {};
+      out[j].memo = String(p.memo || "");
+      out[j].couponMemo = String(p.couponMemo || "");
+      out[j].checks = (p.checks && typeof p.checks === "object") ? p.checks : {};
+      var ex = Array.isArray(p.extra) ? p.extra : [];
+      out[j].extra = [];
+      for(var n = 0; n < ex.length && n < 20; n++){
+        var it = ex[n];
+        if(typeof it === "string") out[j].extra.push({ id: "xs" + j + "_" + n, t: it });
+        else if(it && it.t) out[j].extra.push({ id: String(it.id || ("x" + j + "_" + n)), t: String(it.t).slice(0, 60) });
+      }
+    }
+  }catch(e){}
+  return out;
+}
+function saveDash(){
+  try{ localStorage.setItem(DASH_KEY, JSON.stringify(DASHD)); }
+  catch(e){ toast("저장 공간이 부족해요"); }
+}
+
+/* 이미지 보관: IndexedDB(용량 큼) → 안 되면 localStorage */
+var DASH_IMG = {};
+var dashDBP = null;
+function dashOpenDB(){
+  if(dashDBP) return dashDBP;
+  dashDBP = new Promise(function(resolve){
+    if(!window.indexedDB){ resolve(null); return; }
+    var rq;
+    try{ rq = window.indexedDB.open("sapporo2027.dash", 1); }catch(e){ resolve(null); return; }
+    rq.onupgradeneeded = function(){
+      try{ if(!rq.result.objectStoreNames.contains("img")) rq.result.createObjectStore("img"); }catch(e){}
+    };
+    rq.onsuccess = function(){ resolve(rq.result); };
+    rq.onerror = function(){ resolve(null); };
+  });
+  return dashDBP;
+}
+function dashImgLoad(cb){
+  dashOpenDB().then(function(db){
+    if(!db){
+      try{
+        for(var i = 0; i < localStorage.length; i++){
+          var k = localStorage.key(i);
+          if(k && k.indexOf(DASH_LS_PREFIX) === 0) DASH_IMG[k.slice(DASH_LS_PREFIX.length)] = localStorage.getItem(k);
+        }
+      }catch(e){}
+      if(cb) cb(); return;
+    }
+    try{
+      var tx = db.transaction("img", "readonly"), st = tx.objectStore("img");
+      var rk = st.getAllKeys(), rv = st.getAll();
+      tx.oncomplete = function(){
+        var ks = rk.result || [], vs = rv.result || [];
+        for(var i = 0; i < ks.length; i++) DASH_IMG[String(ks[i])] = vs[i];
+        if(cb) cb();
+      };
+      tx.onerror = function(){ if(cb) cb(); };
+      tx.onabort = function(){ if(cb) cb(); };
+    }catch(e){ if(cb) cb(); }
+  });
+}
+function dashImgPut(key, val){
+  DASH_IMG[key] = val;
+  dashOpenDB().then(function(db){
+    if(!db){
+      try{ localStorage.setItem(DASH_LS_PREFIX + key, val); }
+      catch(e){ toast("저장 공간이 부족해요 — 사진을 줄이거나 지워 주세요"); }
+      return;
+    }
+    try{ var tx = db.transaction("img", "readwrite"); tx.objectStore("img").put(val, key); }catch(e){}
+  });
+}
+function dashImgDel(key){
+  delete DASH_IMG[key];
+  dashOpenDB().then(function(db){
+    if(!db){ try{ localStorage.removeItem(DASH_LS_PREFIX + key); }catch(e){} return; }
+    try{ var tx = db.transaction("img", "readwrite"); tx.objectStore("img").delete(key); }catch(e){}
+  });
+}
+function dashKeys(i, slot){
+  var pre = "p" + i + "." + slot;
+  return Object.keys(DASH_IMG).filter(function(k){
+    return k === pre || k.indexOf(pre + ".") === 0;
+  }).sort();
+}
+/* 사진을 최대 1200px JPEG 0.82로 줄여서 저장 (용량 초과 방지) */
+function shrinkImage(file, maxSide, cb){
+  if(!file || !/^image\//.test(file.type || "")){ cb(null); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var sc = Math.min(1, (maxSide || 1200) / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var out = c.toDataURL("image/jpeg", 0.82);
+        if(out.length > 800000) out = c.toDataURL("image/jpeg", 0.68);
+        cb(out);
+      }catch(e){ cb(null); }
+    };
+    img.onerror = function(){ cb(null); };
+    img.src = reader.result;
+  };
+  reader.onerror = function(){ cb(null); };
+  reader.readAsDataURL(file);
+}
+var dashIdx = 0, dashReveal = false;
+function dashUploadFiles(i, slot, files){
+  var arr = Array.prototype.slice.call(files || []);
+  if(!arr.length) return;
+  var left = arr.length, ok = 0, stamp = Date.now();
+  arr.forEach(function(f, n){
+    shrinkImage(f, 1200, function(data){
+      if(data){
+        var key = slot === "coupon" ? ("p" + i + ".coupon." + (stamp + n)) : ("p" + i + "." + slot);
+        dashImgPut(key, data); ok++;
+      }
+      left--;
+      if(left === 0){
+        if(slot === "passport") dashReveal = false;
+        renderDash();
+        if(ok){
+          toast(slot === "entry" ? "입국 QR을 저장했어요" :
+                slot === "customs" ? "관세 QR을 저장했어요" :
+                slot === "passport" ? "여권 사본을 저장했어요" :
+                ("쿠폰 " + ok + "장을 저장했어요"));
+        } else toast("사진을 저장하지 못했어요 — 다른 사진으로 해보세요");
+      }
+    });
+  });
+}
+function dashSlotHead(icon, title, badge, hint){
+  return '<h3>' + icon + ' ' + esc(title) + (badge ? '<span class="dsb">' + esc(badge) + '</span>' : '') + '</h3>' +
+    (hint ? '<span class="ds-hint">' + esc(hint) + '</span>' : '');
+}
+function dashSingle(i, slot, icon, title, badge, hint, emptyTxt){
+  var key = "p" + i + "." + slot;
+  var data = DASH_IMG[key];
+  var who = mName(i);
+  var h = '<section class="dslot' + (data ? " saved" : "") + '" data-slot="' + slot + '">' + dashSlotHead(icon, title, badge, hint);
+  if(data){
+    if(slot === "passport"){
+      h += '<div class="dthumb"><div class="dimgwrap">' +
+        '<img src="' + data + '" alt="여권 사본" class="' + (dashReveal ? "" : "blur") + '" data-dpasstap="1">' +
+        (dashReveal ? "" : '<button class="dcover" type="button" data-dpasstap="1">👁️<br>터치해서 보기</button>') +
+        '</div><div class="dt-info"><span class="dt-ok">✅ 저장됨</span>' +
+        '<span class="ds-hint" style="margin:0">' + (dashReveal ? "보이는 상태 — 다 보면 다시 가려 주세요" : "가려져 있어요 · 필요할 때만 터치") + '</span></div></div>';
+    } else {
+      h += '<div class="dthumb"><div class="dimgwrap">' +
+        '<img src="' + data + '" alt="' + esc(title) + '" data-dview="' + key + '" data-dtitle="' + esc(who + " · " + title) + '">' +
+        '</div><div class="dt-info"><span class="dt-ok">✅ 저장됨</span><span class="ds-hint" style="margin:0">눌러서 크게 보기</span></div></div>';
+    }
+    h += '<div class="dbtns">' +
+      '<button class="btn small" type="button" data-dview="' + key + '" data-dtitle="' + esc(who + " · " + title) + '"' + (slot === "passport" ? ' data-dsecret="1"' : '') + '>🔍 크게 보기</button>';
+    if(slot === "passport") h += '<button class="btn small" type="button" data-dpasstap="1">' + (dashReveal ? "🙈 다시 가리기" : "👁️ 보기") + '</button>';
+    h += '<label class="btn small">🔄 바꾸기<input type="file" accept="image/*" data-dup="' + slot + '"></label>' +
+      '<button class="btn small" type="button" data-ddel="' + key + '">🗑 삭제</button></div>';
+  } else {
+    h += '<label class="dup"><span>' + esc(emptyTxt) + '</span><input type="file" accept="image/*" data-dup="' + slot + '"></label>';
+  }
+  if(slot === "entry" || slot === "customs"){
+    h += '<div class="dslinks"><a href="https://vjw.digital.go.jp/" target="_blank" rel="noopener">🛂 Visit Japan Web에서 QR 만들기 ↗</a></div>';
+  }
+  return h + '</section>';
+}
+function dashCouponSlot(i){
+  var keys = dashKeys(i, "coupon");
+  var who = mName(i);
+  var h = '<section class="dslot' + (keys.length ? " saved" : "") + '" data-slot="coupon">' +
+    dashSlotHead("🎫", "할인쿠폰", keys.length ? (keys.length + "장") : "", "돈키호테·드럭스토어 쿠폰 화면을 사진으로 저장해 두고 계산대에서 바로 보여주세요.");
+  if(keys.length){
+    h += '<div class="cpugrid">' + keys.map(function(k){
+      return '<div class="cpu"><img src="' + DASH_IMG[k] + '" alt="할인쿠폰" data-dview="' + k + '" data-dtitle="' + esc(who + " · 할인쿠폰") + '">' +
+        '<button class="x" type="button" data-ddel="' + k + '" aria-label="쿠폰 삭제">✕</button></div>';
+    }).join("") + '</div>';
+  }
+  h += '<label class="dup" style="margin-top:8px"><span>＋ 쿠폰 사진 올리기 (여러 장 한 번에)</span><input type="file" accept="image/*" multiple data-dup="coupon"></label>';
+  h += '<label class="dslbl" for="dashCouponMemo">쿠폰 메모 (바코드 번호·유효기간·사용 조건)</label>' +
+    '<textarea class="voucher" id="dashCouponMemo" data-dcouponmemo="1" placeholder="예: 돈키호테 3% 쿠폰 ~3/5 · 삿츠도라 5%">' + esc(DASHD[i].couponMemo) + '</textarea>';
+  h += '<div class="linklist" style="margin-top:8px">' + LINKS.slice(1, 4).map(function(l){
+    return '<a class="linkrow" href="' + l.u + '" target="_blank" rel="noopener"><span class="li">' + l.i + '</span>' +
+      '<span class="lt"><b>' + esc(l.t) + '</b><span>' + esc(l.d) + '</span></span><span class="lar">↗</span></a>';
+  }).join("") + '</div>';
+  return h + '</section>';
+}
+function dashCheckSlot(i){
+  var d = DASHD[i];
+  var rows = DASH_BASE.map(function(it){
+    var done = !!d.checks[it[0]];
+    return '<li class="' + (done ? "done" : "") + '"><label class="ck"><input type="checkbox" data-dcheck="' + it[0] + '"' + (done ? " checked" : "") + '>' +
+      '<span class="ctxt">' + esc(it[1]) + '</span></label></li>';
+  }).join("");
+  rows += d.extra.map(function(it, n){
+    var done = !!d.checks[it.id];
+    return '<li class="' + (done ? "done" : "") + '"><label class="ck"><input type="checkbox" data-dcheck="' + esc(it.id) + '"' + (done ? " checked" : "") + '>' +
+      '<span class="ctxt">' + esc(it.t) + '</span></label>' +
+      '<button class="delx" type="button" data-delextra="' + n + '" aria-label="삭제">✕</button></li>';
+  }).join("");
+  var doneN = 0;
+  DASH_BASE.forEach(function(it){ if(d.checks[it[0]]) doneN++; });
+  d.extra.forEach(function(it){ if(d.checks[it.id]) doneN++; });
+  var total = DASH_BASE.length + d.extra.length;
+  return '<section class="dslot"><h3>✅ ' + esc(mName(i)) + ' 체크리스트 <span class="dsb">' + doneN + ' / ' + total + '</span></h3>' +
+    '<span class="ds-hint">출발 전에 하나씩 확인해 보세요.</span>' +
+    '<ul class="clist">' + rows + '</ul>' +
+    '<div class="addrow"><input id="dashExtraInput" type="text" maxlength="40" placeholder="내 체크 항목 추가">' +
+    '<button class="btn small primary" type="button" data-dextraadd="1">추가</button></div></section>' +
+    '<section class="dslot"><h3>📝 ' + esc(mName(i)) + ' 개인 메모</h3>' +
+    '<span class="ds-hint">쇼핑 목록·비상 연락처 등 자유롭게 적어 두세요.</span>' +
+    '<textarea class="voucher" id="dashMemo" data-dmemo="1" placeholder="예: 선물 목록 · 숙소 비번 · 연락처">' + esc(d.memo) + '</textarea></section>';
+}
+function renderDash(){
+  var i = dashIdx;
+  var head = $("#dashHead"), sw = $("#dashSwitch"), body = $("#dashBody");
+  if(!head || !body || !sw) return;
+  head.innerHTML = avatarHTML(i, "") +
+    '<div class="dh-txt"><div class="dh-name">' + esc(mName(i)) + ' 보관함</div>' +
+    '<div class="dh-sub">입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트</div></div>' +
+    '<button class="x" id="dashClose" type="button" aria-label="닫기">✕</button>';
+  sw.innerHTML = S.members.map(function(m, n){
+    return '<button type="button" class="' + (n === i ? "on" : "") + '" data-dswitch="' + n + '">' + avatarHTML(n, "sm") +
+      '<span>' + esc(mName(n)) + '</span></button>';
+  }).join("");
+  body.innerHTML =
+    '<div class="dashNote"><span aria-hidden="true">🔒</span><span>업로드한 QR·여권·쿠폰 사진은 <b>내 폰 브라우저에만 안전하게 저장</b>되며, 다른 사람 화면이나 서버로 전송되지 않아요.</span></div>' +
+    dashSingle(i, "entry", "🛂", "입국 QR", "Visit Japan Web", "Visit Japan Web에서 받은 입국심사 QR 화면을 사진으로 저장해 두세요. 공항에서 바로 크게 보여줄 수 있어요.", "＋ 사진첩에서 입국 QR 사진 올리기") +
+    dashSingle(i, "customs", "🛃", "관세(세관) QR", "Visit Japan Web", "세관 신고 QR 화면을 사진으로 저장해 두세요.", "＋ 사진첩에서 관세 QR 사진 올리기") +
+    dashCouponSlot(i) +
+    dashSingle(i, "passport", "🪪", "여권 사본", "가림", "기본은 가려져 있어요. 필요할 때만 터치해서 확인하세요.", "＋ 사진첩에서 여권 사본 올리기") +
+    dashCheckSlot(i);
+
+  var dc = $("#dashClose"); if(dc) dc.addEventListener("click", closeDash);
+  $all("#dashSwitch [data-dswitch]").forEach(function(b){
+    b.addEventListener("click", function(){
+      dashIdx = parseInt(b.getAttribute("data-dswitch"), 10); dashReveal = false;
+      renderDash(); body.scrollTop = 0;
+    });
+  });
+  $all("#dashBody [data-dup]").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      dashUploadFiles(dashIdx, inp.getAttribute("data-dup"), inp.files);
+      inp.value = "";
+    });
+  });
+  $all("#dashBody [data-dview]").forEach(function(el){
+    el.addEventListener("click", function(){
+      openQrView(el.getAttribute("data-dview"), el.getAttribute("data-dtitle") || "", el.getAttribute("data-dsecret") === "1");
+    });
+  });
+  $all("#dashBody [data-dpasstap]").forEach(function(el){
+    el.addEventListener("click", function(){ dashReveal = !dashReveal; renderDash(); });
+  });
+  $all("#dashBody [data-ddel]").forEach(function(el){
+    el.addEventListener("click", function(){
+      dashImgDel(el.getAttribute("data-ddel")); renderDash(); toast("삭제했어요");
+    });
+  });
+  $all("#dashBody [data-dcheck]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      DASHD[dashIdx].checks[cb.getAttribute("data-dcheck")] = cb.checked; saveDash();
+      renderDash();
+    });
+  });
+  var addBtn = $("#dashBody [data-dextraadd]");
+  if(addBtn){
+    var addFn = function(){
+      var inp = $("#dashExtraInput"); var v = inp ? inp.value.trim() : "";
+      if(!v){ toast("추가할 항목을 적어주세요"); return; }
+      if(DASHD[dashIdx].extra.length >= 20){ toast("20개까지만 추가할 수 있어요"); return; }
+      DASHD[dashIdx].extra.push({ id: "x" + Date.now(), t: v }); saveDash(); renderDash();
+      var ni = $("#dashExtraInput"); if(ni) ni.focus();
+    };
+    addBtn.addEventListener("click", addFn);
+    var einp = $("#dashExtraInput");
+    if(einp) einp.addEventListener("keydown", function(e){ if(e.key === "Enter") addFn(); });
+  }
+  $all("#dashBody [data-delextra]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = parseInt(b.getAttribute("data-delextra"), 10);
+      var it = DASHD[dashIdx].extra[n];
+      if(it) delete DASHD[dashIdx].checks[it.id];
+      DASHD[dashIdx].extra.splice(n, 1); saveDash(); renderDash();
+    });
+  });
+  var cm = $("#dashCouponMemo");
+  if(cm) cm.addEventListener("input", function(){ DASHD[dashIdx].couponMemo = cm.value; saveDash(); });
+  var mm = $("#dashMemo");
+  if(mm) mm.addEventListener("input", function(){ DASHD[dashIdx].memo = mm.value; saveDash(); });
+}
+function openDash(i){
+  if(typeof i !== "number" || isNaN(i) || i < 0 || i > 2) i = dashIdx || 0;
+  dashIdx = i; dashReveal = false;
+  renderDash();
+  var box = $("#dashBox");
+  if(!box) return;
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false");
+  document.body.classList.add("dash-open");
+  var b = $("#dashBody"); if(b) b.scrollTop = 0;
+}
+function closeDash(){
+  var box = $("#dashBox");
+  if(!box) return;
+  box.classList.remove("on"); box.setAttribute("aria-hidden", "true");
+  if(!$("#qrView").classList.contains("on")) document.body.classList.remove("dash-open");
+}
+/* QR·여권 크게 보기 */
+var qrView = { key:"", title:"", secret:false, revealed:false };
+function openQrView(key, title, secret){
+  if(!DASH_IMG[key]){ toast("저장된 사진이 없어요"); return; }
+  qrView = { key:key, title:title || "", secret:!!secret, revealed: !secret };
+  renderQrView();
+  var v = $("#qrView"); v.classList.add("on"); v.setAttribute("aria-hidden", "false");
+  document.body.classList.add("dash-open");
+}
+function closeQrView(){
+  var v = $("#qrView"); v.classList.remove("on"); v.setAttribute("aria-hidden", "true");
+  if(!$("#dashBox").classList.contains("on")) document.body.classList.remove("dash-open");
+}
+function renderQrView(){
+  var data = DASH_IMG[qrView.key];
+  $("#qvTitle").textContent = qrView.title || "크게 보기";
+  var body = $("#qvBody"), foot = $("#qvFoot");
+  if(!data){
+    body.innerHTML = '<span style="color:#fff">사진이 없어요</span>'; foot.innerHTML = ""; return;
+  }
+  body.innerHTML = '<img src="' + data + '" alt="' + esc(qrView.title) + '" class="' + (qrView.revealed ? "" : "blur") + '">';
+  if(qrView.secret){
+    foot.innerHTML = '<button class="btn small" type="button" id="qvToggle">' + (qrView.revealed ? "🙈 다시 가리기" : "👁️ 눌러서 보기") + '</button>' +
+      '<span class="qv-hint">' + (qrView.revealed ? "확인 후에는 다시 가려 두세요" : "가려져 있어요 — 필요할 때만 보기") + '</span>';
+    $("#qvToggle").addEventListener("click", function(){ qrView.revealed = !qrView.revealed; renderQrView(); });
+  } else {
+    foot.innerHTML = '<span class="qv-hint">공항 직원에게 이 화면을 보여주세요 · 손가락으로 확대할 수 있어요</span>';
+  }
+}
+(function(){
+  var qv = $("#qrView");
+  if(qv) qv.addEventListener("click", function(e){ if(e.target === qv || e.target.id === "qvClose") closeQrView(); });
+  var db = $("#dashBox");
+  if(db) db.addEventListener("click", function(e){ if(e.target === db) closeDash(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if($("#qrView").classList.contains("on")) closeQrView();
+      else if($("#dashBox").classList.contains("on")) closeDash();
+    }
+  });
+})();
+
 
 
 
@@ -2627,9 +3119,12 @@ function renderHeroWeather(){
       fl <= 4 ? "패딩이나 두꺼운 코트" : fl <= 10 ? "가벼운 패딩·니트" : "얇은 겉옷이면 충분";
     sub.textContent = "최고 " + hi + "° / 최저 " + lo + "° · 강수 " + pp + "% · 👕 " + outfit +
       (at ? " · " + at + " 기준" : "");
+    var chip = $("#heroWx");
+    if(chip) chip.style.display = "flex";
   }).catch(function(){
-    main.textContent = "🌡️ 삿포로 날씨를 못 불러왔어요";
-    sub.textContent = "눌러서 날씨 링크로 확인하기";
+    /* 미니앱 등 외부 API가 막힌 곳에서는 에러 문구 대신 날씨 칩을 숨겨요 */
+    var chip = $("#heroWx");
+    if(chip) chip.style.display = "none";
   });
 }
 var wxRendered = false;
@@ -2646,6 +3141,12 @@ function renderWeather(){
       '<a href="https://tenki.jp/" target="_blank" rel="noopener">tenki.jp</a></div></div>';
   }).join("");
 
+  var wxFail = 0;
+  function wxFailOne(i){
+    wxFail++;
+    var card = $("#city" + i); if(card) card.style.display = "none";
+    var note = $("#wxFailNote"); if(note && wxFail >= CITIES.length) note.style.display = "block";
+  }
   CITIES.forEach(function(c, i){
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.lat + "&longitude=" + c.lon +
       "&current=temperature_2m,apparent_temperature,weather_code" +
@@ -2653,16 +3154,14 @@ function renderWeather(){
       "&timezone=Asia%2FTokyo&forecast_days=1";
     fetchWithTimeout(url, 8000).then(function(r){ return r.json(); }).then(function(d){
       var cur = d.current || {}, day = d.daily || {};
+      if(cur.temperature_2m == null){ wxFailOne(i); return; }
       var t = Math.round(cur.temperature_2m), fl = Math.round(cur.apparent_temperature);
       var hi = Math.round((day.temperature_2m_max || [0])[0]), lo = Math.round((day.temperature_2m_min || [0])[0]);
       var pp = (day.precipitation_probability_max || [0])[0];
       var w = WCODE[cur.weather_code] || "";
       var el = $("#ctemp" + i); if(el) el.textContent = t + "°";
       var m = $("#cmeta" + i); if(m) m.textContent = w + " · 체감 " + fl + "° · 최고 " + hi + "° / 최저 " + lo + "° · 강수 " + pp + "%";
-    }).catch(function(){
-      var el = $("#ctemp" + i); if(el) el.textContent = "—";
-      var m = $("#cmeta" + i); if(m) m.textContent = "실시간 날씨를 못 불러왔어요 · 아래 링크로 확인";
-    });
+    }).catch(function(){ wxFailOne(i); });
   });
 }
 
@@ -2712,6 +3211,7 @@ bindSubnav();
 renderHeroWeather();
 setInterval(renderHeroWeather, 30 * 60 * 1000);
 renderAll();
+dashImgLoad(function(){ if($("#dashBox") && $("#dashBox").classList.contains("on")) renderDash(); });
 renderCoverCrew();
 if(!S.coverSeen) openCover();
 
