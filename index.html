@@ -1237,6 +1237,7 @@ body.dash-open{overflow:hidden}
         </div>
       </div>
       <div class="mvsum">💡 갈 때는 09:00 시외버스 — 국제선 체크인 2시간 전에 딱 맞아요</div>
+      <button class="btn small" type="button" data-gotab="map" style="margin-top:6px">🚃 여행 중 차비·교통패스 결론 보기</button>
       <span class="hint">버스 시간·요금과 주차요금은 2026-12-18 기준이에요(김해공항 주차요금은 한국공항공사 기준). 출발 전 운행표·예매·주차현황을 다시 확인해 주세요.</span>
     </div>
 
@@ -1313,7 +1314,7 @@ body.dash-open{overflow:hidden}
       <span class="gmaphint">번호 순서대로 그날 움직이는 길이에요. 지도를 누르면 확대해서 볼 수 있어요.</span>
     </div>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">1</span><span><span class="dtitle">3월 2일 (화) · 도착</span><span class="dsub">13:50 부산 → 16:10 신치토세 → 삿포로</span></span></div>
+      <div class="dayhead"><span class="dnum">1</span><span><span class="dtitle">3월 2일 (화) · 도착</span><span class="dsub">13:50 부산 → 16:10 신치토세 → 삿포로 · 💴 교통 약 1,440엔</span></span></div>
       <ul class="tl" data-day="1"></ul>
       <div class="daytools">
         <button class="btn small primary" type="button" data-dayadd="1">＋ 일정 추가</button>
@@ -1332,7 +1333,7 @@ body.dash-open{overflow:hidden}
       <span class="gmaphint">버스로 비에이까지 갔다가 돌아오는 하루예요. 지도를 누르면 확대해서 볼 수 있어요.</span>
     </div>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">2</span><span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">인디고트래블 확정 · 07:40 삿포로역 북광장 출발 → 18:30 복귀 · 준페이 요청</span></span></div>
+      <div class="dayhead"><span class="dnum">2</span><span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">인디고트래블 확정 · 07:40 삿포로역 북광장 출발 → 18:30 복귀 · 준페이 요청 · 💴 교통 약 420엔</span></span></div>
       <ul class="tl" data-day="2"></ul>
       <button class="btn small" type="button" data-tool="talk" style="margin-top:8px">🗣️ 큰 글씨 일본어</button>
       <div class="daytools">
@@ -1352,7 +1353,7 @@ body.dash-open{overflow:hidden}
       <span class="gmaphint">오타루는 걸어서 한 바퀴, 밤에는 모이와야마 야경까지. 지도를 누르면 확대해서 볼 수 있어요.</span>
     </div>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">3</span><span><span class="dtitle">3월 4일 (목) · 오타루</span><span class="dsub">미나미오타루 → 운하 → 삼각시장 → 삿포로</span></span></div>
+      <div class="dayhead"><span class="dnum">3</span><span><span class="dtitle">3월 4일 (목) · 오타루</span><span class="dsub">미나미오타루 → 운하 → 삼각시장 → 삿포로 · 💴 교통 약 2,270엔 (+로프웨이 2,100엔)</span></span></div>
       <ul class="tl" data-day="3"></ul>
       <div class="daytools">
         <button class="btn small primary" type="button" data-dayadd="3">＋ 일정 추가</button>
@@ -1371,7 +1372,7 @@ body.dash-open{overflow:hidden}
       <span class="gmaphint">마지막 날 동선이에요. 지도를 누르면 확대해서 볼 수 있어요.</span>
     </div>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">4</span><span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 아리오 삿포로 → 14:30 공항 → 17:10 출발</span></span></div>
+      <div class="dayhead"><span class="dnum">4</span><span><span class="dtitle">3월 5일 (금) · 마지막 날</span><span class="dsub">니조시장 → 아리오 삿포로 → 14:30 공항 → 17:10 출발 · 💴 교통 약 1,430~1,630엔</span></span></div>
       <ul class="tl" data-day="4"></ul>
       <div class="daytools">
         <button class="btn small primary" type="button" data-dayadd="4">＋ 일정 추가</button>
@@ -1403,6 +1404,51 @@ body.dash-open{overflow:hidden}
 
 <!-- ══════════════ 3. 지도·이동 ══════════════ -->
 <section id="tab-map" hidden>
+
+  <div class="card" id="transitPassCard">
+    <h2><span class="u">🚃 교통패스 · 차비 결론</span> <span class="badge pink" style="margin-left:auto">패스 안 끊는 게 이득</span></h2>
+    <div class="tipcard">
+      <ul>
+        <li><b>결론: JR 패스 · 지하철 1일권 끊지 마세요!</b> 모바일 <b>스이카</b>(또는 키타카 · 트래블월렛 · 토스카드 태그)가 훨씬 이득이에요.</li>
+        <li>3박 4일 전체 JR+지하철 순수 차비는 <b>1인 약 5,560엔</b> (JR만 약 4,260엔).</li>
+        <li><b>삿포로-노보리베쓰 에어리어 패스(4일권)</b>는 약 10,000엔 → 사면 오히려 <b>약 5,700엔 손해</b>. <b>삿포로-오타루 웰컴패스</b>도 종료됐어요.</li>
+        <li><b>지하철 1일권(830엔)</b>도 하루 4회 이상 타는 날이 없어서 낱장·IC카드가 더 싸요.</li>
+      </ul>
+    </div>
+    <div class="mvlist" style="margin-top:9px">
+      <div class="mvopt">
+        <div class="mvh"><span class="mvnum">1</span>1일차 · 약 1,440엔</div>
+        <ul>
+          <li>신치토세공항 → 삿포로역 · JR 쾌속 에어포트 자유석 <b>1,230엔</b></li>
+          <li>삿포로역 → 숙소·스스키노 · 지하철 난보쿠선 <b>210엔</b> (또는 택시 3인 분담 1인 약 400엔)</li>
+        </ul>
+      </div>
+      <div class="mvopt">
+        <div class="mvh"><span class="mvnum">2</span>2일차 · 약 420엔</div>
+        <ul>
+          <li>스스키노 ↔ 삿포로역 북광장 왕복 · 지하철 <b>210엔×2 = 420엔</b> (또는 도보 15~20분)</li>
+          <li>비에이 투어 버스 포함 → 추가 차비 없음</li>
+        </ul>
+      </div>
+      <div class="mvopt">
+        <div class="mvh"><span class="mvnum">3</span>3일차 · 교통 약 2,270엔 (+ 로프웨이 2,100엔)</div>
+        <ul>
+          <li>삿포로역 → 오타루역 · JR <b>800엔</b> / 미나미오타루역 → 삿포로역 · JR <b>800엔</b></li>
+          <li>모이와야마 노면전차 왕복 <b>230엔×2 = 460엔</b> + 로프웨이/모리스카 왕복 <b>2,100엔</b></li>
+          <li>스스키노 이동 · 지하철 <b>210엔</b></li>
+        </ul>
+      </div>
+      <div class="mvopt">
+        <div class="mvh"><span class="mvnum">4</span>4일차 · 약 1,430~1,630엔</div>
+        <ul>
+          <li>숙소 → 니조시장 · 도보 (0엔)</li>
+          <li>니조시장/삿포로 → 아리오 · JR 나에보역 <b>200엔</b> (또는 택시 3인 약 1,200엔 → 1인 400엔)</li>
+          <li>삿포로역 → 신치토세공항 · JR 쾌속 에어포트 <b>1,230엔</b></li>
+        </ul>
+      </div>
+    </div>
+    <span class="hint">1인 기준 · 2025년 4월 개정 JR 홋카이도 공식 운임(2026-12-18 확인). 로프웨이·모리스카는 별도 요금이에요.</span>
+  </div>
 
   <div class="card" id="guideMapCard">
     <h2><span class="u">한눈에 지도</span> <span class="badge gold" style="margin-left:auto">눌러서 크게</span></h2>
@@ -2184,39 +2230,39 @@ var DAYS_SEED = {
     { t:"11:50", h:"🛫 김해공항 국제선 도착", d:"진에어 B카운터 체크인 · 여권·eSIM 확인 · 포항 09:00 리무진 / 자차 09:30 출발 기준", tip:"출발 2시간 전 · 탑승구는 전광판 확인" },
     { t:"13:50", h:"✈️ LJ527 부산 → 신치토세", d:"진에어 · 약 2시간 20분 · 시차 없음", flt:"LJ527" },
     { t:"16:10", h:"🛬 신치토세 국제선 도착", d:"입국심사 · 수하물 수취 약 40분" },
-    { t:"17:05", h:"🚆 연결통로 → B1F JR역", d:"2층 연결통로로 국내선 방향 도보 7~10분 → JR 쾌속 에어포트 약 38분", tip:"삿포로역까지 한 번에", maps:["新千歳空港","札幌駅"] },
-    { t:"18:00", h:"🏨 숙소 체크인 · 짐 풀기", d:"삿포로 시내 (권역은 여행전 > 정할 것에서)", tip:"체크인 전이면 짐 보관부터" },
+    { t:"17:05", h:"🚆 연결통로 → B1F JR역", d:"2층 연결통로로 국내선 방향 도보 7~10분 → JR 쾌속 에어포트 약 38분 · 💴 1인 1,230엔(자유석)", tip:"삿포로역까지 한 번에", maps:["新千歳空港","札幌駅"] },
+    { t:"18:00", h:"🏨 숙소 체크인 · 짐 풀기", d:"삿포로 시내 · 삿포로역 → 숙소·스스키노 지하철 난보쿠선 💴 210엔 (택시 3인 분담 1인 약 400엔)", tip:"체크인 전이면 짐 보관부터" },
     { t:"19:00", h:"🍣 저녁: 토리톤 스시 or 다루마 징기스칸", d:"회전초밥 토리톤은 웨이팅 · 다루마는 연기 가득한 로컬 맛", tip:"웨이팅 길면 근처 다른 지점으로", maps:["回転寿司 トリトン 札幌","ジンギスカン だるま すすきの"] },
     { t:"21:00", h:"🛍️ 돈키호테 · 타누키코지", d:"첫날 밤에 기념품 미리 담아두기", tip:"돈키호테는 심야까지 · 면세는 여권", maps:["ドン・キホーテ 札幌 狸小路"] }
   ],
   2: [
     { t:"06:00", h:"⏰ 기상 · 아침 준비", d:"편의점 도시락이나 호텔 조식. 핫팩·장갑·보조배터리 챙기기", tip:"투어 출발 20분 전 집결지 도착" },
-    { t:"07:40", h:"🚌 비에이 투어 출발 (인디고트래블)", d:"07:40 JR 삿포로역 북광장 출발 (확정) · 준페이 요청 · 3인 231,000원 결제 완료 · 출발 20분 전 집결", maps:["札幌駅"] },
+    { t:"07:40", h:"🚌 비에이 투어 출발 (인디고트래블)", d:"07:40 JR 삿포로역 북광장 출발 (확정) · 준페이 요청 · 3인 231,000원 결제 완료 · 출발 20분 전 집결 · 숙소(스스키노)→삿포로역 지하철 💴 210엔(왕복 420엔, 도보 15~20분)", maps:["札幌駅"] },
     { t:"오전", h:"🌾 비에이 · 후라노 설경", d:"켄과 메리 나무, 흰수염폭포, 청의호수 등 코스", tip:"차 안이 덥고 밖이 추워요 — 벗기 쉬운 옷" },
     { t:"점심", h:"🍳 준페이 (비에이)", d:"비에이 오므라이스로 유명한 집 · 투어 식사 포함", tip:"준페이는 현금 결제만 되는 경우 많아요", maps:["ジュンぺい 美瑛"] },
     { t:"오후", h:"❄️ 비에이 마을 산책", d:"투어 코스에 따라 자유시간 30~60분", tip:"사진 많이 찍어두기 — 3월 눈은 금방 녹아요" },
-    { t:"저녁", h:"🚌 삿포로 복귀 (18:30)", d:"버스에서 푹 자두면 저녁에 체력 남아요" },
+    { t:"저녁", h:"🚌 삿포로 복귀 (18:30)", d:"버스에서 푹 자두면 저녁에 체력 남아요 · 삿포로역 → 스스키노 지하철 💴 210엔 (투어 버스 포함)" },
     { t:"저녁", h:"🦀 스스키노 해산물 이자카야 or 털게", d:"하치마루·효세쓰노몬 같은 집. 털게는 예산 크게 잡기", tip:"주말·수요일은 예약이 안전해요", maps:["海鮮居酒屋 はち丸 すすきの","氷雪の門 すすきの"] },
     { t:"밤", h:"🍨 시메파르페", d:"삿포로식 마무리 파르페 — 스스키노 골목골목에 많아요", tip:"파페테리아 밀크무라도 유명해요", maps:["パフェテリア ミルク村 札幌"] }
   ],
   3: [
-    { t:"08:30", h:"🚃 삿포로역 → 미나미오타루", d:"JR 하코다테 본선 쾌속으로 약 45분 · 창가가 바다 뷰", tip:"왕복 표를 미리 사두면 저녁에 줄 안 서요" },
+    { t:"08:30", h:"🚃 삿포로역 → 미나미오타루", d:"JR 하코다테 본선 쾌속으로 약 45분 · 창가가 바다 뷰 · 💴 1인 800엔", tip:"왕복 표를 미리 사두면 저녁에 줄 안 서요" },
     { t:"09:30", h:"🎶 오르골당 (메르헨가)", d:"미나미오타루역에서 도보 5분 · 오르골 고르는 재미", tip:"오르골은 부피가 있어요 — 캐리어 공간 미리 비우기", maps:["小樽オルゴール堂 本館"] },
     { t:"11:00", h:"🧀 르타오 본점", d:"치즈케이크·르타오 쿠키 · 2층 카페에서 한 조각", tip:"케이크는 포장해서 숙소에서 먹어도 좋아요", maps:["ルタオ 小樽本店"] },
     { t:"12:00", h:"🍢 가마에이 본점", d:"오타루 어묵 · 바로 튀겨주는 걸 먹기", tip:"줄 서서 먹는 게 정상 — 10분 정도", maps:["かま栄 小樽本店"] },
     { t:"13:00", h:"🍣 점심: 삼각시장 카이센동", d:"오타루역 옆 시장 · 게·성게·연어알 덮밥", tip:"시장은 오후에 닫아요 — 14시 전에 가기", maps:["小樽 三角市場"] },
     { t:"15:00", h:"📷 오타루 운하", d:"석조 창고 · 가스등 · 겨울엔 눈 덮인 운하", tip:"사진은 운하 다리 위에서 · 17시 이후 라이트업", maps:["小樽運河"] },
     { t:"16:30", h:"🎁 오타루 쇼핑 (사카이마치)", d:"유리공예·오르골·기념품 골목", tip:"깨지기 쉬운 것 많아요 — 옷으로 감싸기" },
-    { t:"17:30", h:"🚃 삿포로 복귀", d:"오타루 → 삿포로 약 45분" },
+    { t:"17:30", h:"🚃 삿포로 복귀", d:"오타루 → 삿포로 약 45분 · 💴 1인 800엔 → 삿포로역에서 스스키노까지 지하철 210엔 (모이와야마 노면전차 왕복 460엔 · 로프웨이/모리스카 왕복 2,100엔)" },
     { t:"저녁", h:"🍜 삿포로 라멘 or 스프카레", d:"시라카바산소(미소)·스미레·GARAKU 스프카레", tip:"GARAKU는 웨이팅 김 — 20시 이후가 나아요", maps:["白樺山荘 札幌","スープカレー GARAKU 札幌"] },
     { t:"밤", h:"♨️ 대욕장 · 짐 정리", d:"마지막 밤은 사우나에서 피로 풀기", tip:"내일 아침 시장 가려면 23시 취침" }
   ],
   4: [
-    { t:"07:30", h:"🐟 니조시장 아침", d:"돈베이(どんぶり茶屋) 카이센동 or 오이소 초밥", tip:"아침 8시 전이 한산해요", maps:["二条市場 どんぶり茶屋","二条市場"] },
+    { t:"07:30", h:"🐟 니조시장 아침", d:"돈베이(どんぶり茶屋) 카이센동 or 오이소 초밥 · 숙소에서 도보 (0엔)", tip:"아침 8시 전이 한산해요", maps:["二条市場 どんぶり茶屋","二条市場"] },
     { t:"09:30", h:"🧳 체크아웃 · 짐 정리", d:"짐은 숙소 보관 or 삿포로역 코인락커", tip:"위탁 수하물 무게 확인" },
-    { t:"10:00", h:"🍼 아리오 삿포로 · 아카짱혼포", d:"JR 나에보역 3분/택시 5분 · 아기/출산용품·푸티마인·유니클로·다이소 원스톱 (10:00 오픈)", tip:"세전 5,000엔 이상 면세 — 여권 지참! 삿포로역 라커에 짐 두고 가볍게", maps:["アリオ札幌","札幌駅"] },
+    { t:"10:00", h:"🍼 아리오 삿포로 · 아카짱혼포", d:"JR 나에보역 3분/택시 5분 · 아기/출산용품·푸티마인·유니클로·다이소 원스톱 (10:00 오픈) · 💴 JR 나에보역 1인 200엔 (택시 3인 약 1,200엔 → 1인 400엔)", tip:"세전 5,000엔 이상 면세 — 여권 지참! 삿포로역 라커에 짐 두고 가볍게", maps:["アリオ札幌","札幌駅"] },
     { t:"12:30", h:"🍜 점심 (삿포로역 근처)", d:"라멘 한 그릇 가볍게" },
-    { t:"14:30", h:"🚆 신치토세 공항으로", d:"JR 쾌속 약 38분 → 15:10 공항 도착", maps:["新千歳空港"] },
+    { t:"14:30", h:"🚆 신치토세 공항으로", d:"JR 쾌속 약 38분 → 15:10 공항 도착 · 💴 1인 1,230엔", maps:["新千歳空港"] },
     { t:"15:10", h:"🛍️ 국내선에서 쇼핑", d:"르타오·시키사이·북해도 유제품 · 선물은 여기서 미리", tip:"국제선 면세 구역이 작아요", maps:["新千歳空港"] },
     { t:"16:10", h:"🛂 국제선 3층 출발층", d:"2층 연결통로로 이동 → 수하물·보안검색·출국심사" },
     { t:"17:10", h:"✈️ LJ528 신치토세 → 부산", d:"진에어 · 19:55 김해 국제선 도착", flt:"LJ528" },
@@ -2248,6 +2294,37 @@ function normDayItem(day, it, n){
   if(Array.isArray(it.maps) && it.maps.length) o.maps = it.maps.map(String).slice(0, 4);
   return o;
 }
+
+/* 차비 안내가 추가되기 전 기본 일정(수정 안 한 항목)만 새 기본값으로 올린다 */
+var DAY_OLD_D = {
+  "d1-3": "2층 연결통로로 국내선 방향 도보 7~10분 → JR 쾌속 에어포트 약 38분",
+  "d1-4": "삿포로 시내 (권역은 여행전 > 정할 것에서)",
+  "d2-1": "07:40 JR 삿포로역 북광장 출발 (확정) · 준페이 요청 · 3인 231,000원 결제 완료 · 출발 20분 전 집결",
+  "d2-5": "버스에서 푹 자두면 저녁에 체력 남아요",
+  "d3-0": "JR 하코다테 본선 쾌속으로 약 45분 · 창가가 바다 뷰",
+  "d3-7": "오타루 → 삿포로 약 45분",
+  "d4-0": "돈베이(どんぶり茶屋) 카이센동 or 오이소 초밥",
+  "d4-2": "JR 나에보역 3분/택시 5분 · 아기/출산용품·푸티마인·유니클로·다이소 원스톱 (10:00 오픈)",
+  "d4-4": "JR 쾌속 약 38분 → 15:10 공항 도착"
+};
+function upgradeSeedDays(days){
+  var changed = false;
+  if(!days || typeof days !== "object") return false;
+  DAY_IDS.forEach(function(day){
+    var arr = days[day]; if(!Array.isArray(arr)) return;
+    arr.forEach(function(it){
+      if(!it || !it.id) return;
+      var old = DAY_OLD_D[it.id];
+      if(old === undefined) return;
+      if(it.d !== old) return;
+      var fresh = null;
+      (DAYS_SEED[day] || []).forEach(function(sd, n){ if(("d" + day + "-" + n) === it.id) fresh = sd; });
+      if(fresh && fresh.d){ it.d = fresh.d; changed = true; }
+    });
+  });
+  return changed;
+}
+
 function loadDays(){
   var out = {};
   DAY_IDS.forEach(function(d){ out[d] = cloneSeedDay(d); });
@@ -2257,6 +2334,7 @@ function loadDays(){
       DAY_IDS.forEach(function(d){
         if(Array.isArray(raw[d])) out[d] = raw[d].map(function(it, n){ return normDayItem(d, it, n); }).filter(Boolean);
       });
+      if(upgradeSeedDays(out)){ try{ localStorage.setItem(DAYS_KEY, JSON.stringify(out)); }catch(e){} }
     }
   }catch(e){}
   return out;
@@ -5501,6 +5579,7 @@ function applyShared(d){
         if(src === undefined) src = d.days[String(day)];
         nd[day] = Array.isArray(src) ? src.map(function(it, n){ return normDayItem(day, it, n); }).filter(Boolean) : cloneSeedDay(day);
       });
+      upgradeSeedDays(nd);
       DAYS = nd;
       try{ localStorage.setItem(DAYS_KEY, JSON.stringify(DAYS)); }catch(e){}
     }
@@ -5611,6 +5690,12 @@ function bindProfileOpen(){
   var ob = document.querySelector("#profBox");
   if(ob) ob.addEventListener("click", function(e){ if(e.target === ob) closeProfile(); });
 }
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target.closest("[data-gotab]") : null;
+  if(!t) return;
+  showTab(t.getAttribute("data-gotab"), false);
+  window.scrollTo(0, 0);
+});
 bindProfileOpen();
 bindGates();
 bindTaxi();
