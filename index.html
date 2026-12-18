@@ -2655,15 +2655,13 @@ var SCRAPS_KEY = "sapporo2027.scraps.v1";
 var SCRAP_IMG_PREFIX = "scrap.";
 var SCRAPS_SEED = [
   { id: "sc1", title: "🔗 삿포로 여행 참고 릴스", link: "https://www.instagram.com/reel/DgkRg6gBjMD/?hvrq=MW92bGkyM2sxN3RqdQ==", memo: "" },
-  { id: "sc2", title: "❄️ 삿포로 겨울 핵심", link: "", memo: "아이젠 필수 · 방수부츠 (운동화·어그 X) / 숏패딩 + 레이어드 (실내 더움) / 16시면 깜깜, 오타루 상점 17시 마감" },
-  { id: "sc3", title: "🚌 비에이 투어 핵심", link: "", memo: "버스 앞자리 · 물·간식 전날 준비 / 핫팩 넉넉히 · 밝은 옷 + 목도리·모자 / 보조배터리 풀충전 · 휴게소 우유아이스크림" },
-  { id: "sc4", title: "📸 인스타 총정리 핵심", link: "", memo: "면세는 공항 환급형 — 출국 전 재확인, 공항 일찍 / 빙판 주의 — 아이젠 현지 약 1,480엔 / 비에이 현금 1인 5,000엔 / 맛집은 타베로그 예약" },
-  { id: "sc5", title: "🍜 뜨는 맛집·스팟", link: "", memo: "징기스칸 다이코쿠야·다루마 5.5 / 회전초밥 나고야카테이, 하나마루 18시 전 웨이팅 없음 / 밤 파르페 · 스와신사 오마모리 기념품" },
-  { id: "sc6", title: "🍛 수프카레·카페", link: "", memo: "가라쿠 진한 국물(웨이팅 40분) · 사무라이 채소 20종 / 라마이 맵기 10단계 · 스아게 꼬치 토핑 / 마루야마 팬케이크 · 시로가네 카페 눈 뷰" },
-  { id: "sc7", title: "🛍️ 쇼핑·사진·3월 대비", link: "", memo: "돈키호테는 낮에 (저녁 줄 1시간+) / 기념품은 칼디·현지 슈퍼가 쌈 / 사진은 해 질 무렵 · 밝은 패딩 / 입국심사 1시간+ 각오" },
-  { id: "sc8", title: "🚆 교통 핵심", link: "", memo: "공항→삿포로 JR 쾌속 1,230엔 37분 (4호차는 지정석 전용) / 공항버스 1,500엔 숙소 앞까지, 눈길 정체 주의 / 지하철 210~380엔, 평일 1일권은 본전 어려움 — IC카드·신용카드 터치 / 택시 겨울 할증 20%, 셋이면 지하철값과 비슷 / JR역과 지하철역은 다른 역" },
-  { id: "sc9", title: "🌊 오타루·귀국 핵심", link: "", memo: "오타루 JR 800엔 35분, 미나미오타루 하차해 내리막 동선 / 갈 때 오른쪽 창가가 바다뷰 / 상점 17시 마감, 운하 야경 보고 귀환 / 귀국일 13:00 시내 출발 → 14:00 공항 도착 (면세 환급 줄 대비)" },
-  { id: "sc10", title: "✅ 출발 전 체크", link: "", memo: "Visit Japan Web QR 스크린샷 · 여권 · 여행자보험 / eSIM · 돼지코 · 보조배터리 2개 이하 / 트래블카드 + 현금 2~3만 엔, 카드 결제는 무조건 엔화 / 고기 가공품 반입 금지 · 액체 100ml / 비에이 집합 장소 전날 확인" }
+  { id: "sc2", title: "❄️ 날씨·옷차림", link: "", memo: "3월 초 최고 2.5도·최저 -4.3도, 일몰 17:25쯤 / 방수 부츠+아이젠, 밝은 패딩+레이어드 / 낮에 녹고 밤에 얼어 빙판 주의, 처마 밑 낙설 조심" },
+  { id: "sc3", title: "🚆 교통", link: "", memo: "공항→삿포로 JR 1,230엔 37분 (4호차 지정석 전용) / 공항버스 1,500엔 숙소 앞까지 / 지하철 210~380엔, 평일이라 1일권 본전 어려움 — 카드 터치 / 택시 겨울 할증 20%, 셋이면 지하철값과 비슷" },
+  { id: "sc4", title: "🚌 비에이 투어", link: "", memo: "집합 장소·시간 전날 확인, 늦으면 안 기다림 / 삿포로보다 훨씬 추움(최저 -12도) 방한 한 단계 더 / 현금 1인 5,000엔, 물·간식·핫팩 전날 준비 / 버스 앞자리, 휴게소 우유아이스크림" },
+  { id: "sc5", title: "🌊 오타루", link: "", memo: "JR 800엔 약 40분, 미나미오타루 하차 내리막 동선 / 갈 때 오른쪽 창가 바다뷰 / 쇼핑 먼저(상점 18시 전후 마감), 운하 야경 나중 / 해산물덮밥은 의견 갈림" },
+  { id: "sc6", title: "🍜 맛집·쇼핑", link: "", memo: "맛집은 타베로그 예약, 구글 평점보다 믿을 만함 / 징기스칸 다이코쿠야·다루마, 수프카레 가라쿠·사무라이 / 돈키호테는 낮에, 기념품은 칼디·현지 슈퍼가 쌈 / 밤 파르페 꼭 먹기" },
+  { id: "sc7", title: "💴 돈·면세", link: "", memo: "현금 2~3만 엔 + 세븐 ATM 보충, 카드 결제는 무조건 엔화 / 면세는 공항 환급형 — 수하물 맡기기 전 키오스크 확인, 영수증·물품 지참 / 숙박세 1인 1박 300엔 추가 가능" },
+  { id: "sc8", title: "✅ 출발·귀국 체크", link: "", memo: "Visit Japan Web QR · 여권 · 보험 · eSIM · 돼지코 / 보조배터리 2개 이하, 기내 사용·충전 금지 / 고기 가공품 반입 금지, 액체 100ml / 귀국일 13:00 시내 출발 → 14:00 공항" }
 ];
 function normScrapLink(u){
   var s = String(u == null ? "" : u).trim();
@@ -2772,6 +2770,22 @@ var SCRAPS = loadScraps();
     });
     localStorage.setItem(FLAG, "1");
     if(added) saveScraps();
+  }catch(e){}
+})();
+/* 꿀팁 스크랩 최종 정리: sc2~sc10을 검증 완료본 7개로 교체 (한 번만) */
+(function(){
+  var FLAG = "sapporo2027.scraps.seed6";
+  try{
+    if(localStorage.getItem(FLAG)) return;
+    var keep = SCRAPS.filter(function(it){
+      return ["sc2","sc3","sc4","sc5","sc6","sc7","sc8","sc9","sc10"].indexOf(it.id) === -1;
+    });
+    SCRAPS_SEED.forEach(function(it){
+      if(it.id !== "sc1") keep.push({ id: it.id, title: it.title, link: it.link, memo: it.memo });
+    });
+    SCRAPS = keep;
+    localStorage.setItem(FLAG, "1");
+    saveScraps();
   }catch(e){}
 })();
 function scrapById(id){
