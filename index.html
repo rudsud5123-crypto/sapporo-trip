@@ -258,9 +258,11 @@ h3{font-size:17px;margin:0;line-height:1.25}
 .crewBtn .cn{display:block;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:11.5px;font-weight:700;opacity:.92}
 .crewBtn:active .ava{transform:translateY(2px)}
+.crewhint{margin-top:7px;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.82);text-align:center;
+  text-shadow:0 1px 2px rgba(6,22,39,.35)}
 
 /* 프로필 편집 */
-.profOverlay{position:fixed;inset:0;z-index:640;display:none;align-items:center;justify-content:center;
+.profOverlay{position:fixed;inset:0;z-index:690;display:none;align-items:center;justify-content:center;
   padding:14px;background:rgba(6,22,39,.66)}
 .profOverlay.on{display:flex}
 .profCard{width:100%;max-width:420px;max-height:88vh;overflow:auto;background:var(--paper);
@@ -269,7 +271,9 @@ h3{font-size:17px;margin:0;line-height:1.25}
 .profHead b{font-size:19px}
 .profHead .x{margin-left:auto;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:50%;
   width:32px;height:32px;font-size:14px;font-weight:700;line-height:1;box-shadow:0 2px 0 rgba(18,32,46,.18)}
-.prow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1.5px dashed #E7E1D6}
+.prow{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1.5px dashed #E7E1D6}
+.prow.hl{background:var(--ice-soft);border:2px solid #BFDCEC;border-radius:14px;padding:9px 8px;margin-bottom:2px}
 .prow:last-child{border-bottom:0}
 .pfields{flex:1;min-width:0}
 .pfields input{width:100%;border:2px solid #D8D2C8;border-radius:10px;padding:6px 9px;font-size:15.5px;
@@ -650,10 +654,6 @@ h3{font-size:17px;margin:0;line-height:1.25}
 .ftime{display:block;font-size:15.5px;font-weight:700;line-height:1.4;margin-top:1px}
 .ftime b{font-size:18px}
 .ftime .far{color:var(--pink);font-weight:700;padding:0 2px}
-/* 프로필 카드 */
-.crewRow2{display:flex;gap:8px;justify-content:space-between;max-width:560px;margin:0 auto}
-.crewRow2 .pc{flex:1;text-align:center;border:2px solid #E7E1D6;border-radius:14px;padding:8px 4px;background:#fff}
-.crewRow2 .pc .cn2{display:block;font-size:13.5px;font-weight:700;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 큰 도구 버튼 */
 .toolrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .toolrow .toolbtn{justify-content:center;font-size:14px}
@@ -666,7 +666,7 @@ h3{font-size:17px;margin:0;line-height:1.25}
 .maplink.tx{background:#FFF3D9;border-color:#E7CF95;color:#7C5B12;cursor:pointer}
 /* 타임라인 택시 */
 .tl .maprow{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-@media (min-width:1000px){ .flightrow{grid-template-columns:1fr 1fr} .crewRow2 .pc{padding:12px 6px} }
+@media (min-width:1000px){ .flightrow{grid-template-columns:1fr 1fr} }
 
 
 /* 항공 상세 */
@@ -734,9 +734,15 @@ body.dash-open{overflow:hidden}
 .dashHead{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;
   background:linear-gradient(160deg,#173D63,#0E2A47);color:#fff;border-bottom:3px solid var(--ink)}
 .dashHead .ava{width:44px;height:44px;border-color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.dashWho{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:4px;
+  margin:-4px;color:#fff;font:inherit;text-align:left;cursor:pointer;border-radius:14px}
+.dashWho:active{background:rgba(255,255,255,.12)}
+.dashWho:active .ava{transform:translateY(2px)}
 .dashHead .dh-txt{flex:1;min-width:0}
-.dashHead .dh-name{font-family:'Jua','Gowun Dodum',sans-serif;font-size:20px;line-height:1.2}
-.dashHead .dh-sub{font-size:11.5px;opacity:.85;line-height:1.35;margin-top:1px}
+.dashHead .dh-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:'Jua','Gowun Dodum',sans-serif;font-size:20px;line-height:1.2}
+.dashHead .dh-edit{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.2);
+  border:1.5px solid #fff;border-radius:999px;padding:1px 8px;font-family:'Gowun Dodum',sans-serif;font-size:11px;font-weight:700;white-space:nowrap}
+.dashHead .dh-sub{font-size:11.5px;opacity:.85;line-height:1.35;margin-top:2px}
 .dashHead .x{margin-left:auto;flex:0 0 auto;cursor:pointer;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;
   border-radius:50%;width:40px;height:40px;font-size:16px;font-weight:700;line-height:1}
 .dashSwitch{flex:0 0 auto;display:flex;gap:5px;padding:8px 10px;background:var(--ice-soft);border-bottom:2px solid var(--ink)}
@@ -936,6 +942,7 @@ body.dash-open{overflow:hidden}
     <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
   </button>
   <div class="crew" id="crewRow"></div>
+  <div class="crewhint">👆 누르면 각자 보관함 · 준비물 (사진·이름도 안에서)</div>
   <div class="heroBtns">
     <button class="hbtn" id="shareBtn" type="button">🔗 링크 복사</button>
     <button class="hbtn ghost" id="taxiBtn" type="button">🚕 택시</button>
@@ -1031,12 +1038,6 @@ body.dash-open{overflow:hidden}
       </div>
       <div class="mvsum">💡 09:00 리무진이면 11:50 도착 — 국제선 체크인 2시간 전에 딱 맞아요</div>
       <span class="hint">버스·열차 시간은 2026-12-17 조회 기준이에요. 출발 전 운행표와 예매를 다시 확인해 주세요.</span>
-    </div>
-
-    <div class="card">
-      <h2><span class="u">자유부인</span> <button class="btn small" type="button" data-prof="1" style="margin-left:auto">프로필 편집</button></h2>
-      <div class="crewRow2" id="crewRow2"></div>
-      <span class="hint">프로필을 누르면 <b>각자 보관함</b>이 열려요 — 입국·관세 QR, 여권 사본, 할인쿠폰, 체크리스트·메모·내 준비물</span>
     </div>
 
     <div class="card">
@@ -2285,17 +2286,6 @@ function renderCrew(){
       b.addEventListener("click", function(){ openDash(parseInt(b.getAttribute("data-openprof"), 10)); });
     });
   }
-  var el2 = $("#crewRow2");
-  if(el2){
-    el2.innerHTML = S.members.map(function(m, i){
-      return '<div class="pc" data-openprof2="' + i + '">' + avatarHTML(i, "lg") +
-        '<span class="cn2">' + esc(mName(i)) + '</span></div>';
-    }).join("");
-    $all("#crewRow2 [data-openprof2]").forEach(function(el3){
-      el3.style.cursor = "pointer";
-      el3.addEventListener("click", function(){ openDash(parseInt(el3.getAttribute("data-openprof2"), 10)); });
-    });
-  }
 }
 
 function renderProfile(){
@@ -2361,12 +2351,20 @@ function renderProfile(){
 
 function openProfile(idx){
   $("#profBox").classList.add("on");
+  $all("#profRows .prow").forEach(function(r){ r.classList.remove("hl"); });
   if(typeof idx === "number"){
     var row = document.getElementById("prow" + idx);
-    if(row) setTimeout(function(){ row.scrollIntoView({ block: "center" }); }, 60);
+    if(row){
+      row.classList.add("hl");
+      setTimeout(function(){ row.scrollIntoView({ block: "center" }); }, 60);
+    }
   }
 }
-function closeProfile(){ $("#profBox").classList.remove("on"); }
+function closeProfile(){
+  $("#profBox").classList.remove("on");
+  /* 보관함 모달에서 프로필을 바꿨으면 뒤에 열린 보관함 머리·탭도 새 이름·사진으로 맞춘다 */
+  if($("#dashBox") && $("#dashBox").classList.contains("on")) renderDash();
+}
 
 /* ══════════════════ 각자 보관함 (대시보드) ══════════════════ */
 var DASH_KEY = "sapporo2027.dash.v1";
@@ -2634,9 +2632,9 @@ function renderDash(){
   var i = dashIdx;
   var head = $("#dashHead"), sw = $("#dashSwitch"), body = $("#dashBody");
   if(!head || !body || !sw) return;
-  head.innerHTML = avatarHTML(i, "") +
-    '<div class="dh-txt"><div class="dh-name">' + esc(mName(i)) + ' 보관함</div>' +
-    '<div class="dh-sub">입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트 · 내 준비물</div></div>' +
+  head.innerHTML = '<button class="dashWho" type="button" id="dashWho" aria-label="' + esc(mName(i)) + ' 프로필 사진·이름 바꾸기">' + avatarHTML(i, "") +
+    '<span class="dh-txt"><span class="dh-name">' + esc(mName(i)) + ' 보관함<span class="dh-edit">✏️ 프로필 변경</span></span>' +
+    '<span class="dh-sub">👆 이름을 누르면 사진·이름을 바꿔요</span></span></button>' +
     '<button class="x" id="dashClose" type="button" aria-label="닫기">✕</button>';
   sw.innerHTML = S.members.map(function(m, n){
     return '<button type="button" class="' + (n === i ? "on" : "") + '" data-dswitch="' + n + '">' + avatarHTML(n, "sm") +
@@ -2651,6 +2649,7 @@ function renderDash(){
     dashCheckSlot(i);
 
   var dc = $("#dashClose"); if(dc) dc.addEventListener("click", closeDash);
+  var dw = $("#dashWho"); if(dw) dw.addEventListener("click", function(){ openProfile(dashIdx); });
   $all("#dashSwitch [data-dswitch]").forEach(function(b){
     b.addEventListener("click", function(){
       dashIdx = parseInt(b.getAttribute("data-dswitch"), 10); dashReveal = false;
