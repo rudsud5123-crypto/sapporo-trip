@@ -5354,10 +5354,14 @@ function connectSync(){
     if(meta.dirty){ pushShared(true); return null; }
     if(ts > (meta.ts || 0)){
       if(node.by === CLIENT_ID){ SYNC.lastTs = ts; saveSyncMeta({ts:ts}); return null; }
+      var hadLegacyLocal = (!meta.ts && hasLocalEdits());
       return decryptShared(node).then(function(data){
         SYNC.lastTs = ts;
-        if(data) applyShared(data);
-        saveSyncMeta({ts:ts});
+        if(data){
+          if(hadLegacyLocal){ applyShared(firstSyncMerge(data)); saveSyncMeta({ts:ts}); pushShared(true); }
+          else { applyShared(data); saveSyncMeta({ts:ts}); }
+        }
+        else saveSyncMeta({ts:ts});
       });
     }
     SYNC.lastTs = Math.max(SYNC.lastTs, ts, meta.ts || 0);
@@ -5418,6 +5422,67 @@ function renderDayWishPreserve(){
     var ni = document.querySelector('[data-dwinput="' + day + '"]');
     if(ni){ try{ ni.focus(); var v = ni.value; ni.value = ""; ni.value = v; }catch(e){} }
   }
+}
+/* 예전(동기화 이전)부터 이 기기에만 있던 수정값과 서버 데이터를 처음 만났을 때 합친다 */
+function firstSyncMerge(remote){
+  var local = sharedData();
+  var out = JSON.parse(JSON.stringify(remote || {}));
+  try{
+    if(local.days && out.days){
+      DAY_IDS.forEach(function(day){
+        var ld = JSON.stringify(local.days[day] || []), sd = JSON.stringify(cloneSeedDay(day));
+        var rd = JSON.stringify(out.days[day] || []);
+        if(ld !== sd && rd === sd) out.days[day] = local.days[day];
+      });
+    }
+    if(local.daywish && typeof local.daywish === "object"){
+      out.daywish = out.daywish || {};
+      DAY_IDS.forEach(function(day){
+        var rl = Array.isArray(out.daywish[day]) ? out.daywish[day].slice() : [];
+        var seen = {}; rl.forEach(function(it){ seen[it.id] = 1; });
+        (local.daywish[day] || []).forEach(function(it){ if(!seen[it.id]) rl.push(it); });
+        out.daywish[day] = rl;
+      });
+    }
+    if(Array.isArray(local.expenses)){
+      var re = Array.isArray(out.expenses) ? out.expenses.slice() : [];
+      var eids = {}; re.forEach(function(e){ eids[e.id] = 1; });
+      local.expenses.forEach(function(e){ if(!eids[e.id]) re.push(e); });
+      out.expenses = re;
+    }
+    if(local.settled && out.settled){ for(var k in local.settled){ if(local.settled[k]) out.settled[k] = true; } }
+    if(!(Number(out.budget) > 0) && Number(local.budget) > 0) out.budget = local.budget;
+    if(Array.isArray(local.scraps)){
+      var rs = Array.isArray(out.scraps) ? out.scraps.slice() : [];
+      var sids = {}; rs.forEach(function(s){ sids[s.id] = 1; });
+      local.scraps.forEach(function(s){ if(!sids[s.id]) rs.push(s); });
+      out.scraps = rs;
+    }
+    if(Array.isArray(local.members) && Array.isArray(out.members)){
+      out.members = out.members.map(function(m, i){
+        var lm = local.members[i] || {}, dm = DEF.members[i] || {};
+        var remoteDefault = (m.name === dm.name && m.avatar === dm.avatar);
+        var localChanged = (lm.name && lm.name !== dm.name) || (lm.avatar && lm.avatar !== dm.avatar);
+        return (remoteDefault && localChanged) ? lm : m;
+      });
+    }
+    if(local.insta && out.insta){ for(var i=0;i<3;i++){ if(!out.insta[i] && local.insta[i]) out.insta[i] = local.insta[i]; } }
+    if(local.checks && out.checks){ for(var i2=0;i2<3;i2++){ out.checks[i2] = Object.assign({}, local.checks[i2] || {}, out.checks[i2] || {}); } }
+    if(local.pack && out.pack){ for(var i3=0;i3<3;i3++){ out.pack[i3] = Object.assign({}, local.pack[i3] || {}, out.pack[i3] || {}); } }
+    if(local.extra && out.extra){
+      for(var i4=0;i4<3;i4++){
+        var rex = Array.isArray(out.extra[i4]) ? out.extra[i4].slice() : [];
+        var xid = {}; rex.forEach(function(it){ xid[it.id] = 1; });
+        (local.extra[i4] || []).forEach(function(it){ if(!xid[it.id]) rex.push(it); });
+        out.extra[i4] = rex;
+      }
+    }
+    if(local.gates && out.gates){
+      if(!out.gates.out && local.gates.out) out.gates.out = local.gates.out;
+      if(!out.gates.in && local.gates.in) out.gates.in = local.gates.in;
+    }
+  }catch(e){}
+  return out;
 }
 /* 서버에서 받은 공용 데이터를 이 기기에 반영하고 화면을 다시 그린다 */
 function applyShared(d){
