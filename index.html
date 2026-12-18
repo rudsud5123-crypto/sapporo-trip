@@ -152,6 +152,9 @@ body.invite-open{overflow:hidden}
 .ic-share:active{transform:translateY(2px);box-shadow:none}
 .ic-share.bgm-btn{max-width:100%}
 .ic-share.bgm-btn.playing{background:var(--navy);color:#fff}
+.ic-shareRow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ic-shareRow .ic-share{margin-top:0}
+.ic-bgmcap{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.35}
 /* 🎵 BGM 플레이어 버튼 */
 .bgm-btn{gap:4px}
 .bgm-btn .bgm-eq{display:none;align-items:flex-end;gap:1.5px;height:11px}
@@ -195,7 +198,7 @@ body.invite-open{overflow:hidden}
 .hero h1{position:relative;margin:0;font-size:27px;font-weight:700;letter-spacing:.01em;line-height:1.14;
   text-shadow:0 2px 0 rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .hero .yearline{position:relative;font-size:12.5px;font-weight:700;letter-spacing:.38em;opacity:.92;margin-left:.38em}
-.hero .jpvert{position:absolute;right:14px;top:16px;writing-mode:vertical-rl;font-size:13px;letter-spacing:.34em;opacity:.55;font-weight:700}
+.hero .jpvert{position:absolute;left:14px;right:auto;top:16px;writing-mode:vertical-rl;font-size:13px;letter-spacing:.34em;opacity:.55;font-weight:700}
 .hero .hanko{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:4px;
   background:#C73E3A;color:#fff;font-size:11px;font-weight:700;vertical-align:-3px;margin-left:2px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
 .hero .nextline{position:relative;margin-top:9px;font-size:13.5px;font-weight:700;opacity:.96}
@@ -214,6 +217,18 @@ body.invite-open{overflow:hidden}
 .wxchip:active{transform:translateY(2px);box-shadow:none}
 .wxchip .wxmain{font-size:14.5px;font-weight:700;line-height:1.35}
 .wxchip .wxsub{font-size:11.5px;line-height:1.35;opacity:.92}
+/* 날씨 옆 📹 라이브 버튼 */
+.wxrow{position:relative;display:flex;align-items:stretch;justify-content:center;gap:7px;margin:9px auto 0;max-width:96%;flex-wrap:nowrap}
+.wxrow .wxchip{margin:0;flex:1 1 auto;min-width:0;max-width:100%}
+.livechip{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:16px;padding:4px 11px;
+  font-family:inherit;box-shadow:0 2px 0 rgba(0,0,0,.16);transition:transform .08s;white-space:nowrap}
+.livechip:active{transform:translateY(2px);box-shadow:none}
+.livechip .lvt{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:700;line-height:1.35}
+.livechip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF4D5A;box-shadow:0 0 0 2px rgba(255,77,90,.3);animation:livePulse 1.3s ease-in-out infinite}
+.livechip small{font-size:10.5px;opacity:.9;line-height:1.35}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){ .livechip .dot,.livlive i{animation:none} }
 .budgetbox{margin-top:12px}
 .budgetbox label{font-size:13px;font-weight:700;color:var(--muted)}
 .budgetbox input{width:100%;margin-top:4px;padding:9px 11px;border:2.5px solid var(--ink);border-radius:12px;
@@ -226,6 +241,16 @@ body.invite-open{overflow:hidden}
   padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .08s}
 .hbtn:active{transform:translateY(2px);box-shadow:none}
 .hbtn.ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.65);box-shadow:none}
+.hbtn.bgm-mode{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.65);box-shadow:none}
+.hbtn.bgm-mode.on{background:var(--lj-lime);color:var(--lj-navy);border-color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+/* 우측 상단 BGM 알약 버튼 (크리스마스 대시보드처럼) */
+.hero .topbgm{position:absolute;top:9px;right:9px;z-index:6;display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:3px 9px 3px 7px;
+  font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.4;
+  box-shadow:0 3px 0 rgba(0,0,0,.25);transition:background .15s,color .15s,transform .08s}
+.hero .topbgm:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.hero .topbgm .bgm-ico{font-size:14px;line-height:1}
+.hero .topbgm.playing{background:var(--gold);border-color:var(--ink);color:#4a3200}
 
 /* ---------- 탭 ---------- */
 .tabs{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:40;
@@ -933,7 +958,28 @@ body.dash-open{overflow:hidden}
 .scphotostat.ok{color:var(--ice-deep);font-weight:700}
 .bgmfb-card{max-width:360px}
 .bgmfb-txt{font-size:13.5px;line-height:1.6;color:#33475A;margin:0 0 12px}
+.bgmfb-seg{display:block;margin-top:4px;font-size:12px;color:var(--ice-deep);font-weight:700}
 .bgmfb-card .btn{width:100%}
+/* ── 📹 삿포로 실시간 라이브 모달 ── */
+.livecard{max-width:420px}
+.liveopts{display:grid;gap:8px}
+.liveopt{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:9px 10px;box-shadow:0 3px 0 rgba(18,32,46,.10)}
+.liveopt.on{border-color:var(--pink);box-shadow:0 0 0 2px rgba(238,110,159,.28),0 3px 0 rgba(18,32,46,.10)}
+.livhead{display:flex;align-items:center;gap:8px}
+.livico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--ice-soft);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.livtxt{flex:1;min-width:0}
+.livtxt b{display:block;font-size:14.5px;line-height:1.35}
+.livtxt small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.livlive{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#D63C4A;background:#FDECEE;border:1.5px solid #F3B7BD;border-radius:999px;padding:0 7px;line-height:1.7}
+.livlive i{width:6px;height:6px;border-radius:50%;background:#FF4D5A;animation:livePulse 1.3s ease-in-out infinite}
+.livbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.livbtns .btn{flex:1 1 auto;min-width:110px;text-decoration:none;font-size:12.5px}
+.liveplayer{margin-bottom:9px}
+.liveframe{position:relative;width:100%;aspect-ratio:16/9;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#081B2E}
+.liveframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.livecap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px}
+.livecap b{color:var(--ink)}
+.livehint{font-size:11.5px;color:var(--muted);line-height:1.45;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -1030,8 +1076,11 @@ body.dash-open{overflow:hidden}
         <div class="ic-dday" id="coverDday">D-75</div>
         <div class="ic-crew" id="coverCrew"></div>
         <button class="ic-go" id="inviteEnter" type="button">❄️ 여행 시작하기</button>
-        <button class="ic-share" id="coverShare" type="button">🔗 링크 복사</button>
-        <button class="ic-share bgm-btn" id="coverBgm" type="button" aria-pressed="false" aria-label="BGM 생각을 멈추다 보면 재생"><span class="bgm-ico" aria-hidden="true">🎵</span><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tx">생각을 멈추다 보면</span></button>
+        <div class="ic-shareRow">
+          <button class="ic-share" id="coverShare" type="button">🔗 링크 복사</button>
+          <button class="ic-share bgm-btn" id="coverBgm" type="button" aria-pressed="false" aria-label="BGM 진영 - 생각을 멈추다 보면 재생"><span class="bgm-ico" aria-hidden="true">🎵</span><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tx">진영 - 생각을 멈추다 보면</span></button>
+        </div>
+        <div class="ic-bgmcap" id="coverBgmCap">🎤 진영 파트만 이어서 재생 · 0:00–1:03 / 2:05–3:20</div>
       </div>
     </div>
   </div>
@@ -1041,21 +1090,25 @@ body.dash-open{overflow:hidden}
 <header class="hero">
   <div class="flakes" aria-hidden="true"></div>
   <div class="jpvert" aria-hidden="true">札幌・北海道</div>
+  <button class="bgm-btn topbgm" id="heroBgm" type="button" aria-pressed="false" aria-label="BGM 진영 - 생각을 멈추다 보면 재생"><span class="bgm-ico" aria-hidden="true">🎵</span><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tx">진영</span></button>
   <div class="yearline">❄️ 2027</div>
   <h1>삿포로 <span class="ddchip pink" id="heroDday">D-75</span></h1>
   <div class="sub">2027.03.02(화) ~ 03.05(금) · 부산 출발</div>
   <div class="nextline" id="nextLine"></div>
-  <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기" style="display:none">
-    <span class="wxmain" id="heroWxMain">🌡️ 삿포로 날씨 불러오는 중…</span>
-    <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
-  </button>
+  <div class="wxrow">
+    <button class="wxchip" id="heroWx" type="button" aria-label="삿포로 실시간 날씨 자세히 보기" style="display:none">
+      <span class="wxmain" id="heroWxMain">🌡️ 삿포로 날씨 불러오는 중…</span>
+      <span class="wxsub" id="heroWxSub">눌러서 비에이·오타루까지 보기</span>
+    </button>
+    <button class="livechip" id="heroLive" type="button" aria-label="삿포로 실시간 라이브 카메라 보기"><span class="lvt"><i class="dot" aria-hidden="true"></i>📹 라이브</span><small>실시간 캠</small></button>
+  </div>
   <div class="crew" id="crewRow"></div>
   <div class="crewhint">프로필을 누르면 각자 체크리스트 (사진·이름도 안에서 바꿔요)</div>
   <div class="heroBtns">
     <button class="hbtn" id="shareBtn" type="button">🔗 링크 복사</button>
     <button class="hbtn ghost" id="taxiBtn" type="button">🚕 택시</button>
     <button class="hbtn ghost" id="coverOpen" type="button">❄️ 커버 보기</button>
-    <button class="hbtn ghost bgm-btn" id="heroBgm" type="button" aria-pressed="false" aria-label="BGM 생각을 멈추다 보면 재생"><span class="bgm-ico" aria-hidden="true">🎵</span><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tx">생각을 멈추다 보면</span></button>
+    <button class="hbtn bgm-mode on" id="heroBgmMode" type="button" aria-pressed="true" aria-label="진영 파트만 듣기 설정">🎧 진영 파트만 ✓</button>
   </div>
 </header>
 
@@ -1504,9 +1557,44 @@ body.dash-open{overflow:hidden}
 <!-- 🎵 유튜브로 열기 fallback -->
 <div id="bgmFallback" class="profOverlay" role="dialog" aria-modal="true" aria-label="유튜브에서 듣기" aria-hidden="true">
   <div class="profCard bgmfb-card">
-    <div class="profHead"><b>🎵 생각을 멈추다 보면</b><button class="x" id="bgmFbClose" type="button" aria-label="닫기">✕</button></div>
-    <p class="bgmfb-txt">이 화면에서는 유튜브를 바로 재생할 수 없어요.<br>아래 버튼으로 유튜브에서 열어 들어보세요.</p>
+    <div class="profHead"><b>🎵 진영 - 생각을 멈추다 보면</b><button class="x" id="bgmFbClose" type="button" aria-label="닫기">✕</button></div>
+    <p class="bgmfb-txt">이 화면에서는 유튜브를 바로 재생할 수 없어요.<br>아래 버튼으로 유튜브에서 열어 들어보세요.<span class="bgmfb-seg">🎤 진영 파트: 0:00–1:03 · 2:05–3:20</span></p>
     <a class="btn primary" id="bgmFbLink" href="https://www.youtube.com/watch?v=to3sjq-CAvA" target="_blank" rel="noopener">▶ 유튜브에서 열기</a>
+  </div>
+</div>
+
+<!-- 📹 삿포로 실시간 라이브 -->
+<div id="liveBox" class="profOverlay" role="dialog" aria-modal="true" aria-label="삿포로 실시간 라이브" aria-hidden="true">
+  <div class="profCard livecard">
+    <div class="profHead"><b>📹 삿포로 실시간 라이브</b><button class="x" id="liveClose" type="button" aria-label="닫기">✕</button></div>
+    <div id="livePlayerWrap" class="liveplayer" hidden>
+      <div class="liveframe"><iframe id="liveFrame" title="삿포로 실시간 라이브" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="livecap" id="liveCap"></div>
+    </div>
+    <div class="liveopts" id="liveOpts">
+      <div class="liveopt" data-live="gaNLXSEUVRw">
+        <div class="livhead"><span class="livico" aria-hidden="true">🚉</span><span class="livtxt"><b>JR 삿포로역 LIVE</b><small>삿포로역 앞 실시간 카메라</small></span><span class="livlive"><i></i>LIVE</span></div>
+        <div class="livbtns">
+          <button class="btn small primary" type="button" data-liveplay="gaNLXSEUVRw" data-livename="JR 삿포로역 LIVE">▶ 여기서 보기</button>
+          <a class="btn small" href="https://www.youtube.com/watch?v=gaNLXSEUVRw" target="_blank" rel="noopener">↗ 유튜브에서 열기</a>
+        </div>
+      </div>
+      <div class="liveopt" data-live="wRYonRnKsKw">
+        <div class="livhead"><span class="livico" aria-hidden="true">🚦</span><span class="livtxt"><b>스스키노 교차로 LIVE</b><small>스스키노 네온거리 실시간 카메라</small></span><span class="livlive"><i></i>LIVE</span></div>
+        <div class="livbtns">
+          <button class="btn small primary" type="button" data-liveplay="wRYonRnKsKw" data-livename="스스키노 교차로 LIVE">▶ 여기서 보기</button>
+          <a class="btn small" href="https://www.youtube.com/watch?v=wRYonRnKsKw" target="_blank" rel="noopener">↗ 유튜브에서 열기</a>
+        </div>
+      </div>
+      <div class="liveopt" data-live="kfIQBC0hrII">
+        <div class="livhead"><span class="livico" aria-hidden="true">🌳</span><span class="livtxt"><b>오도리(소세이스퀘어) LIVE</b><small>오도리 공원 소세이스퀘어 실시간 카메라</small></span><span class="livlive"><i></i>LIVE</span></div>
+        <div class="livbtns">
+          <button class="btn small primary" type="button" data-liveplay="kfIQBC0hrII" data-livename="오도리(소세이스퀘어) LIVE">▶ 여기서 보기</button>
+          <a class="btn small" href="https://www.youtube.com/watch?v=kfIQBC0hrII" target="_blank" rel="noopener">↗ 유튜브에서 열기</a>
+        </div>
+      </div>
+    </div>
+    <p class="livehint">▶ 여기서 보기를 누르면 이 화면에서 바로 재생돼요. 화면이 안 나오면 <b>유튜브에서 열기</b>를 눌러 주세요.</p>
   </div>
 </div>
 
@@ -1809,19 +1897,36 @@ $("#inviteEnter").addEventListener("click", closeCover);
 $("#coverShare").addEventListener("click", function(){ copyText(location.href.split("#")[0]); });
 $("#coverOpen").addEventListener("click", openCover);
 
-/* ══════════════════ 🎵 BGM — 진영&최유리 '생각을 멈추다 보면' (YouTube IFrame Player) ══════════════════ */
+/* ══════════════════ 🎵 BGM — 진영 - 생각을 멈추다 보면 (YouTube IFrame Player) ══════════════════ */
 var BGM_VIDEO_ID = "to3sjq-CAvA";
 var BGM_URL = "https://www.youtube.com/watch?v=" + BGM_VIDEO_ID;
-var bgm = { player:null, apiReady:false, apiRequested:false, apiFailed:false, ready:false,
-            loading:false, playing:false, wanted:false, apiTimer:null, playerTimer:null, lastState:null, lastError:null, hadError:false };
+var BGM_MODE_KEY = "sapporo2027.bgm.v1";
+/* 진영 파트 구간(초): 도입 0:00–1:03, 클라이맥스 2:05–3:20 — 최유리 파트(1:03–2:05)는 건너뛴다 */
+var BGM_JY = { introEnd: 63, climaxStart: 125, climaxEnd: 200 };
+var bgm = { player:null, apiReady:false, apiRequested:false, apiFailed:false, ready:false, createTried:false,
+            loading:false, playing:false, wanted:false, apiTimer:null, playerTimer:null, segTimer:null,
+            lastState:null, lastError:null, hadError:false, onlyJinyoung:true, hintShown:false };
+(function loadBgmMode(){
+  try{ var v = localStorage.getItem(BGM_MODE_KEY); if(v === "0") bgm.onlyJinyoung = false; }catch(e){}
+})();
+function saveBgmMode(){ try{ localStorage.setItem(BGM_MODE_KEY, bgm.onlyJinyoung ? "1" : "0"); }catch(e){} }
 function bgmButtons(){ return $all(".bgm-btn"); }
 function bgmRender(){
   bgmButtons().forEach(function(b){
     b.classList.toggle("playing", !!bgm.playing);
     b.classList.toggle("loading", !!bgm.loading && !bgm.playing);
     b.setAttribute("aria-pressed", bgm.playing ? "true" : "false");
-    b.setAttribute("aria-label", "BGM 생각을 멈추다 보면 " + (bgm.playing ? "일시정지" : "재생"));
+    b.setAttribute("aria-label", "BGM 진영 - 생각을 멈추다 보면 " + (bgm.playing ? "일시정지" : "재생"));
   });
+  $all(".bgm-mode").forEach(function(b){
+    b.classList.toggle("on", !!bgm.onlyJinyoung);
+    b.setAttribute("aria-pressed", bgm.onlyJinyoung ? "true" : "false");
+    b.textContent = bgm.onlyJinyoung ? "🎧 진영 파트만 ✓" : "🎧 전체 곡 듣기";
+  });
+  var cap = $("#coverBgmCap");
+  if(cap) cap.textContent = bgm.onlyJinyoung
+    ? "🎤 진영 파트만 이어서 재생 · 0:00–1:03 / 2:05–3:20"
+    : "🎵 전체 곡 재생 · 진영 파트 0:00–1:03 / 2:05–3:20";
 }
 function openBgmFallback(){
   var box = $("#bgmFallback"); if(!box) return;
@@ -1833,9 +1938,24 @@ function closeBgmFallback(){
 }
 function bgmFallback(){
   clearTimeout(bgm.apiTimer); clearTimeout(bgm.playerTimer);
-  bgm.loading = false; bgm.wanted = false; bgm.playing = false; bgmRender();
+  bgm.loading = false; bgm.apiRequested = false; bgm.wanted = false; bgm.playing = false; bgmRender();
   toast("여기선 유튜브를 바로 재생할 수 없어요 — 유튜브에서 열어 들어보세요");
   openBgmFallback();
+}
+function bgmApplySegment(){
+  if(!bgm.onlyJinyoung || !bgm.player || !bgm.playing) return;
+  var t = null;
+  try{ t = bgm.player.getCurrentTime(); }catch(e){ return; }
+  if(typeof t !== "number" || isNaN(t)) return;
+  if(t >= BGM_JY.introEnd && t < BGM_JY.climaxStart){
+    try{ bgm.player.seekTo(BGM_JY.climaxStart, true); }catch(e){}
+  } else if(t >= BGM_JY.climaxEnd){
+    try{ bgm.player.seekTo(0, true); }catch(e){}
+  }
+}
+function bgmStartSegTimer(){
+  if(bgm.segTimer) return;
+  bgm.segTimer = setInterval(bgmApplySegment, 400);
 }
 function bgmCreatePlayer(){
   if(bgm.player || bgm.createTried) return;
@@ -1857,7 +1977,15 @@ function bgmCreatePlayer(){
         },
         onStateChange: function(e){
           bgm.lastState = e && e.data;
-          if(e.data === 1){ bgm.playing = true; bgm.loading = false; bgm.wanted = true; bgmRender(); }
+          if(e.data === 1){
+            bgm.playing = true; bgm.loading = false; bgm.wanted = true; bgmRender();
+            bgmStartSegTimer();
+            if(!bgm.hintShown && bgm.onlyJinyoung){
+              bgm.hintShown = true;
+              toast("진영 파트만 이어서 재생해요 · 0:00–1:03 / 2:05–3:20");
+            }
+            setTimeout(bgmApplySegment, 60);
+          }
           else if(e.data === 2 || e.data === 5){ bgm.playing = false; bgm.loading = false; bgmRender(); }
           else if(e.data === 0){
             if(bgm.wanted){ try{ bgm.player.playVideo(); }catch(err){} }
@@ -1921,10 +2049,22 @@ function bgmToggle(){
   bgm.wanted = true; bgm.loading = true; bgmRender();
   bgmLoadApi();
 }
+function bgmToggleMode(){
+  bgm.onlyJinyoung = !bgm.onlyJinyoung;
+  saveBgmMode(); bgmRender();
+  if(bgm.onlyJinyoung){
+    if(bgm.playing) bgmApplySegment();
+    toast("진영 파트만 이어서 들어요 · 0:00–1:03 / 2:05–3:20");
+  } else {
+    toast("전체 곡으로 들어요");
+  }
+}
 (function bindBgm(){
   document.addEventListener("click", function(e){
-    var el = e.target && e.target.closest ? e.target.closest(".bgm-btn") : null;
-    if(el) bgmToggle();
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+    if(el.closest(".bgm-btn")){ bgmToggle(); return; }
+    if(el.closest(".bgm-mode")){ bgmToggleMode(); return; }
   });
   var fb = $("#bgmFallback");
   if(fb) fb.addEventListener("click", function(e){ if(e.target === fb) closeBgmFallback(); });
@@ -1935,6 +2075,54 @@ function bgmToggle(){
     if(navigator.onLine === false) return;
     bgmLoadApi();
   }, 1500);
+})();
+
+/* ══════════════════ 📹 삿포로 실시간 라이브 (YouTube 임베드 + 새 창 열기) ══════════════════ */
+var LIVE_CAMS = {
+  "gaNLXSEUVRw": "JR 삿포로역 LIVE",
+  "wRYonRnKsKw": "스스키노 교차로 LIVE",
+  "kfIQBC0hrII": "오도리(소세이스퀘어) LIVE"
+};
+var liveCur = null;
+function openLiveBox(){
+  var box = $("#liveBox"); if(!box) return;
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false");
+}
+function closeLiveBox(){
+  var box = $("#liveBox"); if(!box) return;
+  box.classList.remove("on"); box.setAttribute("aria-hidden", "true");
+  var fr = $("#liveFrame");
+  if(fr){ try{ fr.removeAttribute("src"); }catch(e){} }
+  liveCur = null;
+  $all("#liveOpts .liveopt").forEach(function(o){ o.classList.remove("on"); });
+  var wrap = $("#livePlayerWrap"); if(wrap) wrap.hidden = true;
+}
+function livePlay(id){
+  var wrap = $("#livePlayerWrap"), fr = $("#liveFrame"), cap = $("#liveCap");
+  if(!wrap || !fr) return;
+  liveCur = id;
+  $all("#liveOpts .liveopt").forEach(function(o){ o.classList.toggle("on", o.getAttribute("data-live") === id); });
+  var name = LIVE_CAMS[id] || "실시간 라이브";
+  wrap.hidden = false;
+  var offline = (navigator.onLine === false);
+  cap.innerHTML = "<b>" + esc(name) + "</b><span> · " + (offline
+    ? "지금은 오프라인이라 바로 재생할 수 없어요 — 유튜브에서 열기를 눌러 주세요"
+    : "유튜브 라이브 · 화면이 안 나오면 유튜브에서 열기를 눌러 주세요") + "</span>";
+  if(offline){
+    try{ fr.removeAttribute("src"); }catch(e){}
+  } else {
+    fr.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
+  }
+  try{ wrap.scrollIntoView({ block: "nearest" }); }catch(e){}
+}
+(function bindLive(){
+  var b = $("#heroLive"); if(b) b.addEventListener("click", openLiveBox);
+  var box = $("#liveBox");
+  if(box) box.addEventListener("click", function(e){ if(e.target === box) closeLiveBox(); });
+  var x = $("#liveClose"); if(x) x.addEventListener("click", closeLiveBox);
+  $all("[data-liveplay]").forEach(function(btn){
+    btn.addEventListener("click", function(){ livePlay(btn.getAttribute("data-liveplay")); });
+  });
 })();
 
 /* ══════════════════ 공유 / 링크 복사 ══════════════════ */
@@ -3685,6 +3873,7 @@ function renderQrView(){
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
       if($("#scrapEditBox") && $("#scrapEditBox").classList.contains("on")) closeScrapEdit();
+      else if($("#liveBox") && $("#liveBox").classList.contains("on")) closeLiveBox();
       else if($("#bgmFallback") && $("#bgmFallback").classList.contains("on")) closeBgmFallback();
       else if($("#dayEditBox") && $("#dayEditBox").classList.contains("on")) closeDayEdit();
       else if($("#mapView") && $("#mapView").classList.contains("on")) closeMapView();
