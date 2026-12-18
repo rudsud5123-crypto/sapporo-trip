@@ -241,6 +241,14 @@ body.invite-open{overflow:hidden}
   padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .08s}
 .hbtn:active{transform:translateY(2px);box-shadow:none}
 .hbtn.ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.65);box-shadow:none}
+/* 실시간 동기화 상태 칩 */
+.syncrow{position:relative;display:flex;justify-content:center;margin-top:9px}
+.syncchip{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:700;line-height:1.4;color:#fff;background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 12px;transition:background .15s}
+.syncchip.on{background:rgba(126,217,87,.22);border-color:rgba(160,230,130,.8);color:#EAFBE0}
+.syncchip.off{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.86)}
+.syncchip.wait{background:rgba(240,192,90,.2);border-color:rgba(240,192,90,.7);color:#FFF6DE}
 /* 우측 상단 BGM 동그란 아이콘 버튼 */
 .hero .topbgm{position:absolute;top:9px;right:9px;z-index:6;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;cursor:pointer;
   background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:50%;
@@ -1139,6 +1147,7 @@ body.dash-open{overflow:hidden}
     <button class="hbtn ghost" id="taxiBtn" type="button">🚕 택시</button>
     <button class="hbtn ghost" id="coverOpen" type="button">❄️ 커버 보기</button>
   </div>
+  <div class="syncrow"><button class="syncchip wait" id="syncChip" type="button" aria-live="polite" title="일정·위시리스트·정산·스크랩·멤버 정보를 친구들과 실시간으로 맞춰요"><span id="syncTxt">🟡 연결 중…</span></button></div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="여행 탭">
@@ -1694,6 +1703,7 @@ body.dash-open{overflow:hidden}
 
 <script>
 /* ══════════════════ 상태 ══════════════════ */
+var APP_BOOTED = false;   /* 첫 화면 준비 전 자동 save()는 '사용자 수정'으로 치지 않는다 */
 var LS = "sapporo2027.v1";
 var START = new Date(2027, 2, 2, 0, 0, 0);
 var END = new Date(2027, 2, 5, 23, 59, 59);
@@ -1805,6 +1815,7 @@ function load(){
 function save(){
   try{ localStorage.setItem(LS, JSON.stringify(S)); }
   catch(e){ toast("저장 공간이 부족해요"); }
+  afterLocalChange();
 }
 function $(sel){ return document.querySelector(sel); }
 function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -2245,7 +2256,7 @@ function loadDays(){
   }catch(e){}
   return out;
 }
-function saveDays(){ try{ localStorage.setItem(DAYS_KEY, JSON.stringify(DAYS)); }catch(e){} }
+function saveDays(){ try{ localStorage.setItem(DAYS_KEY, JSON.stringify(DAYS)); }catch(e){} afterLocalChange(); }
 function timeSortKey(t){
   var s = String(t || "").trim();
   var m = s.match(/^(\d{1,2})\s*[:：시.]\s*(\d{0,2})/);
@@ -2426,7 +2437,7 @@ function loadDayWish(){
   return out;
 }
 var DAYWISH = loadDayWish();
-function saveDayWish(){ try{ localStorage.setItem(DAYWISH_KEY, JSON.stringify(DAYWISH)); }catch(e){} }
+function saveDayWish(){ try{ localStorage.setItem(DAYWISH_KEY, JSON.stringify(DAYWISH)); }catch(e){} afterLocalChange(); }
 function renderDayWish(){
   DAY_IDS.forEach(function(day){
     var card = document.querySelector('[data-daywish="' + day + '"]');
@@ -2558,6 +2569,7 @@ function loadScraps(){
 function saveScraps(){
   try{ localStorage.setItem(SCRAPS_KEY, JSON.stringify(SCRAPS)); }
   catch(e){ toast("저장 공간이 부족해요"); }
+  afterLocalChange();
 }
 var SCRAPS = loadScraps();
 function scrapById(id){
@@ -2926,7 +2938,7 @@ $("#expAdd").addEventListener("click", function(){
 });
 $("#expAmt").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#expAdd").click(); });
 
-var SETTLED_KEY = "sapporo2027.settled.v1"; function loadSettled(){ try{ var o = JSON.parse(localStorage.getItem(SETTLED_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; } } function isSettled(id){ return !!loadSettled()[id]; } function setSettled(id, v){ var o = loadSettled(); if(v) o[id] = true; else delete o[id]; try{ localStorage.setItem(SETTLED_KEY, JSON.stringify(o)); }catch(e){} } function renderExpenses(){
+var SETTLED_KEY = "sapporo2027.settled.v1"; function loadSettled(){ try{ var o = JSON.parse(localStorage.getItem(SETTLED_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; } } function isSettled(id){ return !!loadSettled()[id]; } function setSettled(id, v){ var o = loadSettled(); if(v) o[id] = true; else delete o[id]; try{ localStorage.setItem(SETTLED_KEY, JSON.stringify(o)); }catch(e){} afterLocalChange(); } function renderExpenses(){
   var list = $("#expList");
   if(!S.expenses.length){
     list.innerHTML = '<li class="empty">아직 적은 경비가 없어요</li>';
@@ -3008,6 +3020,7 @@ document.addEventListener("input", function(e){
   if(e.target && e.target.id === "budgetInput"){
     var v = parseFloat(e.target.value);
     try{ if(v > 0) localStorage.setItem(BUDGET_KEY, String(v)); else localStorage.removeItem(BUDGET_KEY); }catch(err){}
+    afterLocalChange();
     renderGauge();
   }
 });
@@ -3418,6 +3431,7 @@ function loadDash(){
 function saveDash(){
   try{ localStorage.setItem(DASH_KEY, JSON.stringify(DASHD)); }
   catch(e){ toast("저장 공간이 부족해요"); }
+  afterLocalChange();
 }
 
 /* 이미지 보관: IndexedDB(용량 큼) → 안 되면 localStorage */
@@ -3695,7 +3709,7 @@ function renderDash(){
       '<span>' + esc(mName(n)) + '</span></button>';
   }).join("");
   body.innerHTML =
-    '<div class="dashNote"><span aria-hidden="true">🔒</span><span>업로드한 QR·여권·쿠폰·코디 사진은 <b>내 폰 브라우저에만 안전하게 저장</b>되며, 다른 사람 화면이나 서버로 전송되지 않아요.</span></div>' +
+    '<div class="dashNote"><span aria-hidden="true">🔒</span><span><b>여권·QR은 내 폰에만 안전 보관</b> — 쿠폰·코디 사진도 서버로 올라가지 않아요.<br>일정·위시리스트·정산·스크랩·멤버 정보는 친구들과 실시간으로 맞춰져요.</span></div>' +
     dashSingle(i, "entry", "🛂", "입국 QR", "Visit Japan Web", "Visit Japan Web에서 받은 입국심사 QR 화면을 사진으로 저장해 두세요. 공항에서 바로 크게 보여줄 수 있어요.", "＋ 사진첩에서 입국 QR 사진 올리기") +
     dashSingle(i, "customs", "🛃", "관세(세관) QR", "Visit Japan Web", "세관 신고 QR 화면을 사진으로 저장해 두세요.", "＋ 사진첩에서 관세 QR 사진 올리기") +
     dashCouponSlot(i) +
@@ -5148,8 +5162,373 @@ function bindGates(){
     try{ inp.value = localStorage.getItem(k) || ""; }catch(e){}
     inp.addEventListener("input", function(){
       try{ localStorage.setItem(k, inp.value); }catch(e){}
+      afterLocalChange();
     });
   });
+}
+
+/* ══════════════════ 🔄 Firebase RTDB 실시간 동기화 ══════════════════
+   공용 데이터(1~4일차 일정·일차별 위시리스트·정산·정산완료·예산·스크랩·멤버 프로필/인스타·공용 체크리스트 상태·탑승구 메모)만
+   전용 방(rooms/sapporo2027-v1/shared)에 AES-GCM 암호문으로 올린다.
+   여권 사본·입국/관세 QR·쿠폰·코디 사진, 개인 메모는 기기에만 두고 절대 올리지 않는다. */
+var SYNC = {
+  db: "https://our-family-app-aefb0-default-rtdb.asia-southeast1.firebasedatabase.app",
+  room: "sapporo2027-v1", rootUrl: "", url: "",
+  key: null, online: false, connecting: false, busy: false, pushing: false, applying: false,
+  lastTs: 0, lastStr: "", dirty: false, pollTimer: null, pushTimer: null, retryTimer: null, retryDelay: 4000,
+  metaKey: "sapporo2027.sync.v1", editedKey: "sapporo2027.edited.v1", clientKey: "sapporo2027.client.v1", roomKey: "sapporo2027.syncroom"
+};
+(function(){
+  try{
+    var q = "";
+    try{ q = new URLSearchParams(location.search).get("syncroom") || ""; }catch(e){}
+    if(!q){ try{ q = localStorage.getItem(SYNC.roomKey) || ""; }catch(e){} }
+    q = String(q || "").toLowerCase().replace(/[^a-z0-9\-]/g, "").slice(0, 40);
+    if(q.length >= 3) SYNC.room = q;
+  }catch(e){}
+  SYNC.rootUrl = SYNC.db + "/rooms/" + SYNC.room + ".json";
+  SYNC.url = SYNC.db + "/rooms/" + SYNC.room + "/shared.json";
+})();
+var CLIENT_ID = (function(){
+  try{
+    var v = localStorage.getItem(SYNC.clientKey);
+    if(!v){ v = "c" + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36); localStorage.setItem(SYNC.clientKey, v); }
+    return v;
+  }catch(e){ return "c-temp"; }
+})();
+var SYNC_DASH_PENDING = false;
+
+function b64(buf){ var a = new Uint8Array(buf), s = ""; for(var i=0;i<a.length;i++) s += String.fromCharCode(a[i]); return btoa(s); }
+function unb64(str){ var bin = atob(String(str||"")), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return a; }
+function deriveSyncKey(){
+  var enc = new TextEncoder().encode("sapporo2027-v1|shared|sync");
+  return crypto.subtle.digest("SHA-256", enc).then(function(h){
+    return crypto.subtle.importKey("raw", h, {name:"AES-GCM"}, false, ["encrypt","decrypt"]);
+  }).then(function(k){ SYNC.key = k; });
+}
+function encryptShared(data, ts){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var pt = new TextEncoder().encode(JSON.stringify(data));
+  return crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, SYNC.key, pt).then(function(ct){
+    return {v:1, iv:b64(iv), ct:b64(ct), ts:ts, by:CLIENT_ID, app:"sapporo-trip"};
+  });
+}
+function decryptShared(node){
+  if(!node || typeof node.ct !== "string" || !SYNC.key) return Promise.resolve(null);
+  try{
+    return crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(node.iv)}, SYNC.key, unb64(node.ct)).then(function(buf){
+      return JSON.parse(new TextDecoder().decode(buf));
+    }).catch(function(){ return null; });
+  }catch(e){ return Promise.resolve(null); }
+}
+function syncFetch(url, opts){
+  opts = opts || {};
+  try{ opts.cache = "no-store"; }catch(e){}
+  var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var to = ctl ? setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 6000) : null;
+  if(ctl) opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ if(to) clearTimeout(to); return r; }, function(e){ if(to) clearTimeout(to); throw e; });
+}
+function loadSyncMeta(){ try{ var o = JSON.parse(localStorage.getItem(SYNC.metaKey) || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; } }
+function saveSyncMeta(o){
+  try{
+    var m = loadSyncMeta();
+    if(o.ts !== undefined) m.ts = o.ts;
+    if(o.dirty !== undefined) m.dirty = o.dirty;
+    localStorage.setItem(SYNC.metaKey, JSON.stringify(m));
+  }catch(e){}
+}
+function markEdited(){ if(!APP_BOOTED) return; try{ localStorage.setItem(SYNC.editedKey, "1"); }catch(e){} }
+function hasLocalEdits(){
+  try{
+    if(localStorage.getItem(SYNC.editedKey) === "1") return true;
+    if(localStorage.getItem(DAYS_KEY)) return true;
+    if(localStorage.getItem(DAYWISH_KEY)) return true;
+    if(localStorage.getItem(DASH_KEY)) return true;
+    if(localStorage.getItem(SETTLED_KEY)) return true;
+    if(localStorage.getItem(BUDGET_KEY)) return true;
+    if(localStorage.getItem("sapporo2027.gate.out") || localStorage.getItem("sapporo2027.gate.in")) return true;
+    if((S.expenses || []).length > 1) return true;
+    if(JSON.stringify(SCRAPS) !== JSON.stringify(seedScraps())) return true;
+    return false;
+  }catch(e){ return false; }
+}
+/* 서버에 올리는 공용 데이터 묶음 — 사진(IndexedDB)·개인 메모는 넣지 않는다 */
+function sharedData(){
+  var g = { out:"", in:"" };
+  try{
+    g.out = localStorage.getItem("sapporo2027.gate.out") || "";
+    g.in = localStorage.getItem("sapporo2027.gate.in") || "";
+  }catch(e){}
+  var insta = {}, checks = {}, pack = {}, extra = {};
+  for(var i=0;i<3;i++){
+    var d = DASHD[i] || {};
+    insta[i] = normInsta(d.insta || "");
+    checks[i] = d.checks || {};
+    pack[i] = d.pack || {};
+    extra[i] = d.extra || [];
+  }
+  var bud = 0;
+  try{ bud = parseFloat(localStorage.getItem(BUDGET_KEY) || "0") || 0; }catch(e){}
+  return {
+    days: DAYS, daywish: DAYWISH, expenses: S.expenses || [], settled: loadSettled(), budget: bud,
+    scraps: SCRAPS,
+    members: (S.members || []).map(function(m){ return { name: m.name || "", avatar: m.avatar || "", color: m.color || "" }; }),
+    insta: insta, checks: checks, pack: pack, extra: extra, gates: g
+  };
+}
+function afterLocalChange(){
+  if(!APP_BOOTED) return;
+  if(typeof SYNC !== "undefined" && SYNC && SYNC.applying) return;
+  /* 탭 전환·커버 확인처럼 공용 데이터가 그대로인 save()는 동기화하지 않는다 */
+  var s = JSON.stringify(sharedData());
+  if(s === SYNC.lastStr) return;
+  markEdited();
+  SYNC.dirty = true;
+  saveSyncMeta({dirty:true});
+  if(!SYNC.online || !SYNC.key) return;
+  clearTimeout(SYNC.pushTimer);
+  SYNC.pushTimer = setTimeout(function(){ SYNC.pushTimer = null; pushShared(false); }, 250);
+}
+function setSyncChip(state){
+  var chip = $("#syncChip"), t = $("#syncTxt");
+  if(!chip) return;
+  chip.classList.toggle("on", state === "on");
+  chip.classList.toggle("off", state === "off");
+  chip.classList.toggle("wait", state !== "on" && state !== "off");
+  if(t) t.textContent = state === "on" ? "🟢 실시간 동기화" : state === "off" ? "⚪ 오프라인 저장" : "🟡 연결 중…";
+}
+function ensureSyncRoot(){
+  return syncFetch(SYNC.rootUrl, {method:"PUT", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({v:1, iv:"AAAAAAAAAAAAAAAA", ct:"AAAAAAAAAAAAAAAAAAAA", ts:Date.now(), by:"sapporo-init", app:"sapporo-trip"})
+  }).then(function(r){ if(!r.ok) throw new Error("root " + r.status); return true; });
+}
+function pushShared(force){
+  if(!SYNC.online || !SYNC.key || SYNC.pushing) return;
+  var data = sharedData();
+  var str = JSON.stringify(data);
+  if(!force && str === SYNC.lastStr){ SYNC.dirty = false; saveSyncMeta({dirty:false}); return; }
+  var ts = Math.max(Date.now(), SYNC.lastTs + 1);
+  SYNC.pushing = true;
+  var body = "";
+  encryptShared(data, ts).then(function(node){
+    body = JSON.stringify(node);
+    return syncFetch(SYNC.url, {method:"PUT", headers:{"Content-Type":"application/json"}, body: body});
+  }).then(function(res){
+    if(res.status === 401) return ensureSyncRoot().then(function(){
+      return syncFetch(SYNC.url, {method:"PUT", headers:{"Content-Type":"application/json"}, body: body});
+    });
+    return res;
+  }).then(function(res){ if(!res.ok) throw new Error("push " + res.status); return res.json().catch(function(){ return null; }); })
+  .then(function(){
+    SYNC.pushing = false; SYNC.lastTs = ts; SYNC.lastStr = str; SYNC.dirty = false;
+    saveSyncMeta({ts: ts, dirty: false}); setSyncChip("on");
+  }).catch(function(){
+    SYNC.pushing = false; SYNC.dirty = true; saveSyncMeta({dirty:true});
+    SYNC.online = false; setSyncChip("off"); scheduleRetry();
+  });
+}
+function connectSync(){
+  if(SYNC.connecting || SYNC.pushing) return;
+  if(typeof navigator !== "undefined" && navigator.onLine === false){ setSyncChip("off"); scheduleRetry(); return; }
+  SYNC.connecting = true;
+  clearTimeout(SYNC.retryTimer); SYNC.retryTimer = null;
+  syncFetch(SYNC.rootUrl).then(function(res){
+    if(!res.ok) throw new Error("root " + res.status);
+    return res.json();
+  }).then(function(root){
+    if(root === null || root === undefined){
+      return ensureSyncRoot().then(function(){ return null; });
+    }
+    return syncFetch(SYNC.url).then(function(res){ if(!res.ok) throw new Error("shared " + res.status); return res.json(); });
+  }).then(function(node){
+    SYNC.connecting = false; SYNC.online = true; SYNC.retryDelay = 4000; setSyncChip("on");
+    startPollTimer();
+    var meta = loadSyncMeta();
+    if(node === null || node === undefined){
+      SYNC.lastTs = 0;
+      if(meta.dirty || hasLocalEdits()) pushShared(true);
+      return null;
+    }
+    var ts = Number(node.ts) || 0;
+    if(meta.dirty){ pushShared(true); return null; }
+    if(ts > (meta.ts || 0)){
+      if(node.by === CLIENT_ID){ SYNC.lastTs = ts; saveSyncMeta({ts:ts}); return null; }
+      return decryptShared(node).then(function(data){
+        SYNC.lastTs = ts;
+        if(data) applyShared(data);
+        saveSyncMeta({ts:ts});
+      });
+    }
+    SYNC.lastTs = Math.max(SYNC.lastTs, ts, meta.ts || 0);
+    return null;
+  }).catch(function(){
+    SYNC.connecting = false; SYNC.online = false; setSyncChip("off"); scheduleRetry();
+  });
+}
+function pollSync(){
+  if(!SYNC.online || SYNC.busy || SYNC.connecting || SYNC.pushing || !SYNC.key) return;
+  if(typeof navigator !== "undefined" && navigator.onLine === false){ SYNC.online = false; setSyncChip("off"); return; }
+  if(SYNC.dirty){ if(!SYNC.pushTimer) pushShared(false); return; }
+  SYNC.busy = true;
+  syncFetch(SYNC.url).then(function(res){
+    if(!res.ok) throw new Error("poll " + res.status);
+    return res.json();
+  }).then(function(node){
+    SYNC.busy = false;
+    if(!node || typeof node !== "object") return null;
+    var ts = Number(node.ts) || 0;
+    if(ts <= SYNC.lastTs) return null;
+    if(node.by === CLIENT_ID){ SYNC.lastTs = ts; saveSyncMeta({ts:ts}); return null; }
+    return decryptShared(node).then(function(data){
+      SYNC.lastTs = ts; saveSyncMeta({ts:ts});
+      if(data) applyShared(data);
+    });
+  }).catch(function(){
+    SYNC.busy = false; SYNC.online = false; setSyncChip("off"); scheduleRetry();
+  });
+}
+function startPollTimer(){
+  if(SYNC.pollTimer) return;
+  SYNC.pollTimer = setInterval(function(){ if(!document.hidden) pollSync(); }, 3000);
+}
+function scheduleRetry(){
+  if(SYNC.retryTimer) return;
+  var d = SYNC.retryDelay || 4000;
+  SYNC.retryDelay = Math.min(30000, d + 2000);
+  SYNC.retryTimer = setTimeout(function(){
+    SYNC.retryTimer = null;
+    if(typeof navigator !== "undefined" && navigator.onLine === false){ scheduleRetry(); return; }
+    connectSync();
+  }, d);
+}
+function updateGateInputs(){
+  $all("[data-gate]").forEach(function(inp){
+    if(document.activeElement === inp) return;
+    var k = "sapporo2027.gate." + inp.getAttribute("data-gate");
+    try{ inp.value = localStorage.getItem(k) || ""; }catch(e){}
+  });
+}
+function renderDayWishPreserve(){
+  var ae = document.activeElement;
+  var wasInput = !!(ae && ae.matches && ae.matches("[data-dwinput]"));
+  var day = wasInput ? ae.getAttribute("data-dwinput") : null;
+  renderDayWish();
+  if(wasInput){
+    var ni = document.querySelector('[data-dwinput="' + day + '"]');
+    if(ni){ try{ ni.focus(); var v = ni.value; ni.value = ""; ni.value = v; }catch(e){} }
+  }
+}
+/* 서버에서 받은 공용 데이터를 이 기기에 반영하고 화면을 다시 그린다 */
+function applyShared(d){
+  if(!d || typeof d !== "object") return;
+  SYNC.applying = true;
+  try{
+    if(d.days && typeof d.days === "object"){
+      var nd = {};
+      DAY_IDS.forEach(function(day){
+        var src = d.days[day];
+        if(src === undefined) src = d.days[String(day)];
+        nd[day] = Array.isArray(src) ? src.map(function(it, n){ return normDayItem(day, it, n); }).filter(Boolean) : cloneSeedDay(day);
+      });
+      DAYS = nd;
+      try{ localStorage.setItem(DAYS_KEY, JSON.stringify(DAYS)); }catch(e){}
+    }
+    if(d.daywish && typeof d.daywish === "object"){
+      var nw = {1:[],2:[],3:[],4:[]};
+      DAY_IDS.forEach(function(day){
+        var src = d.daywish[day];
+        if(src === undefined) src = d.daywish[String(day)];
+        if(Array.isArray(src)) nw[day] = src.filter(function(it){ return it && typeof it === "object"; }).map(function(it, n){
+          return { id: String(it.id || ("w" + day + "-" + n)), who: Math.max(0, Math.min(2, parseInt(it.who, 10) || 0)), text: String(it.text || "").slice(0, 60), done: !!it.done };
+        }).filter(function(it){ return it.text; });
+      });
+      DAYWISH = nw;
+      try{ localStorage.setItem(DAYWISH_KEY, JSON.stringify(DAYWISH)); }catch(e){}
+    }
+    if(Array.isArray(d.expenses)){
+      S.expenses = d.expenses.filter(function(e){ return e && typeof e === "object"; }).map(function(e){
+        return {
+          id: (typeof e.id === "number") ? e.id : (parseInt(e.id, 10) || Date.now()),
+          title: String(e.title || "").slice(0, 60),
+          amt: Number(e.amt) || 0,
+          cur: e.cur === "JPY" ? "JPY" : "KRW",
+          payer: Math.max(0, Math.min(2, parseInt(e.payer, 10) || 0)),
+          split: Array.isArray(e.split) ? e.split.map(function(v){ return parseInt(v, 10); }).filter(function(v){ return v >= 0 && v <= 2; }) : [0,1,2]
+        };
+      });
+    }
+    if(d.settled && typeof d.settled === "object"){
+      try{ localStorage.setItem(SETTLED_KEY, JSON.stringify(d.settled)); }catch(e){}
+    }
+    if(typeof d.budget === "number"){
+      try{ if(d.budget > 0) localStorage.setItem(BUDGET_KEY, String(d.budget)); else localStorage.removeItem(BUDGET_KEY); }catch(e){}
+    }
+    if(Array.isArray(d.scraps)){
+      SCRAPS = d.scraps.filter(function(it){ return it && typeof it === "object"; }).map(function(it, n){
+        return { id: String(it.id || ("sc" + n)), title: String(it.title || "").slice(0, 80), link: normScrapLink(it.link || ""), memo: String(it.memo || "").slice(0, 600) };
+      }).filter(function(it){ return it.title; });
+      try{ localStorage.setItem(SCRAPS_KEY, JSON.stringify(SCRAPS)); }catch(e){}
+    }
+    if(Array.isArray(d.members)){
+      S.members = normalizeMembers(d.members);
+      S.avatarVer = AVATAR_VER;
+    }
+    if(d.insta && typeof d.insta === "object"){
+      for(var i=0;i<3;i++){ DASHD[i].insta = normInsta(d.insta[i] || d.insta[String(i)] || ""); }
+    }
+    if(d.checks && typeof d.checks === "object"){
+      for(var i2=0;i2<3;i2++){ var c = d.checks[i2] || d.checks[String(i2)]; DASHD[i2].checks = (c && typeof c === "object") ? c : {}; }
+    }
+    if(d.pack && typeof d.pack === "object"){
+      for(var i3=0;i3<3;i3++){ var p = d.pack[i3] || d.pack[String(i3)]; DASHD[i3].pack = (p && typeof p === "object") ? p : {}; }
+    }
+    if(d.extra && typeof d.extra === "object"){
+      for(var i4=0;i4<3;i4++){
+        var ex = d.extra[i4] || d.extra[String(i4)];
+        DASHD[i4].extra = Array.isArray(ex) ? ex.filter(function(it){ return it && it.t; }).slice(0, 20).map(function(it, n){ return { id: String(it.id || ("x" + i4 + "_" + n)), t: String(it.t).slice(0, 60) }; }) : [];
+      }
+    }
+    if(d.gates && typeof d.gates === "object"){
+      try{
+        if(d.gates.out != null) localStorage.setItem("sapporo2027.gate.out", String(d.gates.out));
+        if(d.gates.in != null) localStorage.setItem("sapporo2027.gate.in", String(d.gates.in));
+      }catch(e){}
+    }
+    try{ localStorage.setItem(LS, JSON.stringify(S)); localStorage.setItem(DASH_KEY, JSON.stringify(DASHD)); }catch(e){}
+    renderDays();
+    renderDayWishPreserve();
+    renderScraps();
+    var ae = document.activeElement;
+    if(!(ae && ae.matches && ae.matches("[data-mem]"))) renderMembers();
+    renderCrew(); renderCoverCrew(); renderProfile();
+    renderExpenses();
+    renderDecisions();
+    renderWish();
+    updateGateInputs();
+    if($("#dashBox") && $("#dashBox").classList.contains("on")){
+      if(ae && $("#dashBody") && $("#dashBody").contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) SYNC_DASH_PENDING = true;
+      else renderDash();
+    }
+    SYNC.lastStr = JSON.stringify(sharedData());
+  }catch(err){}
+  SYNC.applying = false;
+}
+function startSync(){
+  var chip = $("#syncChip");
+  if(chip) chip.addEventListener("click", function(){
+    toast(SYNC.online ? "같은 링크로 들어온 친구들과 실시간으로 맞춰지고 있어요. 여권·QR 사진은 내 폰에만 저장돼요." : "지금은 이 폰에만 저장돼요. 인터넷이 연결되면 자동으로 맞춰져요.");
+  });
+  try{ SYNC.lastStr = JSON.stringify(sharedData()); }catch(e){}
+  if(!("fetch" in window) || !window.crypto || !crypto.subtle || !window.TextEncoder || !window.TextDecoder){ setSyncChip("off"); return; }
+  setSyncChip("wait");
+  deriveSyncKey().then(function(){ connectSync(); }).catch(function(){ setSyncChip("off"); });
+  window.addEventListener("online", function(){ SYNC.retryDelay = 4000; clearTimeout(SYNC.retryTimer); SYNC.retryTimer = null; connectSync(); });
+  window.addEventListener("offline", function(){ SYNC.online = false; setSyncChip("off"); });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ if(SYNC.online) pollSync(); else connectSync(); } });
+  window.addEventListener("focus", function(){ if(SYNC.online) pollSync(); });
+  document.addEventListener("focusout", function(){ if(SYNC_DASH_PENDING){ SYNC_DASH_PENDING = false; if($("#dashBox") && $("#dashBox").classList.contains("on")) renderDash(); } });
+  window.addEventListener("pagehide", function(){ if(SYNC.dirty && SYNC.online && !SYNC.pushing) pushShared(false); });
 }
 
 /* 프로필 열기/닫기 */
@@ -5178,6 +5557,8 @@ bindSubnav();
 renderHeroWeather();
 setInterval(renderHeroWeather, 30 * 60 * 1000);
 renderAll();
+APP_BOOTED = true;
+startSync();
 dashImgLoad(function(){ if($("#dashBox") && $("#dashBox").classList.contains("on")) renderDash(); renderScraps(); });
 renderCoverCrew();
 if(!S.coverSeen) openCover();

@@ -1,4 +1,4 @@
-var CACHE = "sapporo2027-v11";
+var CACHE = "sapporo2027-v12";
 var PRECACHE = [
   "./",
   "./index.html",
@@ -48,8 +48,9 @@ self.addEventListener("fetch", function(e){
   try{ url = new URL(req.url); }catch(err){ return; }
   if(url.protocol !== "http:" && url.protocol !== "https:") return;
 
-  /* 날씨 API는 오프라인에서 옛 날씨를 보여주지 않도록 캐시하지 않는다 */
+  /* 날씨 API·실시간 동기화(Firebase RTDB)는 캐시하지 않는다 */
   if(url.hostname === "api.open-meteo.com") return;
+  if(/(^|\.)firebasedatabase\.app$/i.test(url.hostname)) return;
 
   var sameOrigin = (url.origin === self.location.origin);
 
