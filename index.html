@@ -2656,7 +2656,9 @@ var SCRAP_IMG_PREFIX = "scrap.";
 var SCRAPS_SEED = [
   { id: "sc1", title: "🔗 삿포로 여행 참고 릴스", link: "https://www.instagram.com/reel/DgkRg6gBjMD/?hvrq=MW92bGkyM2sxN3RqdQ==", memo: "" },
   { id: "sc2", title: "❄️ 삿포로 17번 가면서 깨달은 것 (10가지)", link: "", memo: "1. 아이젠 필수 / 2. 롱패딩X 숏패딩O / 3. 일반운동화·어그X 방수부츠O / 4. 실내는 더움(레이어드) / 5. 겨울은 16시면 깜깜 / 6. 오타루 상점 17시 마감 / 7. 비에이 이동시간 김 / 8. 맛집 웨이팅 대비" },
-  { id: "sc3", title: "🚌 비에이투어 모르고 가면 고생하는 13가지", link: "", memo: "1. 버스 무조건 앞자리 / 2. 물·껌·간식 전날 준비 / 3. 시내보다 추우니 핫팩 넉넉히 / 4. 파스텔톤·밝은색 옷 + 목도리·모자 / 5. 보조배터리 풀충전 / 6. 비에이역 자유시간 맛집 서치 / 7. 휴게소 우유아이스크림 꼭 먹기" }
+  { id: "sc3", title: "🚌 비에이투어 모르고 가면 고생하는 13가지", link: "", memo: "1. 버스 무조건 앞자리 / 2. 물·껌·간식 전날 준비 / 3. 시내보다 추우니 핫팩 넉넉히 / 4. 파스텔톤·밝은색 옷 + 목도리·모자 / 5. 보조배터리 풀충전 / 6. 비에이역 자유시간 맛집 서치 / 7. 휴게소 우유아이스크림 꼭 먹기" },
+  { id: "sc4", title: "📸 인스타 삿포로 총정리 핵심 (광고 제외)", link: "", memo: "1. 면세는 11월부터 공항 환급형으로 바뀜 — 출국 때 신치토세 3층 TAX REFUND 키오스크, 줄 길 수 있어 공항 일찍 가기 (출국 전 재확인) / 2. 빙판 낙상 주의 — 방수 부츠+아이젠, 아이젠은 현지 약국·편의점 약 1,480엔, 실내에선 벗기 / 3. 비에이는 현금만 받는 식당 많음 — 1인 5,000엔 준비 / 4. 인기 맛집은 타베로그 예약 필수 / 5. 눈 오는 날 검은 옷은 사진 지저분, 밝은 패딩 추천" },
+  { id: "sc5", title: "🍜 인스타에서 뜨는 맛집·스팟", link: "", memo: "징기스칸: 다이코쿠야 삿포로 1호점·아라타나루 본즈·다루마 5.5 / 회전초밥: 나고야카테이 추천, 하나마루는 18시 전 웨이팅 없음 / 스스키노 숨은 야키니쿠 아지엔, 24시간 오니기리·오뎅 / 오타루 해산물덮밥은 의견 갈림, 와규 쿠로사와 스키야키 추천 글 있음 / 밤 파르페 문화 꼭 먹기 / 스와신사 오마모리(겨울 한정 약 1,000엔) 기념품 추천 / 세이코마트 핫셰프 도시락" }
 ];
 function normScrapLink(u){
   var s = String(u == null ? "" : u).trim();
@@ -2694,6 +2696,22 @@ function saveScraps(){
   afterLocalChange();
 }
 var SCRAPS = loadScraps();
+/* 새 기본 스크랩(sc4·sc5)은 한 번만 덧붙인다. 지우면 다시 생기지 않음 */
+(function(){
+  var FLAG = "sapporo2027.scraps.seed2";
+  try{
+    if(localStorage.getItem(FLAG)) return;
+    var added = false;
+    SCRAPS_SEED.forEach(function(it){
+      if((it.id === "sc4" || it.id === "sc5") && !scrapById(it.id)){
+        SCRAPS.push({ id: it.id, title: it.title, link: it.link, memo: it.memo });
+        added = true;
+      }
+    });
+    localStorage.setItem(FLAG, "1");
+    if(added) saveScraps();
+  }catch(e){}
+})();
 function scrapById(id){
   for(var i = 0; i < SCRAPS.length; i++){ if(SCRAPS[i].id === id) return SCRAPS[i]; }
   return null;
