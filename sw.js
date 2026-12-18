@@ -1,9 +1,13 @@
-var CACHE = "sapporo2027-v10";
+var CACHE = "sapporo2027-v11";
 var PRECACHE = [
   "./",
   "./index.html",
   "./sapporo-guide-map.png",
   "./otaru-guide-map.png",
+  "./day1-route-map.png",
+  "./day2-route-map.png",
+  "./day3-route-map.png",
+  "./day4-route-map.png",
   "./manifest.webmanifest",
   "./icon-180.png",
   "./icon-192.png",
