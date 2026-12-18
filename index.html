@@ -234,7 +234,6 @@ h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-w
 h2 .u{text-decoration:underline wavy var(--ice-deep);text-decoration-thickness:2.5px;text-underline-offset:6px}
 h3{font-size:17px;margin:0;line-height:1.25}
 .hint{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:6px}
-.packnotice{margin:0 0 10px;padding:8px 12px;border:1.5px dashed #BFDCEC;border-radius:12px;background:var(--ice-soft);color:var(--ice-deep);font-size:13.5px;line-height:1.45;text-align:center;font-weight:700}
 .muted{color:var(--muted)}
 .badge{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--ink);border-radius:999px;
   padding:0 8px;font-size:11.5px;font-weight:700;line-height:1.7;white-space:nowrap}
@@ -787,6 +786,38 @@ body.dash-open{overflow:hidden}
 .cpu img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
 .cpu .x{position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:#B3453C;font-size:12px;font-weight:700;cursor:pointer;line-height:1}
 .dslbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 0}
+/* 👗 1~4일차 코디룩 */
+.outfitgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.ofcard{border:2px solid #D8D2C8;border-radius:13px;background:#fff;padding:7px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ofcard.saved{border-color:var(--ink);background:linear-gradient(180deg,#fff 0%,#F5FBFF 100%)}
+.ofhead{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}
+.ofhead .ofd{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;flex:0 0 auto}
+.ofhead .ofok{margin-left:auto;font-size:11px;font-weight:700;color:var(--ice-deep)}
+.ofphoto{position:relative;aspect-ratio:1/1;border:2px dashed #B9C9D6;border-radius:11px;background:var(--ice-soft);overflow:hidden}
+.ofphoto.has{border:2px solid var(--ink);border-style:solid;background:#fff}
+.ofphoto img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.ofphoto .ofup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ice-deep);font-size:11.5px;font-weight:700;text-align:center;padding:4px}
+.ofphoto .ofup input{display:none}
+.ofphoto .ofup .big{font-size:21px;line-height:1}
+.ofbtns{display:flex;gap:4px;flex-wrap:wrap;min-height:32px;align-items:center}
+.ofbtns .btn{padding:2px 6px;min-width:34px;min-height:32px;font-size:13px}
+.ofbtns label.btn input{display:none}
+.ofnone{font-size:11px;color:var(--muted);line-height:1.3}
+.ofmemo{width:100%;box-sizing:border-box;border:2px solid #D8D2C8;border-radius:9px;padding:6px 8px;font-family:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.ofmemo:focus{outline:none;border-color:var(--ice-deep)}
+.ofmemo::placeholder{color:#9AA4AE}
+/* 📸 인스타그램 */
+.igrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.igin{flex:1 1 130px;min-width:0;box-sizing:border-box;border:2px solid var(--ink);border-radius:11px;padding:8px 10px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.igin:focus{outline:none;border-color:var(--ice-deep)}
+.igopen{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(18,32,46,.18);max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igopen:active{transform:translateY(2px);box-shadow:none}
+.igopen[hidden]{display:none}
+.igempty{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:5px}
+.igempty[hidden]{display:none}
+.crewCell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.igmini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;border:1.5px solid #fff;border-radius:999px;padding:0 6px;font-size:9.5px;font-weight:700;line-height:1.7;text-decoration:none;letter-spacing:.02em;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.igmini:active{transform:translateY(1px)}
 .dashBody .linkrow{padding:6px 9px}
 .dashBody .linkrow .lt b{font-size:13.5px}
 .dashBody .addrow input{font-size:14px}
@@ -970,8 +1001,6 @@ body.dash-open{overflow:hidden}
   </nav>
 
   <div id="view-pre">
-
-    <div class="packnotice" id="packNotice">🎒 준비물 34종은 맨 위 가영·수정·경녕 각자 체크리스트에서 체크해요</div>
 
     <div class="card">
       <h2><span class="u">항공편</span> <span class="badge jeju" style="margin-left:auto">진에어 LJ527 · LJ528</span></h2>
@@ -2274,13 +2303,23 @@ function renderCoverCrew(){
     return '<span class="crewBtn">' + avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></span>';
   }).join("");
 }
+function normInsta(v){
+  return String(v == null ? "" : v).replace(/^@+/, "").replace(/\s+/g, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30);
+}
+function instaUrl(v){
+  var id = normInsta(v);
+  return id ? ("https://www.instagram.com/" + encodeURIComponent(id) + "/") : "";
+}
 function renderCrew(){
   renderCoverCrew();
   var el = $("#crewRow");
   if(el){
     el.innerHTML = S.members.map(function(m, i){
-      return '<button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 체크리스트 열기">' +
-        avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></button>';
+      var ig = (DASHD[i] && normInsta(DASHD[i].insta)) || "";
+      return '<span class="crewCell"><button class="crewBtn" type="button" data-openprof="' + i + '" aria-label="' + esc(mName(i)) + ' 체크리스트 열기">' +
+        avatarHTML(i, "") + '<span class="cn">' + esc(mName(i)) + '</span></button>' +
+        (ig ? '<a class="igmini" href="' + esc(instaUrl(ig)) + '" target="_blank" rel="noopener" aria-label="' + esc(mName(i)) + ' 인스타그램 열기">IG</a>' : '') +
+        '</span>';
     }).join("");
     $all("#crewRow [data-openprof]").forEach(function(b){
       b.addEventListener("click", function(){ openDash(parseInt(b.getAttribute("data-openprof"), 10)); });
@@ -2382,13 +2421,17 @@ var DASH_BASE = [
 var DASHD = loadDash();
 function loadDash(){
   var out = {};
-  for(var i = 0; i < 3; i++) out[i] = { memo:"", couponMemo:"", checks:{}, pack:{}, extra:[] };
+  for(var i = 0; i < 3; i++) out[i] = { memo:"", couponMemo:"", insta:"", outfits:{"1":"","2":"","3":"","4":""}, checks:{}, pack:{}, extra:[] };
   try{
     var o = JSON.parse(localStorage.getItem(DASH_KEY) || "{}") || {};
     for(var j = 0; j < 3; j++){
       var p = o[j] || {};
       out[j].memo = String(p.memo || "");
       out[j].couponMemo = String(p.couponMemo || "");
+      out[j].insta = normInsta(p.insta || "");
+      if(p.outfits && typeof p.outfits === "object"){
+        for(var d = 1; d <= 4; d++) out[j].outfits[d] = String(p.outfits[d] || "").slice(0, 60);
+      }
       out[j].checks = (p.checks && typeof p.checks === "object") ? p.checks : {};
       out[j].pack = (p.pack && typeof p.pack === "object") ? p.pack : {};
       var ex = Array.isArray(p.extra) ? p.extra : [];
@@ -2517,6 +2560,7 @@ function dashUploadFiles(i, slot, files){
           toast(slot === "entry" ? "입국 QR을 저장했어요" :
                 slot === "customs" ? "관세 QR을 저장했어요" :
                 slot === "passport" ? "여권 사본을 저장했어요" :
+                /^outfit[1-4]$/.test(slot) ? (slot.slice(6) + "일차 코디 사진을 저장했어요") :
                 ("쿠폰 " + ok + "장을 저장했어요"));
         } else toast("사진을 저장하지 못했어요 — 다른 사진으로 해보세요");
       }
@@ -2576,6 +2620,47 @@ function dashCouponSlot(i){
       '<span class="lt"><b>' + esc(l.t) + '</b><span>' + esc(l.d) + '</span></span><span class="lar">↗</span></a>';
   }).join("") + '</div>';
   return h + '</section>';
+}
+function dashInstaSlot(i){
+  var d = DASHD[i];
+  var id = normInsta(d.insta || "");
+  return '<section class="dslot' + (id ? " saved" : "") + '" id="dashInstaSlot">' +
+    '<h3>📸 인스타그램' + (id ? '<span class="dsb" id="dashInstaBadge">@' + esc(id) + '</span>' : '') + '</h3>' +
+    '<span class="ds-hint">아이디를 저장하면 인스타 프로필로 바로 열 수 있어요. (@ 빼고 적어도 돼요)</span>' +
+    '<div class="igrow">' +
+      '<input class="igin" id="dashInstaInput" type="text" inputmode="latin" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="31" placeholder="@아이디" aria-label="인스타그램 아이디" value="' + esc(id ? "@" + id : "") + '">' +
+      '<a class="igopen" id="dashInstaOpen" href="' + esc(id ? instaUrl(id) : "#") + '" target="_blank" rel="noopener"' + (id ? '' : ' hidden') + '>📸 ' + (id ? '@' + esc(id) : '') + ' 인스타 열기 ↗</a>' +
+    '</div>' +
+    '<span class="igempty" id="dashInstaEmpty"' + (id ? ' hidden' : '') + '>아이디를 입력하면 열기 버튼이 나타나요</span>' +
+    '</section>';
+}
+function dashOutfitSlot(i){
+  var d = DASHD[i];
+  var who = mName(i);
+  var cards = [1, 2, 3, 4].map(function(day){
+    var key = "p" + i + ".outfit" + day;
+    var data = DASH_IMG[key];
+    var memo = (d.outfits && d.outfits[day]) || "";
+    var h = '<div class="ofcard' + (data ? " saved" : "") + '" data-ofday="' + day + '">' +
+      '<div class="ofhead"><span class="ofd">' + day + '</span>일차' + (data ? '<span class="ofok">✓ 저장됨</span>' : '') + '</div>';
+    if(data){
+      h += '<div class="ofphoto has"><img src="' + data + '" alt="' + esc(who + " " + day + "일차 코디") + '" data-dview="' + key + '" data-dtitle="' + esc(who + " · " + day + "일차 코디룩") + '"></div>' +
+        '<div class="ofbtns">' +
+          '<button class="btn small" type="button" data-dview="' + key + '" data-dtitle="' + esc(who + " · " + day + "일차 코디룩") + '" aria-label="' + day + '일차 코디 크게 보기" title="크게 보기">🔍</button>' +
+          '<label class="btn small" title="사진 바꾸기" aria-label="' + day + '일차 코디 사진 바꾸기">🔄<input type="file" accept="image/*" data-dup="outfit' + day + '"></label>' +
+          '<button class="btn small" type="button" data-ddel="' + key + '" aria-label="' + day + '일차 코디 사진 삭제" title="삭제">🗑</button>' +
+        '</div>';
+    } else {
+      h += '<div class="ofphoto"><label class="ofup"><span class="big">📷</span>사진 올리기<input type="file" accept="image/*" data-dup="outfit' + day + '"></label></div>' +
+        '<div class="ofbtns"><span class="ofnone">사진을 올리면 크게 보기·바꾸기·삭제</span></div>';
+    }
+    h += '<input class="ofmemo" type="text" maxlength="60" data-ofmemo="' + day + '" placeholder="예: 아이보리 패딩 + 어그" aria-label="' + day + '일차 코디 메모" value="' + esc(memo) + '">' +
+      '</div>';
+    return h;
+  }).join("");
+  return '<section class="dslot" id="dashOutfitSlot"><h3>👗 1~4일차 코디룩</h3>' +
+    '<span class="ds-hint">일차별 코디 사진과 한 줄 메모를 저장해 두세요. 아침에 바로 꺼내 보기 좋아요. (나만 저장돼요)</span>' +
+    '<div class="outfitgrid">' + cards + '</div></section>';
 }
 function dashCheckSlot(i){
   var d = DASHD[i];
@@ -2640,11 +2725,13 @@ function renderDash(){
       '<span>' + esc(mName(n)) + '</span></button>';
   }).join("");
   body.innerHTML =
-    '<div class="dashNote"><span aria-hidden="true">🔒</span><span>업로드한 QR·여권·쿠폰 사진은 <b>내 폰 브라우저에만 안전하게 저장</b>되며, 다른 사람 화면이나 서버로 전송되지 않아요.</span></div>' +
+    '<div class="dashNote"><span aria-hidden="true">🔒</span><span>업로드한 QR·여권·쿠폰·코디 사진은 <b>내 폰 브라우저에만 안전하게 저장</b>되며, 다른 사람 화면이나 서버로 전송되지 않아요.</span></div>' +
     dashSingle(i, "entry", "🛂", "입국 QR", "Visit Japan Web", "Visit Japan Web에서 받은 입국심사 QR 화면을 사진으로 저장해 두세요. 공항에서 바로 크게 보여줄 수 있어요.", "＋ 사진첩에서 입국 QR 사진 올리기") +
     dashSingle(i, "customs", "🛃", "관세(세관) QR", "Visit Japan Web", "세관 신고 QR 화면을 사진으로 저장해 두세요.", "＋ 사진첩에서 관세 QR 사진 올리기") +
     dashCouponSlot(i) +
     dashSingle(i, "passport", "🪪", "여권 사본", "가림", "기본은 가려져 있어요. 필요할 때만 터치해서 확인하세요.", "＋ 사진첩에서 여권 사본 올리기") +
+    dashInstaSlot(i) +
+    dashOutfitSlot(i) +
     dashCheckSlot(i);
 
   var dc = $("#dashClose"); if(dc) dc.addEventListener("click", closeDash);
@@ -2715,6 +2802,40 @@ function renderDash(){
   if(cm) cm.addEventListener("input", function(){ DASHD[dashIdx].couponMemo = cm.value; saveDash(); });
   var mm = $("#dashMemo");
   if(mm) mm.addEventListener("input", function(){ DASHD[dashIdx].memo = mm.value; saveDash(); });
+  /* 📸 인스타그램 아이디 */
+  var ig = $("#dashInstaInput");
+  if(ig){
+    var syncInsta = function(){
+      var id = normInsta(ig.value);
+      DASHD[dashIdx].insta = id; saveDash();
+      var a = $("#dashInstaOpen"), em = $("#dashInstaEmpty"), sl = $("#dashInstaSlot"), bd = $("#dashInstaBadge");
+      if(sl) sl.classList.toggle("saved", !!id);
+      if(a){
+        if(id){
+          a.href = instaUrl(id);
+          a.textContent = "📸 @" + id + " 인스타 열기 ↗";
+          a.hidden = false;
+        } else { a.hidden = true; a.href = "#"; a.textContent = "📸 인스타 열기 ↗"; }
+      }
+      if(em) em.hidden = !!id;
+      if(bd){ bd.textContent = "@" + id; bd.hidden = !id; }
+      renderCrew();
+    };
+    ig.addEventListener("input", syncInsta);
+    ig.addEventListener("blur", function(){
+      var id = normInsta(ig.value);
+      ig.value = id ? "@" + id : "";
+      syncInsta();
+    });
+  }
+  /* 👗 1~4일차 코디 메모 */
+  $all("#dashBody [data-ofmemo]").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      if(!DASHD[dashIdx].outfits || typeof DASHD[dashIdx].outfits !== "object") DASHD[dashIdx].outfits = {"1":"","2":"","3":"","4":""};
+      DASHD[dashIdx].outfits[inp.getAttribute("data-ofmemo")] = inp.value.slice(0, 60);
+      saveDash();
+    });
+  });
 }
 function openDash(i){
   if(typeof i !== "number" || isNaN(i) || i < 0 || i > 2) i = dashIdx || 0;
