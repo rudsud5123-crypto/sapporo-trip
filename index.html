@@ -2265,7 +2265,7 @@ function renderMembers(){
       var i = parseInt(inp.getAttribute("data-mem"), 10);
       S.members[i].name = inp.value.trim() || ("친구 " + (i + 1));
       save();
-      renderCrew(); renderPayerOptions(); renderSplitRow();
+      renderCrew(); renderDayWish(); renderPayerOptions(); renderSplitRow();
       renderExpenses(); renderDecisions();
     });
   });
@@ -2716,14 +2716,14 @@ function renderProfile(){
     inp.addEventListener("input", function(){
       var i = parseInt(inp.getAttribute("data-pname"), 10);
       S.members[i].name = inp.value.trim() || ("친구 " + (i + 1));
-      save(); renderCrew(); renderMembers(); renderDecisions();
+      save(); renderCrew(); renderDayWish(); renderMembers(); renderDecisions();
     });
   });
   $all("[data-pav]").forEach(function(b){
     b.addEventListener("click", function(){
       var i = parseInt(b.getAttribute("data-pav"), 10);
       S.members[i].avatar = b.getAttribute("data-av");
-      save(); renderCrew(); renderMembers(); renderProfile(); renderDecisions(); renderExpenses();
+      save(); renderCrew(); renderDayWish(); renderMembers(); renderProfile(); renderDecisions(); renderExpenses();
     });
   });
   $all("[data-pfile]").forEach(function(inp){
@@ -2741,7 +2741,7 @@ function renderProfile(){
           var s0 = Math.min(img.width, img.height);
           ctx.drawImage(img, (img.width - s0) / 2, (img.height - s0) / 2, s0, s0, 0, 0, 160, 160);
           S.members[i].avatar = c.toDataURL("image/jpeg", 0.82);
-          save(); renderCrew(); renderMembers(); renderProfile(); renderDecisions(); renderExpenses();
+          save(); renderCrew(); renderDayWish(); renderMembers(); renderProfile(); renderDecisions(); renderExpenses();
           toast("사진으로 바꿨어요");
         };
         img.onerror = function(){ toast("이 사진은 쓸 수 없어요"); };
