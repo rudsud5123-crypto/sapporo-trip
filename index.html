@@ -340,6 +340,8 @@ table.cmp tr:last-child td{border-bottom:0}
 .tourcard ul{margin:6px 0 8px;padding-left:17px;font-size:13.5px;line-height:1.55}
 .tourcard ul li{margin:1px 0}
 .tourcard .cta{display:flex;gap:6px;flex-wrap:wrap}
+.tourcard.picked{border-color:#2E9E5B;background:linear-gradient(180deg,#F4FBF0 0%,#FFFFFF 70%);box-shadow:0 3px 0 rgba(46,158,91,.28)}
+.tourcard.picked .rank{background:#2E9E5B}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
   border:2.5px solid var(--ink);border-radius:12px;padding:7px 11px;font-size:13.5px;font-weight:700;
   background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 3px 0 rgba(18,32,46,.18);transition:transform .08s,box-shadow .08s}
@@ -766,6 +768,10 @@ body.dash-open{overflow:hidden}
 .dslot h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px;margin:0 0 2px}
 .dslot .dsb{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--ice-soft);color:var(--ice-deep);border:1.5px solid #BFDCEC;border-radius:999px;padding:0 7px;line-height:1.7;white-space:nowrap}
 .dslot .ds-hint{display:block;font-size:11.8px;color:var(--muted);line-height:1.45;margin:0 0 6px}
+.dslot .checkgroup{margin-top:10px}
+.dslot .checkgroup h3{font-size:14.5px;margin-bottom:2px}
+.dslot .clist li{padding:4px 0}
+.dslot .clist li .ck{font-size:14px}
 .dthumb{display:flex;align-items:center;gap:9px}
 .dimgwrap{position:relative;width:78px;height:78px;flex:0 0 auto;border-radius:13px;overflow:hidden;border:2px solid var(--ink);background:#fff}
 .dimgwrap img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
@@ -1040,40 +1046,44 @@ body.dash-open{overflow:hidden}
     </div>
 
     <div class="card">
-      <h2><span class="u">우리 셋</span> <button class="btn small" type="button" data-prof="1" style="margin-left:auto">프로필 편집</button></h2>
+      <h2><span class="u">자유부인</span> <button class="btn small" type="button" data-prof="1" style="margin-left:auto">프로필 편집</button></h2>
       <div class="crewRow2" id="crewRow2"></div>
-      <span class="hint">프로필을 누르면 <b>각자 보관함</b>이 열려요 — 입국·관세 QR, 여권 사본, 할인쿠폰, 체크리스트·메모</span>
+      <span class="hint">프로필을 누르면 <b>각자 보관함</b>이 열려요 — 입국·관세 QR, 여권 사본, 할인쿠폰, 체크리스트·메모·내 준비물</span>
     </div>
 
     <div class="card">
       <h2><span class="u">큰 그림</span> <span class="badge ice">3박 4일</span></h2>
       <div class="info" style="display:grid;grid-template-columns:56px 1fr;font-size:14.5px">
         <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">1일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)">16:10 도착 · 숙소 · 첫 끼(스시 or 징기스칸) · 돈키호테</div>
-        <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">2일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)"><b>비에이 투어</b> (하루 종일) · 준페이 · 스스키노 밤</div>
+        <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">2일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)"><b>비에이 투어</b> (인디고트래블 확정) · 준페이 · 스스키노 밤</div>
         <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">3일차</div><div style="padding:6px 0;border-bottom:1.5px dashed var(--line)"><b>오타루</b> 당일치기 · 운하 · 삼각시장 · 시내 쇼핑 · 대욕장</div>
         <div style="font-weight:700;color:var(--ice-deep);padding:6px 0">4일차</div><div style="padding:6px 0">니조시장 아침 · 공항 쇼핑 · 17:10 출발</div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="u">비에이 투어 4선</span> <span class="badge gold">인디고트래블 확정대기 · 결제 완료</span></h2>
+      <h2><span class="u">비에이 투어 4선</span> <span class="badge ice" style="margin-left:auto">✅ 인디고트래블 확정 · 결제 완료</span></h2>
       <div class="tablewrap">
         <table class="cmp">
           <thead><tr><th>투어</th><th>가격(1인)</th><th>출발 → 복귀</th><th>특징</th></tr></thead>
           <tbody>
-            <tr><td class="name">인디고트래블 ⏳ 확정대기</td><td class="price">79,000원</td><td>07:40 삿포로역<br>→ 18:30</td><td>DSLR 사진 촬영 포함 · 아침 일찍 출발</td></tr>
+            <tr><td class="name">인디고트래블 ✅ 확정</td><td class="price">79,000원</td><td>07:40 삿포로역 북광장<br>→ 18:30</td><td>DSLR 사진 촬영 포함 · 준페이 요청 · 아침 일찍 출발</td></tr>
             <tr><td class="name">삿포로베이스캠프</td><td class="price">72,000원</td><td>07:00<br>→ 17:30</td><td>49인승 대형버스 · 준페이 매장 확정 · <b>3/1~10 한정</b></td></tr>
             <tr><td class="name">라쿠투어</td><td class="price">59,900원~</td><td>07:40 오도리<br>→ 18:00</td><td>가장 저렴 · 눈썰매/알파카 체험</td></tr>
             <tr><td class="name">투어스토리</td><td class="price">69,662원</td><td>10:30 오도리<br>→ 21:05</td><td>늦게 출발 · <b>청의호수 라이트업</b> 야경</td></tr>
           </tbody>
         </table>
       </div>
-      <span class="hint">2026-12-17 기준 · 예약 전 재확인</span>
+      <span class="hint">2026-12-17 기준 · 3/3 성인 1인 79,000원 · 3인 결제 231,000원(쿠폰 6,000원 할인) · 예약 확정</span>
 
-      <div class="tourcard">
-        <div class="top"><span class="rank">1</span><span class="tname">인디고트래블 ⏳ 확정대기</span><span class="tprice">79,000원</span></div>
-        <ul><li>07:40 삿포로역 → 18:30 · DSLR 사진 포함</li></ul>
-        <div class="cta"><a class="btn primary" href="https://experiences.myrealtrip.com/products/3417852" target="_blank" rel="noopener">예약 페이지</a></div>
+      <div class="tourcard picked">
+        <div class="top"><span class="rank">1</span><span class="tname">인디고트래블 ✅ 확정</span><span class="tprice">79,000원 × 3</span></div>
+        <ul>
+          <li><b>07:40 JR 삿포로역 북광장 출발</b> → 18:30 복귀 · 3월 3일(수)</li>
+          <li><b>준페이 요청</b> · 점심 매장 식사 포함 · DSLR 사진 촬영 포함</li>
+          <li><b>3인 231,000원 결제 완료</b> (237,000원에서 쿠폰 6,000원 할인 · 주문번호 269504720339)</li>
+        </ul>
+        <div class="cta"><a class="btn primary" href="https://experiences.myrealtrip.com/products/3417852" target="_blank" rel="noopener">상품 페이지</a></div>
       </div>
       <div class="tourcard">
         <div class="top"><span class="rank">2</span><span class="tname">삿포로베이스캠프</span><span class="tprice">72,000원</span></div>
@@ -1149,7 +1159,7 @@ body.dash-open{overflow:hidden}
   </div>
   <div id="view-d2" hidden>
     <div class="card daycard">
-      <div class="dayhead"><span class="dnum">2</span><span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">인디고트래블 투어로 하루 종일 (07:40 삿포로역 출발~18:30 예상)</span></span></div>
+      <div class="dayhead"><span class="dnum">2</span><span><span class="dtitle">3월 3일 (수) · 비에이</span><span class="dsub">인디고트래블 확정 · 07:40 삿포로역 북광장 출발 → 18:30 복귀 · 준페이 요청</span></span></div>
       <ul class="tl" data-day="2"></ul>
       <button class="btn small" type="button" data-tool="talk" style="margin-top:8px">🗣️ 큰 글씨 일본어</button>
     </div>
@@ -1365,7 +1375,7 @@ body.dash-open{overflow:hidden}
 
 <div id="profBox" class="profOverlay" role="dialog" aria-modal="true" aria-label="셋 프로필">
   <div class="profCard">
-    <div class="profHead"><b>👥 우리 셋</b><button class="x" id="profClose" type="button" aria-label="닫기">✕</button></div>
+    <div class="profHead"><b>👥 자유부인</b><button class="x" id="profClose" type="button" aria-label="닫기">✕</button></div>
     <div id="profRows"></div>
   </div>
 </div>
@@ -1463,7 +1473,32 @@ function normalizeMembers(arr){
   return out;
 }
 
-var S = load(); (function(){ var changed = false; (S.expenses || []).forEach(function(e){ var t = String(e.title || ""); if(e.cur === "KRW" && t.indexOf("항공") >= 0 && e.amt >= 900000 && e.amt <= 1500000 && e.amt !== 1180200){ e.amt = 1180200; changed = true; } if(e.cur === "KRW" && (t.indexOf("비에이") >= 0 || t.indexOf("인디고") >= 0) && e.amt >= 150000 && e.amt <= 300000 && e.amt !== 231000){ e.amt = 231000; changed = true; } }); if(changed) save(); })();
+var S = load(); (function(){
+  var changed = false;
+  var TOUR_TITLE = "인디고트래블 비에이 투어(3인)";
+  (S.expenses || []).forEach(function(e){
+    var t = String(e.title || "");
+    if(e.cur === "KRW" && t.indexOf("항공") >= 0 && e.amt >= 900000 && e.amt <= 1500000 && e.amt !== 1180200){ e.amt = 1180200; changed = true; }
+    if(t.indexOf("비에이") >= 0 || t.indexOf("인디고") >= 0){
+      if(e.amt !== 231000 || e.cur !== "KRW" || e.title !== TOUR_TITLE){ e.cur = "KRW"; e.amt = 231000; e.title = TOUR_TITLE; changed = true; }
+      if(!Array.isArray(e.split) || e.split.length !== 3){ e.split = [0, 1, 2]; changed = true; }
+    }
+  });
+  /* 인디고트래블 비에이 투어 결제 완료분이 경비에 없으면 기본 항목으로 한 번만 넣는다 */
+  if(!S.tourPaidSeed){
+    var hasTour = (S.expenses || []).some(function(e){ var t = String(e.title || ""); return t.indexOf("비에이") >= 0 || t.indexOf("인디고") >= 0; });
+    if(!hasTour){
+      var pid = 2;
+      (S.members || []).forEach(function(m, i){ if(String(m.name || "").indexOf("경녕") >= 0) pid = i; });
+      var nid = Date.now();
+      (S.expenses || []).forEach(function(e){ if(typeof e.id === "number" && e.id >= nid) nid = e.id + 1; });
+      S.expenses.push({ id: nid, title: TOUR_TITLE, amt: 231000, cur: "KRW", payer: pid, split: [0, 1, 2] });
+      changed = true;
+    }
+    S.tourPaidSeed = true; changed = true;
+  }
+  if(changed) save();
+})();
 function load(){
   try{
     var raw = localStorage.getItem(LS);
@@ -1688,7 +1723,7 @@ var DAYS = {
   ],
   2: [
     { t:"06:00", h:"⏰ 기상 · 아침 준비", d:"편의점 도시락이나 호텔 조식. 핫팩·장갑·보조배터리 챙기기", tip:"투어 출발 20분 전 집결지 도착" },
-    { t:"07:40", h:"🚌 비에이 투어 출발 (인디고트래블 · 확정대기)", d:"07:40 삿포로역 출발 (고정) · 인디고트래블 확정대기 · 출발 20분 전 집결", maps:["札幌駅"] },
+    { t:"07:40", h:"🚌 비에이 투어 출발 (인디고트래블)", d:"07:40 JR 삿포로역 북광장 출발 (확정) · 준페이 요청 · 3인 231,000원 결제 완료 · 출발 20분 전 집결", maps:["札幌駅"] },
     { t:"오전", h:"🌾 비에이 · 후라노 설경", d:"켄과 메리 나무, 흰수염폭포, 청의호수 등 코스", tip:"차 안이 덥고 밖이 추워요 — 벗기 쉬운 옷" },
     { t:"점심", h:"🍳 준페이 (비에이)", d:"비에이 오므라이스로 유명한 집 · 투어 식사 포함", tip:"준페이는 현금 결제만 되는 경우 많아요", maps:["ジュンぺい 美瑛"] },
     { t:"오후", h:"❄️ 비에이 마을 산책", d:"투어 코스에 따라 자유시간 30~60분", tip:"사진 많이 찍어두기 — 3월 눈은 금방 녹아요" },
@@ -2174,7 +2209,7 @@ $("#expClear").addEventListener("click", function(){
 var DECISIONS = [
   { k:"flight", icon:"✈️", q:"항공편", badge:"✅ 결제 완료", fixed:"부산→삿포로 2027-03-02(화) 13:50 출발 16:10 도착 · 삿포로→부산 2027-03-05(금) 17:10 출발 19:55 도착 · 3명 · 총 결제 1,180,200원 · 예약번호 XD8W38", opts:["오전 9~10시 출발","11시~12시 출발","오후 출발","아직 고민"] },
   { k:"stay", icon:"🏨", q:"숙소 권역", opts:["삿포로역 (이동 편함)","오도리·타누키코지 (중심)","스스키노 (밤 놀기)"] },
-  { k:"tour", icon:"🚌", q:"비에이 투어", badge:"⏳ 확정대기 · 결제 완료", fixed:"인디고트래블 준페이 예약 매장 식사 포함 비에이·후라노 버스투어/DSLR 사진촬영 · 07:40 삿포로역 출발 · 3건 각 79,000원 · 총 결제 231,000원 · 확정대기 · 주문번호 269504720339 · 예약번호 EXP-20261217-00018203, EXP-20261217-00018204, EXP-20261217-00018205", opts:["인디고트래블 79,000","베이스캠프 72,000","라쿠투어 59,900","투어스토리 69,662","비에이 안 감"] },
+  { k:"tour", icon:"🚌", q:"비에이 투어", badge:"✅ 결제 완료", fixed:"인디고트래블 확정 · 07:40 JR 삿포로역 북광장 출발 · 준페이 요청 · 3인 231,000원 결제 완료 (237,000원에서 쿠폰 6,000원 할인) · 비에이·후라노 버스투어/DSLR 사진촬영 · 주문번호 269504720339 · 예약번호 EXP-20261217-00018203, EXP-20261217-00018204, EXP-20261217-00018205", opts:["인디고트래블 79,000","베이스캠프 72,000","라쿠투어 59,900","투어스토리 69,662","비에이 안 감"] },
   { k:"dinner", icon:"🍣", q:"첫날 저녁", opts:["토리톤 스시","다루마 징기스칸","스스키노 이자카야"] }
 ];
 var openVotes = {};
@@ -2467,7 +2502,7 @@ var DASH_BASE = [
 var DASHD = loadDash();
 function loadDash(){
   var out = {};
-  for(var i = 0; i < 3; i++) out[i] = { memo:"", couponMemo:"", checks:{}, extra:[] };
+  for(var i = 0; i < 3; i++) out[i] = { memo:"", couponMemo:"", checks:{}, pack:{}, extra:[] };
   try{
     var o = JSON.parse(localStorage.getItem(DASH_KEY) || "{}") || {};
     for(var j = 0; j < 3; j++){
@@ -2475,6 +2510,7 @@ function loadDash(){
       out[j].memo = String(p.memo || "");
       out[j].couponMemo = String(p.couponMemo || "");
       out[j].checks = (p.checks && typeof p.checks === "object") ? p.checks : {};
+      out[j].pack = (p.pack && typeof p.pack === "object") ? p.pack : {};
       var ex = Array.isArray(p.extra) ? p.extra : [];
       out[j].extra = [];
       for(var n = 0; n < ex.length && n < 20; n++){
@@ -2685,7 +2721,32 @@ function dashCheckSlot(i){
     '<button class="btn small primary" type="button" data-dextraadd="1">추가</button></div></section>' +
     '<section class="dslot"><h3>📝 ' + esc(mName(i)) + ' 개인 메모</h3>' +
     '<span class="ds-hint">쇼핑 목록·비상 연락처 등 자유롭게 적어 두세요.</span>' +
-    '<textarea class="voucher" id="dashMemo" data-dmemo="1" placeholder="예: 선물 목록 · 숙소 비번 · 연락처">' + esc(d.memo) + '</textarea></section>';
+    '<textarea class="voucher" id="dashMemo" data-dmemo="1" placeholder="예: 선물 목록 · 숙소 비번 · 연락처">' + esc(d.memo) + '</textarea></section>' +
+    dashPackSlot(i);
+}
+function countDashPack(i){
+  var p = (DASHD[i] && DASHD[i].pack) || {};
+  var n = 0;
+  PACK.forEach(function(g){ g.items.forEach(function(it){ if(p[it[0]]) n++; }); });
+  return n;
+}
+function countDashPackTotal(){
+  var n = 0; PACK.forEach(function(g){ n += g.items.length; }); return n;
+}
+function dashPackSlot(i){
+  var d = DASHD[i]; if(!d.pack || typeof d.pack !== "object") d.pack = {};
+  var total = countDashPackTotal();
+  var groups = PACK.map(function(g){
+    var rows = g.items.map(function(it){
+      var done = !!d.pack[it[0]];
+      return '<li class="' + (done ? "done" : "") + '"><label class="ck"><input type="checkbox" data-dpack="' + it[0] + '"' + (done ? " checked" : "") + '>' +
+        '<span class="ctxt">' + esc(it[1]) + (it[2] ? '<span class="cnote">' + esc(it[2]) + '</span>' : '') + '</span></label></li>';
+    }).join("");
+    return '<div class="checkgroup"><h3>' + g.g + '</h3><ul class="clist">' + rows + '</ul></div>';
+  }).join("");
+  return '<section class="dslot" id="dashPackSlot"><h3>🎒 ' + esc(mName(i)) + ' 준비물 체크리스트 <span class="dsb" id="dashPackCount">' + countDashPack(i) + ' / ' + total + '</span></h3>' +
+    '<span class="ds-hint">준비물 탭의 ' + total + '개 항목이에요. ' + esc(mName(i)) + ' 짐 싼 대로 하나씩 체크해 보세요. (나만 따로 저장돼요)</span>' +
+    groups + '</section>';
 }
 function renderDash(){
   var i = dashIdx;
@@ -2693,7 +2754,7 @@ function renderDash(){
   if(!head || !body || !sw) return;
   head.innerHTML = avatarHTML(i, "") +
     '<div class="dh-txt"><div class="dh-name">' + esc(mName(i)) + ' 보관함</div>' +
-    '<div class="dh-sub">입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트</div></div>' +
+    '<div class="dh-sub">입국·관세 QR · 여권 사본 · 할인쿠폰 · 체크리스트 · 내 준비물</div></div>' +
     '<button class="x" id="dashClose" type="button" aria-label="닫기">✕</button>';
   sw.innerHTML = S.members.map(function(m, n){
     return '<button type="button" class="' + (n === i ? "on" : "") + '" data-dswitch="' + n + '">' + avatarHTML(n, "sm") +
@@ -2737,6 +2798,16 @@ function renderDash(){
     cb.addEventListener("change", function(){
       DASHD[dashIdx].checks[cb.getAttribute("data-dcheck")] = cb.checked; saveDash();
       renderDash();
+    });
+  });
+  $all("#dashBody [data-dpack]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      if(!DASHD[dashIdx].pack || typeof DASHD[dashIdx].pack !== "object") DASHD[dashIdx].pack = {};
+      DASHD[dashIdx].pack[cb.getAttribute("data-dpack")] = cb.checked;
+      saveDash();
+      var li = cb.closest("li"); if(li) li.classList.toggle("done", cb.checked);
+      var cnt = $("#dashPackCount");
+      if(cnt) cnt.textContent = countDashPack(dashIdx) + " / " + countDashPackTotal();
     });
   });
   var addBtn = $("#dashBody [data-dextraadd]");
