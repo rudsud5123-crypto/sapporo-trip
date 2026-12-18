@@ -804,6 +804,30 @@ body.dash-open{overflow:hidden}
 .qvFoot{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
 .qvFoot .btn{background:#fff}
 .qv-hint{font-size:12px;color:rgba(255,255,255,.85);line-height:1.4}
+
+/* ---------- 🗺️ 삿포로 한눈에 지도 카드 ---------- */
+.gmapbtn{display:block;width:100%;padding:0;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#EAF4FB;cursor:zoom-in;position:relative;line-height:0;box-shadow:0 3px 0 rgba(18,32,46,.14);font:inherit;color:inherit}
+.gmapbtn:active{transform:translateY(1px);box-shadow:none}
+.gmapbtn img{width:100%;height:auto;display:block}
+.gmapbtn .gmapzoom{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Gowun Dodum',sans-serif}
+.gmaphint{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+/* 전체화면 확대 보기 */
+#mapView{position:fixed;inset:0;z-index:720;display:none;flex-direction:column;background:#081B2E}
+#mapView.on{display:flex}
+.mvTop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;color:#fff}
+.mvTop b{font-size:16px;line-height:1.3;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400}
+.mvTop .x{margin-left:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.mvStage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#081B2E}
+.mvStage.dragging{cursor:grabbing}
+.mvCanvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mvCanvas img{display:block;width:100%;height:100%;border-radius:12px;background:#FFFDF8;user-select:none;-webkit-user-drag:none;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.mvCtl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:#081B2E}
+.mvCtl .mvb{min-width:48px;height:46px;padding:0 14px;border-radius:14px;border:2px solid #fff;background:rgba(255,255,255,.14);color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;line-height:1}
+.mvCtl .mvb:active{background:rgba(255,255,255,.32)}
+.mvCtl .mvb[disabled]{opacity:.35;cursor:default}
+.mvCtl .mvb.reset{font-size:14px}
+.mvCtl .mvpct{min-width:54px;text-align:center;color:#fff;font-size:14px;font-weight:700}
+.mvCtl .mvtip{flex-basis:100%;text-align:center;font-size:12px;color:rgba(255,255,255,.75);line-height:1.4}
 </style>
 </head>
 <body>
@@ -1166,6 +1190,15 @@ body.dash-open{overflow:hidden}
 <!-- ══════════════ 3. 지도·이동 ══════════════ -->
 <section id="tab-map" hidden>
 
+  <div class="card" id="guideMapCard">
+    <h2><span class="u">삿포로 한눈에 지도</span> <span class="badge gold" style="margin-left:auto">눌러서 크게</span></h2>
+    <button type="button" class="gmapbtn" id="guideMapOpen" aria-label="삿포로 한눈에 지도 크게 보기">
+      <img src="sapporo-guide-map.png" width="1200" height="1500" alt="삿포로 구역 6개와 지하철 3노선, JR, 우리 여행 포인트 5곳을 담은 한눈에 지도">
+      <span class="gmapzoom">🔍 크게 보기</span>
+    </button>
+    <span class="gmaphint">6개 구역 색 + 지하철 3노선 + JR + 우리 여행 포인트만 모았어요. 지도를 누르면 확대해서 볼 수 있어요.</span>
+  </div>
+
   <div class="card">
     <h2><span class="u">숙소</span></h2>
     <div class="memoGrid">
@@ -1359,6 +1392,21 @@ body.dash-open{overflow:hidden}
   <div class="qvTop"><b id="qvTitle"></b><button class="x" id="qvClose" type="button" aria-label="닫기">✕</button></div>
   <div class="qvBody" id="qvBody"></div>
   <div class="qvFoot" id="qvFoot"></div>
+</div>
+
+<!-- 🗺️ 삿포로 한눈에 지도 확대 보기 -->
+<div id="mapView" role="dialog" aria-modal="true" aria-label="삿포로 한눈에 지도 확대 보기" aria-hidden="true">
+  <div class="mvTop"><b>🗺️ 삿포로 한눈에 지도</b><button class="x" id="mapViewClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="mvStage" id="mapStage">
+    <div class="mvCanvas" id="mapCanvas"><img id="mapImg" src="sapporo-guide-map.png" alt="삿포로 한눈에 지도" draggable="false"></div>
+  </div>
+  <div class="mvCtl">
+    <button class="mvb" id="mapZoomOut" type="button" aria-label="축소">－</button>
+    <span class="mvpct" id="mapZoomPct">100%</span>
+    <button class="mvb" id="mapZoomIn" type="button" aria-label="확대">＋</button>
+    <button class="mvb reset" id="mapZoomReset" type="button">원래 크기</button>
+    <span class="mvtip">＋/－ 버튼 · 두 손가락 벌리기 · 드래그로 이동 · 두 번 탭하면 확대</span>
+  </div>
 </div>
 
 <script>
@@ -2744,7 +2792,7 @@ function openQrView(key, title, secret){
 }
 function closeQrView(){
   var v = $("#qrView"); v.classList.remove("on"); v.setAttribute("aria-hidden", "true");
-  if(!$("#dashBox").classList.contains("on")) document.body.classList.remove("dash-open");
+  if(!$("#dashBox").classList.contains("on") && !($("#mapView") && $("#mapView").classList.contains("on"))) document.body.classList.remove("dash-open");
 }
 function renderQrView(){
   var data = DASH_IMG[qrView.key];
@@ -2769,13 +2817,152 @@ function renderQrView(){
   if(db) db.addEventListener("click", function(e){ if(e.target === db) closeDash(); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
-      if($("#qrView").classList.contains("on")) closeQrView();
+      if($("#mapView") && $("#mapView").classList.contains("on")) closeMapView();
+      else if($("#qrView").classList.contains("on")) closeQrView();
       else if($("#dashBox").classList.contains("on")) closeDash();
     }
   });
 })();
 
-
+/* ══════════════════ 🗺️ 삿포로 한눈에 지도 확대 보기 ══════════════════ */
+var mapZoom = { scale:1, tx:0, ty:0, baseW:0, baseH:0, min:1, max:6 };
+function mapZoomAt(newScale, cx, cy){
+  var stage = $("#mapStage"); if(!stage) return;
+  newScale = Math.min(mapZoom.max, Math.max(mapZoom.min, newScale));
+  if(Math.abs(newScale - mapZoom.scale) < 0.001) return;
+  var bx = (cx - mapZoom.tx) / mapZoom.scale, by = (cy - mapZoom.ty) / mapZoom.scale;
+  mapZoom.scale = newScale;
+  mapZoom.tx = cx - bx * newScale;
+  mapZoom.ty = cy - by * newScale;
+  mapClampApply();
+}
+function mapClampApply(){
+  var stage = $("#mapStage"), canvas = $("#mapCanvas"), img = $("#mapImg"), pct = $("#mapZoomPct");
+  if(!stage || !canvas) return;
+  if(!mapZoom.baseW){ mapFit(false); return; }
+  var sw = stage.clientWidth, sh = stage.clientHeight;
+  var w = mapZoom.baseW * mapZoom.scale, h = mapZoom.baseH * mapZoom.scale;
+  if(w <= sw) mapZoom.tx = (sw - w) / 2; else mapZoom.tx = Math.min(0, Math.max(sw - w, mapZoom.tx));
+  if(h <= sh) mapZoom.ty = (sh - h) / 2; else mapZoom.ty = Math.min(0, Math.max(sh - h, mapZoom.ty));
+  canvas.style.width = mapZoom.baseW + "px";
+  canvas.style.height = mapZoom.baseH + "px";
+  canvas.style.transform = "translate(" + mapZoom.tx.toFixed(1) + "px," + mapZoom.ty.toFixed(1) + "px) scale(" + mapZoom.scale.toFixed(4) + ")";
+  if(pct) pct.textContent = Math.round(mapZoom.scale * 100) + "%";
+  var zi = $("#mapZoomIn"), zo = $("#mapZoomOut");
+  if(zi) zi.disabled = mapZoom.scale >= mapZoom.max - 0.001;
+  if(zo) zo.disabled = mapZoom.scale <= mapZoom.min + 0.001;
+}
+function mapFit(keepScale){
+  var stage = $("#mapStage"); if(!stage) return;
+  var sw = stage.clientWidth, sh = stage.clientHeight;
+  if(!sw || !sh) return;
+  var ratio = 1200 / 1500;
+  mapZoom.baseW = Math.max(220, Math.min(sw, sh * ratio));
+  mapZoom.baseH = mapZoom.baseW / ratio;
+  if(!keepScale) mapZoom.scale = 1;
+  mapZoom.tx = (sw - mapZoom.baseW * mapZoom.scale) / 2;
+  mapZoom.ty = (sh - mapZoom.baseH * mapZoom.scale) / 2;
+  mapClampApply();
+}
+function openMapView(){
+  var v = $("#mapView"); if(!v) return;
+  v.classList.add("on"); v.setAttribute("aria-hidden", "false");
+  document.body.classList.add("dash-open");
+  mapZoom.baseW = 0; mapZoom.scale = 1;
+  mapFit(false);
+  requestAnimationFrame(function(){ mapFit(false); });
+}
+function closeMapView(){
+  var v = $("#mapView"); if(!v) return;
+  v.classList.remove("on"); v.setAttribute("aria-hidden", "true");
+  if(!$("#qrView").classList.contains("on") && !$("#dashBox").classList.contains("on")) document.body.classList.remove("dash-open");
+}
+(function(){
+  var openBtn = $("#guideMapOpen");
+  if(openBtn) openBtn.addEventListener("click", openMapView);
+  var stage = $("#mapStage");
+  if(stage){
+    var pts = {}, start = null, pinch = null, lastTap = 0, lastTapXY = null;
+    function localXY(ev){ var r = stage.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+    function ptList(){ return Object.keys(pts).map(function(k){ return pts[k]; }); }
+    stage.addEventListener("pointerdown", function(ev){
+      if(ev.button !== undefined && ev.button !== 0 && ev.pointerType === "mouse") return;
+      try{ stage.setPointerCapture(ev.pointerId); }catch(e){}
+      var p = localXY(ev);
+      pts[ev.pointerId] = p;
+      var list = ptList();
+      if(list.length === 1){
+        start = { x:p.x, y:p.y, tx:mapZoom.tx, ty:mapZoom.ty };
+        stage.classList.add("dragging");
+        var now = Date.now();
+        if(now - lastTap < 320 && lastTapXY && Math.hypot(p.x - lastTapXY.x, p.y - lastTapXY.y) < 28){
+          if(mapZoom.scale > 1.05) mapFit(false); else mapZoomAt(2.4, p.x, p.y);
+          lastTap = 0; lastTapXY = null;
+        } else { lastTap = now; lastTapXY = p; }
+      } else if(list.length === 2){
+        pinch = { dist: Math.max(10, Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y)), scale: mapZoom.scale,
+                  cx: (list[0].x + list[1].x) / 2, cy: (list[0].y + list[1].y) / 2, tx: mapZoom.tx, ty: mapZoom.ty };
+        start = null;
+      }
+    });
+    stage.addEventListener("pointermove", function(ev){
+      if(!pts[ev.pointerId]) return;
+      var p = localXY(ev); pts[ev.pointerId] = p;
+      var list = ptList();
+      if(list.length === 2 && pinch){
+        var d = Math.max(10, Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y));
+        var cx = (list[0].x + list[1].x) / 2, cy = (list[0].y + list[1].y) / 2;
+        var ns = Math.min(mapZoom.max, Math.max(mapZoom.min, pinch.scale * d / pinch.dist));
+        var bx = (pinch.cx - pinch.tx) / pinch.scale, by = (pinch.cy - pinch.ty) / pinch.scale;
+        mapZoom.scale = ns;
+        mapZoom.tx = cx - bx * ns;
+        mapZoom.ty = cy - by * ns;
+        mapClampApply();
+      } else if(list.length === 1 && start){
+        mapZoom.tx = start.tx + (p.x - start.x);
+        mapZoom.ty = start.ty + (p.y - start.y);
+        mapClampApply();
+      }
+    });
+    function endPt(ev){
+      if(!pts[ev.pointerId]) return;
+      delete pts[ev.pointerId];
+      var list = ptList();
+      if(list.length < 2) pinch = null;
+      if(list.length === 1){
+        start = { x:list[0].x, y:list[0].y, tx:mapZoom.tx, ty:mapZoom.ty };
+      } else if(list.length === 0){
+        start = null; pinch = null; stage.classList.remove("dragging");
+      }
+    }
+    stage.addEventListener("pointerup", endPt);
+    stage.addEventListener("pointercancel", endPt);
+    stage.addEventListener("wheel", function(ev){
+      ev.preventDefault();
+      var p = localXY(ev);
+      var factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
+      mapZoomAt(mapZoom.scale * factor, p.x, p.y);
+    }, { passive:false });
+    stage.addEventListener("dblclick", function(ev){
+      var p = localXY(ev);
+      if(mapZoom.scale > 1.05) mapFit(false); else mapZoomAt(2.4, p.x, p.y);
+    });
+  }
+  var zi = $("#mapZoomIn"); if(zi) zi.addEventListener("click", function(){
+    var s = $("#mapStage"); mapZoomAt(mapZoom.scale * 1.5, s.clientWidth / 2, s.clientHeight / 2);
+  });
+  var zo = $("#mapZoomOut"); if(zo) zo.addEventListener("click", function(){
+    var s = $("#mapStage"); mapZoomAt(mapZoom.scale / 1.5, s.clientWidth / 2, s.clientHeight / 2);
+  });
+  var rz = $("#mapZoomReset"); if(rz) rz.addEventListener("click", function(){ mapFit(false); });
+  var mc = $("#mapViewClose"); if(mc) mc.addEventListener("click", closeMapView);
+  var mv = $("#mapView");
+  if(mv) mv.addEventListener("click", function(e){ if(e.target === mv) closeMapView(); });
+  window.addEventListener("resize", function(){
+    var v = $("#mapView");
+    if(v && v.classList.contains("on")) mapFit(true);
+  });
+})();
 
 
 /* ══════════════════ 주요 스팟 · 택시 ══════════════════ */
