@@ -234,6 +234,7 @@ h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-w
 h2 .u{text-decoration:underline wavy var(--ice-deep);text-decoration-thickness:2.5px;text-underline-offset:6px}
 h3{font-size:17px;margin:0;line-height:1.25}
 .hint{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:6px}
+.packnotice{margin:0 0 10px;padding:8px 12px;border:1.5px dashed #BFDCEC;border-radius:12px;background:var(--ice-soft);color:var(--ice-deep);font-size:13.5px;line-height:1.45;text-align:center;font-weight:700}
 .muted{color:var(--muted)}
 .badge{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--ink);border-radius:999px;
   padding:0 8px;font-size:11.5px;font-weight:700;line-height:1.7;white-space:nowrap}
@@ -963,6 +964,8 @@ body.dash-open{overflow:hidden}
 
   <div id="view-pre">
 
+    <div class="packnotice" id="packNotice">🎒 준비물 34종은 맨 위 가영·수정·경녕 각자 대시보드에서 체크해요</div>
+
     <div class="card">
       <h2><span class="u">항공편</span> <span class="badge jeju" style="margin-left:auto">진에어 LJ527 · LJ528</span></h2>
       <div class="flightrow">
@@ -1071,17 +1074,6 @@ body.dash-open{overflow:hidden}
       <div class="addrow">
         <input id="wishInput" type="text" placeholder="먹고 싶은 것 · 사고 싶은 것" maxlength="60">
         <button class="btn small primary" id="wishAdd" type="button">추가</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2><span class="u">준비물</span> <span class="badge ice" id="packPct">0%</span></h2>
-      <div class="progress"><i id="progBar"></i></div>
-      <div class="progline"><span id="progTxt">0 / 0</span><span></span></div>
-      <div id="packGroups"></div>
-      <div class="addrow">
-        <input id="packInput" type="text" placeholder="내 물건 추가" maxlength="40">
-        <button class="btn small primary" id="packAdd" type="button">추가</button>
       </div>
     </div>
 
@@ -1868,73 +1860,7 @@ var PACK = [
 ];
 var PACK_MAP = {};
 PACK.forEach(function(g){ g.items.forEach(function(it){ PACK_MAP[it[0]] = it[1]; }); });
-
-function renderPack(){
-  $("#packGroups").innerHTML = PACK.map(function(g){
-    return '<div class="checkgroup"><h3>' + g.g + '</h3><ul class="clist">' +
-      g.items.map(function(it){
-        var id = it[0], done = !!S.checks[id];
-        return '<li class="' + (done ? "done" : "") + '">' +
-          '<label class="ck"><input type="checkbox" data-ck="' + id + '"' + (done ? " checked" : "") + '>' +
-          '<span class="ctxt">' + esc(it[1]) + (it[2] ? '<span class="cnote">' + esc(it[2]) + '</span>' : '') + '</span></label></li>';
-      }).join("") + '</ul></div>';
-  }).join("") + renderCustomPack();
-  var total = countPackAll(), doneN = countPackDone();
-  var pct = total ? Math.round(doneN / total * 100) : 0;
-  $("#progBar").style.width = pct + "%";
-  $("#progTxt").textContent = doneN + " / " + total;
-  $("#packPct").textContent = pct + "%";
-  $all("[data-ck]").forEach(function(cb){
-    cb.addEventListener("change", function(){
-      S.checks[cb.getAttribute("data-ck")] = cb.checked; save();
-      cb.closest("li").classList.toggle("done", cb.checked);
-      updatePackProgress();
-    });
-  });
-  $all("[data-delcustom]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var idx = parseInt(b.getAttribute("data-delcustom"), 10);
-      S.custom.splice(idx, 1); save(); renderPack();
-    });
-  });
-}
-function renderCustomPack(){
-  if(!S.custom.length) return "";
-  return '<div class="checkgroup"><h3>✏️ 내가 추가한 것</h3><ul class="clist">' +
-    S.custom.map(function(c, i){
-      var id = "c-" + i, done = !!S.checks[id];
-      return '<li class="' + (done ? "done" : "") + '">' +
-        '<label class="ck"><input type="checkbox" data-ck="' + id + '"' + (done ? " checked" : "") + '>' +
-        '<span class="ctxt">' + esc(c) + '</span></label>' +
-        '<button class="delx" data-delcustom="' + i + '" type="button" aria-label="삭제">✕</button></li>';
-    }).join("") + '</ul></div>';
-}
-function countPackAll(){
-  var n = 0;
-  PACK.forEach(function(g){ n += g.items.length; });
-  return n + S.custom.length;
-}
-function countPackDone(){
-  var n = 0;
-  PACK.forEach(function(g){ g.items.forEach(function(it){ if(S.checks[it[0]]) n++; }); });
-  S.custom.forEach(function(c, i){ if(S.checks["c-" + i]) n++; });
-  return n;
-}
-function updatePackProgress(){
-  var total = countPackAll(), doneN = countPackDone();
-  var pct = total ? Math.round(doneN / total * 100) : 0;
-  $("#progBar").style.width = pct + "%";
-  $("#progTxt").textContent = doneN + " / " + total;
-  $("#packPct").textContent = pct + "%";
-}
-$("#packAdd").addEventListener("click", function(){
-  var v = $("#packInput").value.trim();
-  if(!v){ toast("챙길 물건을 적어주세요"); return; }
-  if(S.custom.length >= 30){ toast("30개까지만 추가할 수 있어요"); return; }
-  S.custom.push(v); save(); $("#packInput").value = ""; renderPack();
-  toast("추가했어요");
-});
-$("#packInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#packAdd").click(); });
+/* 준비물 체크리스트는 여행전 페이지에서 빼고 각자 보관함(대시보드)의 dashPackSlot에서만 쓴다 */
 
 /* ══════════════════ 정산 ══════════════════ */
 function toKRW(amt, cur){ return cur === "JPY" ? amt * S.rate / 100 : amt; }
@@ -2323,7 +2249,6 @@ function renderAll(){
   renderDays();
   updateHotelMap();
   renderFood();
-  renderPack();
   $("#rateInput").value = S.rate;
   renderMembers();
   renderExpenses();
@@ -2702,7 +2627,7 @@ function dashPackSlot(i){
     return '<div class="checkgroup"><h3>' + g.g + '</h3><ul class="clist">' + rows + '</ul></div>';
   }).join("");
   return '<section class="dslot" id="dashPackSlot"><h3>🎒 ' + esc(mName(i)) + ' 준비물 체크리스트 <span class="dsb" id="dashPackCount">' + countDashPack(i) + ' / ' + total + '</span></h3>' +
-    '<span class="ds-hint">준비물 탭의 ' + total + '개 항목이에요. ' + esc(mName(i)) + ' 짐 싼 대로 하나씩 체크해 보세요. (나만 따로 저장돼요)</span>' +
+    '<span class="ds-hint">여행 준비물 ' + total + '종이에요. ' + esc(mName(i)) + ' 짐 싼 대로 하나씩 체크해 보세요. (나만 따로 저장돼요)</span>' +
     groups + '</section>';
 }
 function renderDash(){
